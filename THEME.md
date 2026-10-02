@@ -1,26 +1,26 @@
-# Temat projektu: menedżer flag funkcjonalności
+# Project theme: feature flag manager
 
-## Cel aplikacji
+## Application purpose
 
-Aplikacja służy do zarządzania flagami funkcjonalności przypisanymi do projektów. W panelu można przeglądać flagi, dodawać je, edytować, włączać, wyłączać i usuwać. Przykładem jest flaga `new-checkout` określająca stan nowego procesu zamówienia w projekcie „Sklep internetowy”.
+The application manages feature flags assigned to projects. Its panel lets users browse, create, edit, enable, disable, and delete flags. For example, `new-checkout` represents the state of a new checkout flow in the "Online store" project.
 
-Podstawowym zakresem jest zarządzanie definicjami flag i ich stanem. Integracja z zewnętrzną aplikacją, która rzeczywiście odczytuje flagę i zmienia swoje działanie, pozostaje opcjonalnym rozszerzeniem po wykonaniu laboratoriów.
+The core scope is managing flag definitions and their state. Integration with an external application that actually reads a flag and changes its behavior remains an optional extension after completing the labs.
 
-Ten dokument opisuje przyjęty temat i decyzje projektowe. [CONTEXT.md](CONTEXT.md) definiuje nazwy używane w modelu, kodzie i interfejsie. Wymagania i punktację poszczególnych etapów określają pliki w [Instructions](Instructions/0.md). W razie rozbieżności dostosowujemy założenia projektu do aktualnej instrukcji laboratoryjnej.
+This document records the chosen theme and project decisions. [CONTEXT.md](CONTEXT.md) defines the terms used in the model, code, and interface. The files in [Instructions](Instructions/0.md) specify each lab's requirements and grading. When they differ from this document, adjust the project assumptions to the current lab instructions.
 
-## Model danych
+## Data model
 
-| Rola w instrukcjach | Encja projektu | Podstawowe pola i proponowane typy Java |
+| Role in the instructions | Project entity | Core fields and proposed Java types |
 | --- | --- | --- |
-| Kategoria | `Project` | `name: String`, `description: String`, `createdOn: LocalDate`, `archived: boolean` |
-| Element | `FeatureFlag` | `key: String`, `description: String`, `enabled: boolean`, `purpose: FlagPurpose`, `reviewOn: LocalDate` |
-| Użytkownik | `User` | `login: String`, `displayName: String`, `registeredOn: LocalDate`, `role: UserRole` |
+| Category | `Project` | `name: String`, `description: String`, `createdOn: LocalDate`, `archived: boolean` |
+| Item | `FeatureFlag` | `key: String`, `description: String`, `enabled: boolean`, `purpose: FlagPurpose`, `reviewOn: LocalDate` |
+| User | `User` | `login: String`, `displayName: String`, `registeredOn: LocalDate`, `role: UserRole` |
 
-Każda encja ma dodatkowo identyfikator `UUID`. Identyfikatory oraz pola związków nie są wliczane do minimum trzech pól wymaganego w [laboratorium 0](Instructions/0.md). Każda encja powyżej ma co najmniej trzy pola o co najmniej trzech różnych typach. Model zawiera zarówno daty, jak i typy wyliczeniowe.
+Each entity also has a `UUID` identifier. Identifiers and relationship fields do not count toward the three-field minimum required by [lab 0](Instructions/0.md). Each entity above has at least three fields with at least three distinct types. The model includes both dates and enums.
 
-Przyjmujemy `UserRole` o wartościach `ADMIN` i `USER`. Znaczenie wartości `FlagPurpose` opisuje słownik.
+`UserRole` has the values `ADMIN` and `USER`. The glossary defines the `FlagPurpose` values.
 
-Docelowe związki odpowiadają układowi z instrukcji:
+The target relationships match the structure in the instructions:
 
 ```mermaid
 erDiagram
@@ -28,65 +28,65 @@ erDiagram
     User ||--o{ FeatureFlag : owns
 ```
 
-Projekt i użytkownik mogą mieć wiele flag albo nie mieć żadnej. Każda flaga należy do dokładnie jednego projektu i jednego właściciela. Projekt jest wspólną kategorią, a nie prywatną przestrzenią konkretnego użytkownika.
+A project or user can have zero or more flags. Each flag belongs to exactly one project and one owner. Projects provide shared categories for flags belonging to different users.
 
-## Zachowanie flag i projektów
+## Flag and project behavior
 
-`enabled` jest jedynym stanem przełącznika. `purpose` opisuje przeznaczenie flagi, a `reviewOn` jest opcjonalnym terminem jej przeglądu. Termin przeglądu i oznaczenie projektu jako archiwalnego są informacjami organizacyjnymi; ich ustawienie nie zmienia automatycznie stanów flag.
+`enabled` is the switch's only state. `purpose` describes why the flag exists, and `reviewOn` is an optional review date. The review date and a project's archived status are organizational metadata; setting them does not automatically change flag states.
 
-Klucz flagi jest wymagany i unikalny w obrębie projektu. Dwa różne projekty mogą mieć flagę o tym samym kluczu. Nazwy kluczy zapisujemy małymi literami, z cyframi i myślnikami, np. `new-checkout`. Szczegóły walidacji wdrażamy na etapie, który jej wymaga.
+A flag key is required and unique within its project. Different projects may contain flags with the same key. Keys use lowercase letters, digits, and hyphens, such as `new-checkout`. Implement detailed validation at the lab stage that requires it.
 
-Usunięcie projektu usuwa również wszystkie należące do niego flagi, niezależnie od ich właścicieli, zgodnie z wymaganiami usuwania kategorii wraz z elementami. Użytkownicy pozostają w systemie.
+Deleting a project also deletes all its flags, regardless of their owners, as required by the labs' category deletion behavior. Users remain in the system.
 
-Formularz JSF pozwala wskazać projekt flagi zgodnie z [laboratorium 3](Instructions/3.md). W REST projekt wynika ze ścieżki zasobu, np. `/projects/{projectId}/flags/{flagId}`, i nie jest wybierany w treści żądania, zgodnie z [laboratorium 4](Instructions/4.md).
+The JSF form lets users select a flag's project, as required by [lab 3](Instructions/3.md). In REST, the project comes from the resource path, such as `/projects/{projectId}/flags/{flagId}`, rather than the request body, as required by [lab 4](Instructions/4.md).
 
-## Własność i uprawnienia
+## Ownership and permissions
 
-Właściciel flagi to osoba zarządzająca jej definicją i stanem. Osoby, którym zewnętrzna aplikacja pokazuje daną funkcjonalność, nie są częścią tego modelu.
+A flag's owner manages its definition and state. People receiving a feature in an external application are outside this model.
 
-Poniższe zasady są przyjętym kierunkiem na etap zabezpieczeń. Pasują do obecnych, archiwalnych wersji [laboratorium 6](Instructions/6.md) i [laboratorium 7](Instructions/7.md); potwierdzimy je po otrzymaniu nowych instrukcji.
+The following rules are the proposed direction for the security stage. They fit the existing archived versions of [lab 6](Instructions/6.md) and [lab 7](Instructions/7.md); confirm them when updated instructions arrive.
 
-| Operacja | Zwykły użytkownik | Administrator |
+| Operation | Regular user | Administrator |
 | --- | --- | --- |
-| Przeglądanie projektów | Wszystkie projekty | Wszystkie projekty |
-| Tworzenie, edycja i usuwanie projektów | Brak dostępu | Dozwolone |
-| Przeglądanie, edycja i usuwanie flag | Własne flagi | Flagi wszystkich właścicieli |
-| Dodawanie flag | Do istniejącego projektu, z przypisaniem siebie jako właściciela | Do istniejącego projektu, domyślnie z przypisaniem siebie jako właściciela |
+| Browse projects | All projects | All projects |
+| Create, edit, and delete projects | No access | Allowed |
+| Browse, edit, and delete flags | Own flags | Flags belonging to all owners |
+| Create flags | In an existing project, assigning themselves as owner | In an existing project, assigning themselves as owner by default |
 
-Po wprowadzeniu uwierzytelniania właściciela nowej flagi ustala logika biznesowa na podstawie zalogowanego użytkownika. Pole właściciela nie jest dowolnie ustawiane przez klienta. Dostęp do cudzej flagi przez bezpośredni adres podlega tym samym regułom co dostęp przez listę.
+Once authentication is introduced, business logic assigns a new flag's owner from the authenticated user. The client cannot freely set the owner field. Access through a direct resource URL follows the same rules as access through a list.
 
-Rejestracja, jeśli będzie wymagana w nowej instrukcji, tworzy konto z rolą `USER`. Nie umożliwia samodzielnego uzyskania roli administratora.
+Registration, if required by the updated instructions, creates an account with the `USER` role. It does not let users grant themselves administrator access.
 
-Wspólne zarządzanie jedną flagą przez wielu zwykłych użytkowników pozostaje poza podstawowym zakresem. Administrator zapewnia nadzór nad flagami różnych właścicieli.
+Multiple regular users jointly managing one flag is outside the core scope. Administrators oversee flags belonging to different owners.
 
-## Rozwój na kolejnych laboratoriach
+## Progression through the labs
 
-| Etap | Zastosowanie w projekcie |
+| Stage | Application to this project |
 | --- | --- |
-| [0](Instructions/0.md) | Klasy `Project`, `FeatureFlag`, `User`, daty, enumy i początkowe związki. |
-| [1](Instructions/1.md) | Użytkownicy i avatary obsługiwane przez servlety. Co najmniej czterech użytkowników testowych. |
-| [2](Instructions/2.md) | CDI, H2 w pliku i JPA. Jednokierunkowy związek projektu z flagą; powiązanie flagi z użytkownikiem jest na tym etapie pomijane w odwzorowaniu trwałości. |
-| [3](Instructions/3.md) | Panel JSF: projekty, listy flag, szczegóły i formularze flag. Listę flag projektu pobieramy osobnym zapytaniem. |
-| [4](Instructions/4.md) | REST dla projektów i flag, z adresami flag zagnieżdżonymi pod projektem. |
-| [5](Instructions/5.md) | Dwukierunkowe związki, usuwanie flag wraz z projektem i powiązanie flag z właścicielami. Lista flag jest pobierana przez projekt. |
-| [6](Instructions/6.md), wersja archiwalna | Możliwy etap EJB, rejestracji i zabezpieczeń według właściciela. |
-| [7](Instructions/7.md), wersja archiwalna | Możliwy etap logowania w JSF, dwóch języków, AJAX i rejestrowania zmian flag. Czat byłby osobnym widokiem komunikacji między użytkownikami panelu. |
-| [8](Instructions/8.md), wersja archiwalna | Możliwy etap wersjonowania flag, dat utworzenia i aktualizacji, filtrowania i walidacji. |
+| [0](Instructions/0.md) | `Project`, `FeatureFlag`, and `User` classes, dates, enums, and initial relationships. |
+| [1](Instructions/1.md) | Users and avatars handled by servlets. At least four test users. |
+| [2](Instructions/2.md) | CDI, file-backed H2, and JPA. A unidirectional project/flag relationship; the flag/user relationship is omitted from persistence mapping at this stage. |
+| [3](Instructions/3.md) | JSF panel with projects, flag lists, details, and forms. Fetch a project's flag list through a separate query. |
+| [4](Instructions/4.md) | REST for projects and flags, with flag resource paths nested under a project. |
+| [5](Instructions/5.md) | Bidirectional relationships, deletion of flags with their project, and association of flags with owners. Obtain the flag list through the project. |
+| [6](Instructions/6.md), archived | Possible stage for EJB, registration, and ownership-based security. |
+| [7](Instructions/7.md), archived | Possible stage for JSF login, two languages, AJAX, and logging flag changes. Chat would be a separate view for communication between panel users. |
+| [8](Instructions/8.md), archived | Possible stage for flag versioning, creation and update timestamps, filtering, and validation. |
 
-W laboratoriach 1-5 nie wdrażamy przedwcześnie zabezpieczeń z archiwalnego laboratorium 6. Etapy 2-4 świadomie pomijają powiązanie elementu z użytkownikiem zgodnie z ich instrukcjami. Docelowy model jest punktem odniesienia, a implementacja powstaje w kolejności wymaganej przez zajęcia.
+Labs 1-5 defer security until the appropriate stage. Labs 2-4 explicitly omit the item/user relationship as instructed. The target model provides a reference while implementation follows the sequence required by the course.
 
-Instrukcje 6-8 są w większości nieaktualne. Opisane wyżej możliwości pomagają zachować spójność tematu, ale nie stanowią potwierdzonych wymagań przyszłych laboratoriów. [Materiały na GitLabie PG](Instructions/resources.md) służą jako przykłady implementacji.
+Instructions 6-8 are mostly outdated. The possibilities above keep the theme coherent but are not confirmed requirements for future labs. [PG GitLab materials](Instructions/resources.md) provide implementation examples.
 
-## Przykładowy scenariusz
+## Example scenario
 
-Administrator tworzy projekty „Sklep internetowy” i „Panel klienta”. Dane testowe zawierają administratora oraz Alicję, Bartka i Celinę, co daje czterech użytkowników wymaganych w laboratorium 1.
+An administrator creates the "Online store" and "Customer portal" projects. Test data includes the administrator, Alice, Bob, and Carol, providing the four users required by lab 1.
 
-Alicja ma flagę `new-checkout`, a Bartek flagę `product-search` w projekcie „Sklep internetowy”. W projekcie „Panel klienta” Alicja ma flagę `new-profile`, a Celina flagę `new-dashboard`. Ten zestaw pokazuje, że jeden projekt może zawierać flagi różnych właścicieli, a jeden właściciel może mieć flagi w różnych projektach.
+Alice owns `new-checkout`, and Bob owns `product-search` in "Online store". In "Customer portal", Alice owns `new-profile`, and Carol owns `new-dashboard`. This shows that a project can contain flags belonging to different owners, and an owner can have flags in different projects.
 
-Po wdrożeniu zabezpieczeń Alicja widzi oba projekty i swoje flagi. Administrator widzi wszystkie flagi. Wyłączenie `new-checkout` zmienia jej zapisany stan, a usunięcie projektu „Sklep internetowy” usuwa również flagi Alicji i Bartka z tego projektu.
+Once security is implemented, Alice sees both projects and her own flags. The administrator sees all flags. Disabling `new-checkout` changes its stored state. Deleting "Online store" also deletes Alice's and Bob's flags in that project.
 
-Jeśli nowa instrukcja zachowa wymaganie optimistic locking, przykład konfliktu to równoczesna edycja tej samej flagi przez właściciela i administratora. Użytkownik otrzymuje informację o konflikcie oraz dostęp do swojej niezapisanej wersji i aktualnych danych.
+If the updated instructions retain optimistic locking, a useful conflict example is the owner and administrator editing the same flag concurrently. The user receives a conflict notification and access to both their unsaved version and the current data.
 
-## Granice podstawowego zakresu
+## Core scope boundaries
 
-Podstawowy projekt obejmuje projekty, flagi Boolean, właścicieli oraz funkcje wymagane przez kolejne laboratoria. Środowiska `dev` i `prod`, reguły targetowania, procentowe wdrożenia, SDK oraz integracje z zewnętrznymi aplikacjami są osobnymi rozszerzeniami. Nie są potrzebne do spójnego zrealizowania przyjętego tematu.
+The core project includes projects, Boolean flags, owners, and the functions required by each lab. Separate `dev` and `prod` environments, targeting rules, percentage rollouts, SDKs, and integrations with external applications are optional extensions. The chosen theme is complete without them.

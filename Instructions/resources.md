@@ -1,35 +1,35 @@
-# Materiały do zajęć na GitLabie PG
+# Course materials on PG GitLab
 
-[Narzędzia i Aplikacje Jakarta EE](https://git.pg.edu.pl/jakarta-ee) to publiczna grupa na GitLabie Politechniki Gdańskiej. Jej opis wskazuje, że zawiera materiały do tego przedmiotu.
+[Jakarta EE Tools and Applications](https://git.pg.edu.pl/jakarta-ee) is a public group on Gdańsk University of Technology's GitLab. Its description identifies it as the group for this course's materials.
 
-Stan sprawdzony: 3 października 2026 r.
+Last verified: October 3, 2026.
 
-## Repozytoria
+## Repositories
 
-| Repozytorium | Zawartość i zastosowanie |
+| Repository | Contents and use |
 | --- | --- |
-| [Learning Materials](https://git.pg.edu.pl/jakarta-ee/learning-materials) | Materiały wykładowe w Markdown. [Spis tematów](https://git.pg.edu.pl/jakarta-ee/learning-materials/-/blob/master/Narz%C4%99dzia%20i%20Aplikacje%20Jakarta%20EE.md) prowadzi m.in. do Servlet, CDI, JPA, JSF, REST, EJB, bezpieczeństwa i Bean Validation. Numeracja tematów wykładu różni się od numeracji naszych laboratoriów. |
-| [Simple RPG](https://git.pg.edu.pl/jakarta-ee/simple-rpg) | Przykładowa aplikacja rozwijana etapami na osobnych gałęziach. [README](https://git.pg.edu.pl/jakarta-ee/simple-rpg/-/blob/master/README.md) opisuje gałęzie `jakarta-ee-servlet`, `jakarta-ee-cdi` i `jakarta-ee-jsf`. Wymagania i uruchomienie opisuje README modułu na wybranej gałęzi. |
-| [Simple RPG Legacy](https://git.pg.edu.pl/jakarta-ee/simple-rpg-legacy) | Starszy zestaw przykładów, obejmujący także REST, JPA, EJB i bezpieczeństwo. [README](https://git.pg.edu.pl/jakarta-ee/simple-rpg-legacy/-/blob/master/README.md) podaje Java 17 i Jakarta EE 10. Nazwy gałęzi w tabeli README są skrócone, dlatego poniższe odnośniki używają nazw sprawdzonych w repozytorium. |
+| [Learning Materials](https://git.pg.edu.pl/jakarta-ee/learning-materials) | Lecture materials in Markdown. The [topic index](https://git.pg.edu.pl/jakarta-ee/learning-materials/-/blob/master/Narz%C4%99dzia%20i%20Aplikacje%20Jakarta%20EE.md) links to Servlet, CDI, JPA, JSF, REST, EJB, security, and Bean Validation, among other topics. Lecture topic numbering differs from our lab numbering. |
+| [Simple RPG](https://git.pg.edu.pl/jakarta-ee/simple-rpg) | An example application developed incrementally on separate branches. Its [README](https://git.pg.edu.pl/jakarta-ee/simple-rpg/-/blob/master/README.md) describes `jakarta-ee-servlet`, `jakarta-ee-cdi`, and `jakarta-ee-jsf`. Read the module README on the selected branch for requirements and startup instructions. |
+| [Simple RPG Legacy](https://git.pg.edu.pl/jakarta-ee/simple-rpg-legacy) | Older examples also covering REST, JPA, EJB, and security. Its [README](https://git.pg.edu.pl/jakarta-ee/simple-rpg-legacy/-/blob/master/README.md) lists Java 17 and Jakarta EE 10. The README table abbreviates branch names, so the links below use names verified in the repository. |
 
-## Powiązanie z naszymi laboratoriami
+## Relationship to our labs
 
-Poniższa tabela wskazuje materiały pomocnicze według tematu. Nie jest listą wymagań ani gotowych rozwiązań zadań.
+The following table matches supporting examples to lab topics. Use the lab instructions themselves for assignment requirements.
 
-| Instrukcja lokalna | Temat | Przykładowe gałęzie |
+| Local instructions | Topic | Example branches |
 | --- | --- | --- |
 | [1.md](1.md) | Servlet | Simple RPG: [jakarta-ee-servlet](https://git.pg.edu.pl/jakarta-ee/simple-rpg/-/tree/jakarta-ee-servlet) |
-| [2.md](2.md) | CDI i podstawy JPA | Simple RPG: [jakarta-ee-cdi](https://git.pg.edu.pl/jakarta-ee/simple-rpg/-/tree/jakarta-ee-cdi). Legacy: [jakartaee-jpa](https://git.pg.edu.pl/jakarta-ee/simple-rpg-legacy/-/tree/jakartaee-jpa) jako dodatkowy przykład JPA. |
+| [2.md](2.md) | CDI and JPA basics | Simple RPG: [jakarta-ee-cdi](https://git.pg.edu.pl/jakarta-ee/simple-rpg/-/tree/jakarta-ee-cdi). Legacy: [jakartaee-jpa](https://git.pg.edu.pl/jakarta-ee/simple-rpg-legacy/-/tree/jakartaee-jpa) as an additional JPA example. |
 | [3.md](3.md) | JSF | Simple RPG: [jakarta-ee-jsf](https://git.pg.edu.pl/jakarta-ee/simple-rpg/-/tree/jakarta-ee-jsf) |
 | [4.md](4.md) | REST | Legacy: [jakartaee-jax-rs](https://git.pg.edu.pl/jakarta-ee/simple-rpg-legacy/-/tree/jakartaee-jax-rs) |
-| [5.md](5.md) | JPA i relacje encji | Legacy: [jakartaee-jpa](https://git.pg.edu.pl/jakarta-ee/simple-rpg-legacy/-/tree/jakartaee-jpa) i [jakartaee-jpa-2](https://git.pg.edu.pl/jakarta-ee/simple-rpg-legacy/-/tree/jakartaee-jpa-2) |
+| [5.md](5.md) | JPA and entity relationships | Legacy: [jakartaee-jpa](https://git.pg.edu.pl/jakarta-ee/simple-rpg-legacy/-/tree/jakartaee-jpa) and [jakartaee-jpa-2](https://git.pg.edu.pl/jakarta-ee/simple-rpg-legacy/-/tree/jakartaee-jpa-2) |
 
-Gałęzie przykładów rozwijają aplikację stopniowo. `master` zawiera informacje ogólne, więc kod należy przeglądać na gałęzi odpowiadającej tematowi. Taki sposób organizacji opisuje [README Simple RPG](https://git.pg.edu.pl/jakarta-ee/simple-rpg/-/blob/master/README.md).
+Example branches extend the application incrementally. `master` contains general information, so browse code on the branch matching the topic. The [Simple RPG README](https://git.pg.edu.pl/jakarta-ee/simple-rpg/-/blob/master/README.md) describes this organization.
 
-Przed uruchomieniem sprawdź wymagania konkretnego przykładu. Na przykład [README modułu Simple RPG EE](https://git.pg.edu.pl/jakarta-ee/simple-rpg/-/blob/jakarta-ee-servlet/simple-rpg-ee/README.md) wskazuje JDK 25, Jakarta EE 11, Maven 3.8 i uruchomienie przez `mvn liberty:run`.
+Check each example's requirements before running it. For instance, the [Simple RPG EE module README](https://git.pg.edu.pl/jakarta-ee/simple-rpg/-/blob/jakarta-ee-servlet/simple-rpg-ee/README.md) lists JDK 25, Jakarta EE 11, Maven 3.8, and startup through `mvn liberty:run`.
 
-## Aktualność instrukcji
+## Instruction status
 
-Zakres zadań i punktację opisują lokalne instrukcje `0.md` do `8.md`. Materiały z GitLaba pomagają zrozumieć implementację, ale same nie potwierdzają aktualnych wymagań zaliczenia. Daty zmian repozytoriów również tego nie rozstrzygają.
+The local instructions, `0.md` through `8.md`, describe assignment scope and grading. GitLab materials help explain implementation, but do not establish the current assessment requirements. Repository modification dates do not establish those requirements either.
 
-Zgodnie z informacją dotyczącą tego zestawu instrukcji [6.md](6.md), [7.md](7.md) i [8.md](8.md) nie zostały jeszcze zaktualizowane i są w większości nieaktualne. Część tematów może pokrywać się z nowymi instrukcjami. Przykłady Legacy i materiały wykładowe nie zastępują aktualizacji tych zadań przez prowadzącego.
+According to the information supplied with this instruction set, [6.md](6.md), [7.md](7.md), and [8.md](8.md) have not yet been updated and are mostly outdated. Some topics may overlap with the new instructions. Legacy examples and lecture materials do not replace updated assignments from the instructor.
