@@ -1,0 +1,8 @@
+# Start the application server before sending requests.
+# Lab-specific requests will be added as the application is implemented.
+@baseUrl = http://localhost:8080
+
+### Server connectivity: any HTTP response confirms the server is reachable.
+# @name serverRoot
+GET {{baseUrl}}/
+Accept: text/html

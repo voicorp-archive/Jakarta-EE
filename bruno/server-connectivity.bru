@@ -1,0 +1,21 @@
+meta {
+  name: Server connectivity
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: text/html
+}
+
+docs {
+  Start the application server before sending this request.
+  Any HTTP response confirms the server is reachable, including a 404 at its root.
+  Application-specific requests and assertions will be added with the labs.
+}

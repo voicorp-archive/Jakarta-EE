@@ -12,7 +12,7 @@ mise install
 mise run check
 ```
 
-[mise.toml](mise.toml) pins Eclipse Temurin JDK 25 and Apache Maven 3.9.16. Mise supplies `JAVA_HOME` and the tool paths when running its tasks or `mise exec` commands. These are project-specific versions; no global Java or Maven setting is required.
+[mise.toml](mise.toml) pins Eclipse Temurin JDK 25, Apache Maven 3.9.16, Node.js 24, and Bruno CLI 4.2.0. Node.js runs the Bruno CLI. Mise supplies `JAVA_HOME` and the tool paths when running its tasks or `mise exec` commands. These are project-specific versions; no global Java or Maven setting is required.
 
 With mise activated in your shell, `java`, `javac`, and `mvn` use the project versions while you are in this directory. Without shell activation, use `mise exec -- <command>`, for example:
 
@@ -24,6 +24,36 @@ mise where java
 Use the directory printed by `mise where java` as your IDE's project JDK. Configure the IDE's Maven installation from `mise where maven`, and its Maven runner to use the project JDK.
 
 Java and Maven are enough to start lab 0. Later, Maven will download the pinned Open Liberty runtime and H2 dependency as part of the application setup. H2 will run inside the application server with separate local database files for each lab state. A separate database service is unnecessary.
+
+## VS Code and HTTP requests
+
+Open this repository with the **AUI** profile:
+
+```bash
+code --profile AUI .
+```
+
+The local AUI profile has Java completion, debugging, JUnit, Maven, XML, Bruno, and REST Client support. Its Java runtime, Maven executable, and new Bash terminals use the mise installations. These machine-specific settings are stored in the profile, outside the repository. If the tool versions change, update the profile paths using `mise where java` and `mise where maven`.
+
+Run `mise run check` in the terminal to print the installed Java, compiler, Maven, Node.js, and Bruno versions. Once a Maven project is present, the Maven view exposes its build goals and the Testing view exposes its JUnit tests.
+
+Use [Bruno for VS Code](https://docs.usebruno.com/vs-code-extension/overview) as the visual HTTP client. Click its icon in the Activity Bar, use **Open Collection** to select the repository's [bruno/](bruno/) directory, and select the **local** environment. Open **Server connectivity** from the Bruno sidebar and click **Send**. Edit `baseUrl` in the environment to change the server address. Requests, assertions, and test scripts are stored alongside the code and preserved in each lab snapshot.
+
+Keep [request.http](request.http) as the standard request documentation required by lab 1. It remains runnable using **Send Request** or **Ctrl+Enter** in REST Client. Update both it and the Bruno collection when adding or changing demonstration requests.
+
+The starter requests check server connectivity; application routes and their assertions will be added with the labs. No application server is implemented yet, so start one before sending a request. After the profile setup, run **Developer: Reload Window** and open a new terminal to load the extensions and environment.
+
+Humans and agents can run the same Bruno collection from the terminal after starting the server:
+
+```bash
+mise run test:http
+```
+
+The task selects the `local` environment and runs every request in `bruno/`. Failed requests, assertions, or tests return a nonzero exit code. Agents use this CLI instead of VS Code. To test a different server address without changing the saved environment:
+
+```bash
+mise run test:http -- --env-var baseUrl=http://localhost:8081
+```
 
 ## Project references
 

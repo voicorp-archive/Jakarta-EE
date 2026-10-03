@@ -1,7 +1,14 @@
 [tools]
 java = "temurin-25.0.4+101.0.LTS"
 maven = "3.9.16"
+node = "24.21.0"
+"npm:@usebruno/cli" = "4.2.0"
 
 [tasks.check]
-description = "Check the project Java and Maven toolchain"
-run = ["java -version", "javac -version", "mvn -version"]
+description = "Check the project tool versions"
+run = ["java -version", "javac -version", "mvn -version", "node --version", "bru --version"]
+
+[tasks."test:http"]
+description = "Run the Bruno HTTP collection against the local server"
+dir = "{{config_root}}/bruno"
+run = "bru run --env local -r"
