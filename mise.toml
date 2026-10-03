@@ -1,0 +1,7 @@
+[tools]
+java = "temurin-25.0.4+101.0.LTS"
+maven = "3.9.16"
+
+[tasks.check]
+description = "Check the project Java and Maven toolchain"
+run = ["java -version", "javac -version", "mvn -version"]
