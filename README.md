@@ -60,6 +60,7 @@ mise run test:http -- --env-var baseUrl=http://localhost:8081
 - [Theme and scope](THEME.md)
 - [Domain glossary](CONTEXT.md)
 - [Lab instructions](Instructions/0.md)
+- [Lecture materials](Lectures/README.md)
 - [Course examples](Instructions/resources.md)
 - [Agent conventions and lab snapshots](AGENTS.md)
 

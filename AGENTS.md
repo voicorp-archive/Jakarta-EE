@@ -4,7 +4,7 @@
 
 Communicate with the user in English, including progress updates, questions, and final responses. Polish source material does not change the chat language.
 
-Write project documentation, code identifiers, comments, and primary UI text in English. Preserve the extracted course instructions in `Instructions/0.md` through `Instructions/8.md` in their original Polish for source fidelity; write any added notes or explanations in English.
+Write project documentation, code identifiers, comments, and primary UI text in English. Preserve extracted course instructions in `Instructions/0.md` through `Instructions/8.md` and lecture Markdown files under `Lectures/` in their original language for source fidelity; write any added notes or explanations in English.
 
 ## Human editor
 
@@ -15,6 +15,8 @@ Keep project tasks in `mise.toml`; do not add VS Code tasks.
 ## Domain references
 
 Before changing the domain model, ownership rules, or terminology, read [THEME.md](THEME.md) for project scope and lab alignment, and [CONTEXT.md](CONTEXT.md) for the glossary.
+
+For Jakarta EE implementation guidance, consult the relevant lecture via [Lectures/README.md](Lectures/README.md). Lab instructions define assignment requirements; lectures provide supporting material.
 
 ## Lab states
 
