@@ -27,25 +27,13 @@ Java and Maven are enough for lab 0. Later, Maven will download the pinned Open 
 
 ## Lab 0: domain model
 
-Lab 0 implements the initial data model in plain Java; it has no application server or HTTP endpoints yet. Build and test it from the repository root:
+Lab 0 is the initial data model in [src/main/java/featureflags/model](src/main/java/featureflags/model): `Project` 1:N `FeatureFlag` N:1 `User`, with the `FlagPurpose` and `UserRole` enums. There is no application to start yet. Build it and run the test from the repository root:
 
 ```bash
 mise run build
 ```
 
-The task runs `mvn -B verify`, which compiles the classes, runs the JUnit tests, and packages `target/feature-flag-manager-1.0-SNAPSHOT.jar`. Without mise tasks, run `mise exec -- mvn verify`.
-
-| Class | Fields | Relationships |
-| --- | --- | --- |
-| [`Project`](src/main/java/pl/edu/pg/eti/kask/featureflags/project/entity/Project.java) | `name: String`, `description: String`, `createdOn: LocalDate`, `archived: boolean` | Has many flags |
-| [`FeatureFlag`](src/main/java/pl/edu/pg/eti/kask/featureflags/flag/entity/FeatureFlag.java) | `key: String`, `description: String`, `enabled: boolean`, `purpose: FlagPurpose`, `reviewOn: LocalDate` | Belongs to one project and one owner |
-| [`User`](src/main/java/pl/edu/pg/eti/kask/featureflags/user/entity/User.java) | `login: String`, `displayName: String`, `registeredOn: LocalDate`, `role: UserRole` | Owns many flags |
-
-Each class also has a `UUID id`. [`FlagPurpose`](src/main/java/pl/edu/pg/eti/kask/featureflags/flag/entity/FlagPurpose.java) and [`UserRole`](src/main/java/pl/edu/pg/eti/kask/featureflags/user/entity/UserRole.java) are the enums. Together they form the required `Project` 1:N `FeatureFlag` N:1 `User` structure.
-
-[Project Lombok](https://projectlombok.org/) generates accessors, constructors, builders, and `toString`, as in the course examples. `toString` skips relationship fields to avoid infinite recursion between both sides. `equals` and `hashCode` are written by hand: instances with the same assigned identifier are equal, an instance without an identifier is equal only to itself, and the hash code is constant for each class so it stays valid when an identifier is assigned later. [.mvn/jvm.config](.mvn/jvm.config) allows Lombok's `sun.misc.Unsafe` access under JDK 25, which otherwise prints deprecation warnings during compilation.
-
-[ExampleScenario](src/test/java/pl/edu/pg/eti/kask/featureflags/ExampleScenario.java) provides reproducible test data: the THEME.md example with two projects, four users, and four flags with fixed identifiers. [DomainModelTest](src/test/java/pl/edu/pg/eti/kask/featureflags/DomainModelTest.java) uses it to check both sides of the relationships, `toString`, equality with and without identifiers, and default flag lists.
+This runs `mvn -B verify`. [.mvn/jvm.config](.mvn/jvm.config) silences Lombok's `sun.misc.Unsafe` warnings under JDK 25.
 
 ## VS Code and HTTP requests
 
