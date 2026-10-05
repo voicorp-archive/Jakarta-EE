@@ -12,3 +12,7 @@ run = ["java -version", "javac -version", "mvn -version", "node --version", "bru
 description = "Run the Bruno HTTP collection against the local server"
 dir = "{{config_root}}/bruno"
 run = "bru run --env local -r"
+
+[tasks.build]
+description = "Compile, test, and package the application"
+run = "mvn -B verify"
