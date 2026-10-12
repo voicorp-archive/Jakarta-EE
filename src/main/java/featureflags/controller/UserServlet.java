@@ -56,7 +56,6 @@ public class UserServlet extends HttpServlet {
                 response.sendError(HttpServletResponse.SC_NOT_FOUND);
             }
         } else if (avatar.matches()) {
-
             Optional<byte[]> found = avatarService.find(id(avatar));
             if (found.isPresent()) {
                 response.setContentType("image/png");
