@@ -25,11 +25,10 @@ Relationships: `Project` 1:N `FeatureFlag` N:1 `User`.
 | --- | --- |
 | `mise tasks` | List all tasks |
 | `mise run check` | Show the Java and Maven versions in use |
-| `mise run build` | Compile, test, and package (`mvn verify`) |
-| `mise run test` | Run unit tests |
+| `mise run build` | Compile and package (`mvn package`) |
 | `mise run clean` | Delete `target/` |
 
-Every task is a plain Maven command, so `mvn verify` etc. work too if you already have JDK 25 and Maven.
+Every task is a plain Maven command, so `mvn package` etc. work too if you already have JDK 25 and Maven.
 
 With mise activated in your shell (the devcontainer does this for you), `java` and `mvn` resolve to the pinned versions inside this directory. For an IDE outside the container, use the directories printed by `mise where java` and `mise where maven`.
 
