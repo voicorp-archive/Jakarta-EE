@@ -16,7 +16,7 @@ Relationships: `Project` 1:N `FeatureFlag` N:1 `User`.
 
 ## Lab 1: servlets
 
-Users (in memory) and their avatars (PNG files on disk), served by `UserServlet`.
+Users (in memory) and their avatars (PNG files on disk), served by `UserServlet` and `AvatarServlet`.
 
 ### Running
 
@@ -35,10 +35,10 @@ Open [request.http](request.http) with the [REST Client](https://marketplace.vis
 | --- | --- | --- | --- |
 | `GET` | `/api/users` | 200 JSON | |
 | `GET` | `/api/users/{id}` | 200 JSON | 404 |
-| `GET` | `/api/users/{id}/avatar` | 200 `image/png` | 404 user or avatar missing |
-| `POST` | `/api/users/{id}/avatar` | 201 + `Location` | 404 user missing, 409 avatar exists, 415 not `image/png` |
-| `PUT` | `/api/users/{id}/avatar` | 204 | 404 user or avatar missing, 415 |
-| `DELETE` | `/api/users/{id}/avatar` | 204 | 404 user or avatar missing |
+| `GET` | `/api/avatars/{userId}` | 200 `image/png` | 404 user or avatar missing |
+| `POST` | `/api/avatars/{userId}` | 201 + `Location` | 404 user missing, 409 avatar exists, 415 not `image/png` |
+| `PUT` | `/api/avatars/{userId}` | 204 | 404 user or avatar missing, 415 |
+| `DELETE` | `/api/avatars/{userId}` | 204 | 404 user or avatar missing |
 
 Upload bodies are raw PNG bytes with `Content-Type: image/png`.
 

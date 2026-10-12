@@ -28,55 +28,55 @@ Content-Type: application/json
 {}
 
 ### Get avatar before upload -> 404
-GET {{baseUrl}}/users/{{josef}}/avatar
+GET {{baseUrl}}/avatars/{{josef}}
 
 ### Upload avatar -> 201 with Location header
-POST {{baseUrl}}/users/{{josef}}/avatar
+POST {{baseUrl}}/avatars/{{josef}}
 Content-Type: image/png
 
 < ./test-data/avatars/josef.png
 
 ### Upload again while one exists -> 409
-POST {{baseUrl}}/users/{{josef}}/avatar
+POST {{baseUrl}}/avatars/{{josef}}
 Content-Type: image/png
 
 < ./test-data/avatars/josef.png
 
 ### Get avatar -> 200, image/png
-GET {{baseUrl}}/users/{{josef}}/avatar
+GET {{baseUrl}}/avatars/{{josef}}
 
 ### Overwrite avatar -> 204
-PUT {{baseUrl}}/users/{{josef}}/avatar
+PUT {{baseUrl}}/avatars/{{josef}}
 Content-Type: image/png
 
 < ./test-data/avatars/blackcap.png
 
 ### Get overwritten avatar -> 200, now Black Cap's image
-GET {{baseUrl}}/users/{{josef}}/avatar
+GET {{baseUrl}}/avatars/{{josef}}
 
 ### Overwrite an avatar that does not exist -> 404
-PUT {{baseUrl}}/users/{{berta}}/avatar
+PUT {{baseUrl}}/avatars/{{berta}}
 Content-Type: image/png
 
 < ./test-data/avatars/berta.png
 
 ### Wrong Content-Type -> 415
-POST {{baseUrl}}/users/{{berta}}/avatar
+POST {{baseUrl}}/avatars/{{berta}}
 Content-Type: text/plain
 
 This is not an image.
 
 ### Upload avatar for a user that does not exist -> 404
-POST {{baseUrl}}/users/{{missing}}/avatar
+POST {{baseUrl}}/avatars/{{missing}}
 Content-Type: image/png
 
 < ./test-data/avatars/berta.png
 
 ### Delete avatar -> 204
-DELETE {{baseUrl}}/users/{{josef}}/avatar
+DELETE {{baseUrl}}/avatars/{{josef}}
 
 ### Delete again -> 404
-DELETE {{baseUrl}}/users/{{josef}}/avatar
+DELETE {{baseUrl}}/avatars/{{josef}}
 
 ### Get deleted avatar -> 404
-GET {{baseUrl}}/users/{{josef}}/avatar
+GET {{baseUrl}}/avatars/{{josef}}
