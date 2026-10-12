@@ -1,43 +1,33 @@
 package featureflags.service;
 
 import featureflags.repository.AvatarRepository;
+import lombok.RequiredArgsConstructor;
 
+import java.io.IOException;
 import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Business operations on avatars. A user has at most one avatar, identified by the user's id.
+ * A user has at most one avatar, identified by the user's id.
  */
+@RequiredArgsConstructor
 public class AvatarService {
 
     private final AvatarRepository avatarRepository;
 
-    public AvatarService(AvatarRepository avatarRepository) {
-        this.avatarRepository = avatarRepository;
-    }
-
-    public Optional<byte[]> find(UUID userId) {
+    public Optional<byte[]> find(UUID userId) throws IOException {
         return avatarRepository.find(userId);
     }
 
-    /**
-     * @return {@code false} if the user already has an avatar
-     */
-    public boolean create(UUID userId, byte[] avatar) {
+    public boolean create(UUID userId, byte[] avatar) throws IOException {
         return avatarRepository.create(userId, avatar);
     }
 
-    /**
-     * @return {@code false} if the user has no avatar to overwrite
-     */
-    public boolean update(UUID userId, byte[] avatar) {
+    public boolean update(UUID userId, byte[] avatar) throws IOException {
         return avatarRepository.update(userId, avatar);
     }
 
-    /**
-     * @return {@code false} if the user has no avatar to delete
-     */
-    public boolean delete(UUID userId) {
+    public boolean delete(UUID userId) throws IOException {
         return avatarRepository.delete(userId);
     }
 

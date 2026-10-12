@@ -1,42 +1,26 @@
 package featureflags.model;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 /**
- * Category: an application or product whose flags are grouped together.
+ * Category: groups flags of one application.
  */
 @Getter
 @Setter
 @Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString(exclude = "flags")
 public class Project {
 
     private UUID id;
-
     private String name;
-
     private String description;
-
     private LocalDate createdOn;
-
     private boolean archived;
-
-    /**
-     * One project has many flags (1:N).
-     */
-    @Builder.Default
-    private List<FeatureFlag> flags = new ArrayList<>();
+    private List<FeatureFlag> flags;
 
 }

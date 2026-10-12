@@ -1,12 +1,11 @@
-<server description="Feature Flag Manager">
+<server>
 
     <featureManager>
         <feature>servlet-6.1</feature>
         <feature>jsonb-3.0</feature>
     </featureManager>
 
-    <httpEndpoint id="defaultHttpEndpoint" httpPort="9080"/>
-
+    <!-- HTTP port defaults to 9080. -->
     <webApplication location="feature-flag-manager.war" contextRoot="/"/>
 
 </server>
