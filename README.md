@@ -46,7 +46,7 @@ Upload bodies are raw PNG bytes with `Content-Type: image/png`.
 
 The avatar directory is the `avatarDirectory` context parameter in [web.xml](src/main/webapp/WEB-INF/web.xml). Maven fills it in at build time from the `avatar.directory` property in [pom.xml](pom.xml), by default `.data/lab-1/avatars` inside the project. Override it without editing any file with `mvn -Davatar.directory=/some/path liberty:run`. Avatars survive restarts; delete that directory to start clean.
 
-On startup the application loads four users with fixed ids (`admin`, `alice`, `bob`, `carol`), so `request.http` works across restarts. Sample images are in [test-data/avatars](test-data/avatars).
+On startup the application loads four users with fixed ids, named after robots from Machinarium (`mayor`, `josef`, `berta`, `blackcap`), so `request.http` works across restarts. Sample images in [test-data/avatars](test-data/avatars) are Gravatar robohash images.
 
 ## Development environment
 

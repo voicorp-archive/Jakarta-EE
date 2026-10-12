@@ -3,10 +3,10 @@
 # Works with the VS Code REST Client extension and the IntelliJ IDEA HTTP Client.
 
 @baseUrl = http://localhost:9080/api
-@admin = c4804e0f-769e-4ab9-9ebe-0578fb4f00a6
-@alice = 81e1c2a9-7f57-439b-b53d-6db88b071e4e
-@bob = ed6cfb2a-cad7-47dd-9b56-9d1e3c7a4197
-@carol = f08ef7e3-7f2a-4378-b1fb-2922d730c70d
+@mayor = c4804e0f-769e-4ab9-9ebe-0578fb4f00a6
+@josef = 81e1c2a9-7f57-439b-b53d-6db88b071e4e
+@berta = ed6cfb2a-cad7-47dd-9b56-9d1e3c7a4197
+@blackcap = f08ef7e3-7f2a-4378-b1fb-2922d730c70d
 @missing = 00000000-0000-0000-0000-000000000000
 
 ### Users ###############################################################
@@ -16,7 +16,7 @@ GET {{baseUrl}}/users
 Accept: application/json
 
 ### Get one user -> 200, JSON
-GET {{baseUrl}}/users/{{alice}}
+GET {{baseUrl}}/users/{{josef}}
 Accept: application/json
 
 ### Get a user that does not exist -> 404
@@ -36,40 +36,40 @@ Content-Type: application/json
 ### Avatars ##############################################################
 
 ### Get avatar before upload -> 404
-GET {{baseUrl}}/users/{{alice}}/avatar
+GET {{baseUrl}}/users/{{josef}}/avatar
 
 ### Upload avatar -> 201 with Location header
-POST {{baseUrl}}/users/{{alice}}/avatar
+POST {{baseUrl}}/users/{{josef}}/avatar
 Content-Type: image/png
 
-< ./test-data/avatars/alice.png
+< ./test-data/avatars/josef.png
 
 ### Upload again while one exists -> 409
-POST {{baseUrl}}/users/{{alice}}/avatar
+POST {{baseUrl}}/users/{{josef}}/avatar
 Content-Type: image/png
 
-< ./test-data/avatars/alice.png
+< ./test-data/avatars/josef.png
 
 ### Get avatar -> 200, image/png
-GET {{baseUrl}}/users/{{alice}}/avatar
+GET {{baseUrl}}/users/{{josef}}/avatar
 
 ### Overwrite avatar -> 204
-PUT {{baseUrl}}/users/{{alice}}/avatar
+PUT {{baseUrl}}/users/{{josef}}/avatar
 Content-Type: image/png
 
-< ./test-data/avatars/carol.png
+< ./test-data/avatars/blackcap.png
 
-### Get overwritten avatar -> 200, now the "C" image
-GET {{baseUrl}}/users/{{alice}}/avatar
+### Get overwritten avatar -> 200, now Black Cap's image
+GET {{baseUrl}}/users/{{josef}}/avatar
 
 ### Overwrite an avatar that does not exist -> 404
-PUT {{baseUrl}}/users/{{bob}}/avatar
+PUT {{baseUrl}}/users/{{berta}}/avatar
 Content-Type: image/png
 
-< ./test-data/avatars/bob.png
+< ./test-data/avatars/berta.png
 
 ### Wrong Content-Type -> 415
-POST {{baseUrl}}/users/{{bob}}/avatar
+POST {{baseUrl}}/users/{{berta}}/avatar
 Content-Type: text/plain
 
 This is not an image.
@@ -78,13 +78,13 @@ This is not an image.
 POST {{baseUrl}}/users/{{missing}}/avatar
 Content-Type: image/png
 
-< ./test-data/avatars/bob.png
+< ./test-data/avatars/berta.png
 
 ### Delete avatar -> 204
-DELETE {{baseUrl}}/users/{{alice}}/avatar
+DELETE {{baseUrl}}/users/{{josef}}/avatar
 
 ### Delete again -> 404
-DELETE {{baseUrl}}/users/{{alice}}/avatar
+DELETE {{baseUrl}}/users/{{josef}}/avatar
 
 ### Get deleted avatar -> 404
-GET {{baseUrl}}/users/{{alice}}/avatar
+GET {{baseUrl}}/users/{{josef}}/avatar
