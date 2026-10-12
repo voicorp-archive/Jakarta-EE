@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.util.UUID;
 
 @WebServlet("/api/avatars/*")
-public class AvatarServlet extends ApiServlet {
+public class AvatarServlet extends AbstractResourceServlet {
 
     private AvatarService avatarService;
 

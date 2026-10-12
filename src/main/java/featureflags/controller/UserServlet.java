@@ -12,7 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 @WebServlet("/api/users/*")
-public class UserServlet extends ApiServlet {
+public class UserServlet extends AbstractResourceServlet {
 
     private UserService userService;
 
