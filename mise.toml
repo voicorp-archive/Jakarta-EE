@@ -3,5 +3,17 @@ java = "temurin-25.0.4+101.0.LTS"
 maven = "3.9.16"
 
 [tasks.check]
-description = "Check the project Java and Maven toolchain"
-run = ["java -version", "javac -version", "mvn -version"]
+description = "Show the project Java and Maven versions"
+run = ["java -version", "mvn -version"]
+
+[tasks.build]
+description = "Compile, test, and package the application"
+run = "mvn -B verify"
+
+[tasks.test]
+description = "Run unit tests"
+run = "mvn -B test"
+
+[tasks.clean]
+description = "Delete build output (target/)"
+run = "mvn -B clean"

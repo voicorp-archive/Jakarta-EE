@@ -1,27 +1,25 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/java
+// For format details, see https://aka.ms/devcontainer.json.
 {
-	"name": "Java",
-	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+	"name": "Feature Flag Manager",
 	"image": "mcr.microsoft.com/devcontainers/java:3-25-trixie",
 
+	// mise installs the exact Java and Maven versions from mise.toml and runs the project tasks,
+	// the same way as outside the container.
 	"features": {
-		"ghcr.io/devcontainers/features/java:1": {
-			"version": "none",
-			"installMaven": "false",
-			"installGradle": "false"
+		"ghcr.io/devcontainers-extra/features/mise:1": {}
+	},
+	"postCreateCommand": "mise trust && mise install && (grep -q 'mise activate' ~/.bashrc || echo 'eval \"$(mise activate bash)\"' >> ~/.bashrc)",
+
+	// Open Liberty HTTP port.
+	"forwardPorts": [9080],
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"vscjava.vscode-java-pack",
+				"redhat.vscode-xml",
+				"humao.rest-client"
+			]
 		}
 	}
-
-	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// "forwardPorts": [],
-
-	// Use 'postCreateCommand' to run commands after the container is created.
-	// "postCreateCommand": "java -version",
-
-	// Configure tool-specific properties.
-	// "customizations": {},
-
-	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
-	// "remoteUser": "root"
 }

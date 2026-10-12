@@ -1,29 +1,37 @@
 # Feature flag manager
 
-A Jakarta EE course project. The repository currently contains the project documentation and development environment setup.
+A Jakarta EE course project. See [THEME.md](THEME.md) for the domain and how it maps onto the labs.
+
+## Lab 0: data model
+
+The domain model lives in `src/main/java/pl/edu/pg/eti/kask/featureflags/model`:
+
+| Class | Role in the instructions | Fields (besides `id` and relationships) |
+| --- | --- | --- |
+| `Project` | Category | `name`, `description`, `createdOn: LocalDate`, `archived: boolean` |
+| `FeatureFlag` | Item | `key`, `description`, `enabled: boolean`, `purpose: FlagPurpose`, `reviewOn: LocalDate` |
+| `User` | User | `login`, `displayName`, `registeredOn: LocalDate`, `role: UserRole` |
+
+Relationships: `Project` 1:N `FeatureFlag` N:1 `User`.
 
 ## Development environment
 
-Install [mise](https://mise.jdx.dev/getting-started.html), then run these commands from the repository root:
+[mise.toml](mise.toml) pins Eclipse Temurin JDK 25 and Apache Maven 3.9.16 and defines the project tasks. The same commands work in the devcontainer and on your own machine.
 
-```bash
-mise trust
-mise install
-mise run check
-```
+- **Devcontainer:** open the folder in VS Code and choose *Reopen in Container*. mise and the pinned tools are installed when the container is created.
+- **Own machine:** install [mise](https://mise.jdx.dev/getting-started.html), then run `mise trust && mise install` in the repository root.
 
-[mise.toml](mise.toml) pins Eclipse Temurin JDK 25 and Apache Maven 3.9.16. Mise supplies `JAVA_HOME` and the tool paths when running its tasks or `mise exec` commands. These are project-specific versions; no global Java or Maven setting is required.
+| Command | What it does |
+| --- | --- |
+| `mise tasks` | List all tasks |
+| `mise run check` | Show the Java and Maven versions in use |
+| `mise run build` | Compile, test, and package (`mvn verify`) |
+| `mise run test` | Run unit tests |
+| `mise run clean` | Delete `target/` |
 
-With mise activated in your shell, `java`, `javac`, and `mvn` use the project versions while you are in this directory. Without shell activation, use `mise exec -- <command>`, for example:
+Every task is a plain Maven command, so `mvn verify` etc. work too if you already have JDK 25 and Maven.
 
-```bash
-mise exec -- mvn -version
-mise where java
-```
-
-Use the directory printed by `mise where java` as your IDE's project JDK. Configure the IDE's Maven installation from `mise where maven`, and its Maven runner to use the project JDK.
-
-Java and Maven are enough to start lab 0. Later, Maven will download the pinned Open Liberty runtime and H2 dependency as part of the application setup. H2 will run inside the application server with separate local database files for each lab state. A separate database service is unnecessary.
+With mise activated in your shell (the devcontainer does this for you), `java` and `mvn` resolve to the pinned versions inside this directory. For an IDE outside the container, use the directories printed by `mise where java` and `mise where maven`.
 
 ## Project references
 
@@ -35,4 +43,4 @@ Java and Maven are enough to start lab 0. Later, Maven will download the pinned 
 
 ## Repository hygiene
 
-Keep generated builds in `target/` and local runtime data in `.data/`; both are ignored by Git. Lab implementations and snapshots will be added one verified stage at a time.
+Keep generated builds in `target/` and local runtime data in `.data/`; both are ignored by Git. When submitting, zip the sources without `target/` and `.data/`.
