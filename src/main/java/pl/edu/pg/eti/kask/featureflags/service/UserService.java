@@ -1,6 +1,5 @@
 package pl.edu.pg.eti.kask.featureflags.service;
 
-import pl.edu.pg.eti.kask.featureflags.exception.AlreadyExistsException;
 import pl.edu.pg.eti.kask.featureflags.model.User;
 import pl.edu.pg.eti.kask.featureflags.repository.UserRepository;
 
@@ -28,9 +27,7 @@ public class UserService {
     }
 
     public void create(User user) {
-        if (!userRepository.create(user)) {
-            throw new AlreadyExistsException("User %s already exists".formatted(user.getId()));
-        }
+        userRepository.create(user);
     }
 
 }

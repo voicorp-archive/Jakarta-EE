@@ -12,12 +12,4 @@
         <param-value>${avatar.directory}</param-value>
     </context-param>
 
-    <!-- Listeners run in the order declared here (@WebListener gives no ordering guarantee). -->
-    <listener>
-        <listener-class>pl.edu.pg.eti.kask.featureflags.configuration.CreateServices</listener-class>
-    </listener>
-    <listener>
-        <listener-class>pl.edu.pg.eti.kask.featureflags.configuration.InitializeData</listener-class>
-    </listener>
-
 </web-app>

@@ -28,15 +28,8 @@ public class UserRepository {
         return Optional.ofNullable(users.get(id)).map(UserRepository::copy);
     }
 
-    public boolean exists(UUID id) {
-        return users.containsKey(id);
-    }
-
-    /**
-     * @return {@code false} if a user with the same id is already stored
-     */
-    public boolean create(User user) {
-        return users.putIfAbsent(user.getId(), copy(user)) == null;
+    public void create(User user) {
+        users.put(user.getId(), copy(user));
     }
 
     private static User copy(User user) {
