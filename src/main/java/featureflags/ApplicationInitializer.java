@@ -11,6 +11,7 @@ import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -27,15 +28,15 @@ public class ApplicationInitializer implements ServletContextListener {
         context.setAttribute(UserService.class.getName(), userService);
         context.setAttribute(AvatarService.class.getName(), new AvatarService(new AvatarRepository(avatarDirectory)));
 
-        userService.create(user("c4804e0f-769e-4ab9-9ebe-0578fb4f00a6", "mayor", "Mayor of Machinarium", UserRole.ADMIN));
-        userService.create(user("81e1c2a9-7f57-439b-b53d-6db88b071e4e", "josef", "Josef", UserRole.USER));
-        userService.create(user("ed6cfb2a-cad7-47dd-9b56-9d1e3c7a4197", "berta", "Berta", UserRole.USER));
-        userService.create(user("f08ef7e3-7f2a-4378-b1fb-2922d730c70d", "blackcap", "Black Cap Leader", UserRole.USER));
+        userService.create(user("mayor", "Mayor of Machinarium", UserRole.ADMIN));
+        userService.create(user("josef", "Josef", UserRole.USER));
+        userService.create(user("berta", "Berta", UserRole.USER));
+        userService.create(user("blackcap", "Black Cap Leader", UserRole.USER));
     }
 
-    private static User user(String id, String login, String displayName, UserRole role) {
+    private static User user(String login, String displayName, UserRole role) {
         return User.builder()
-                .id(UUID.fromString(id))
+                .id(UUID.nameUUIDFromBytes(login.getBytes(StandardCharsets.UTF_8)))
                 .login(login)
                 .displayName(displayName)
                 .registeredOn(LocalDate.of(2026, 10, 1))

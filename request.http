@@ -1,8 +1,8 @@
 @baseUrl = http://localhost:9080/api
-@mayor = c4804e0f-769e-4ab9-9ebe-0578fb4f00a6
-@josef = 81e1c2a9-7f57-439b-b53d-6db88b071e4e
-@berta = ed6cfb2a-cad7-47dd-9b56-9d1e3c7a4197
-@blackcap = f08ef7e3-7f2a-4378-b1fb-2922d730c70d
+@mayor = a06850b3-ee66-34c3-8cf2-c877affbf1eb
+@josef = 6d55e02f-385f-3560-9879-fbeb1bb42fb9
+@berta = 43d75035-f949-37ba-9663-83b46374d2e2
+@blackcap = 893dd576-315c-39ee-96ab-ab2c5d86adfb
 @missing = 00000000-0000-0000-0000-000000000000
 
 ### List users -> 200, JSON with 4 users
