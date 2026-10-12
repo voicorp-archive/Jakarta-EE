@@ -1,6 +1,6 @@
-package pl.edu.pg.eti.kask.featureflags.dto;
+package featureflags.dto;
 
-import pl.edu.pg.eti.kask.featureflags.model.User;
+import featureflags.model.User;
 
 import java.util.List;
 import java.util.UUID;

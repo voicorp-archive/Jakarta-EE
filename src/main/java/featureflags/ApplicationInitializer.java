@@ -1,15 +1,15 @@
-package pl.edu.pg.eti.kask.featureflags;
+package featureflags;
 
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
-import pl.edu.pg.eti.kask.featureflags.model.User;
-import pl.edu.pg.eti.kask.featureflags.model.UserRole;
-import pl.edu.pg.eti.kask.featureflags.repository.AvatarRepository;
-import pl.edu.pg.eti.kask.featureflags.repository.UserRepository;
-import pl.edu.pg.eti.kask.featureflags.service.AvatarService;
-import pl.edu.pg.eti.kask.featureflags.service.UserService;
+import featureflags.model.User;
+import featureflags.model.UserRole;
+import featureflags.repository.AvatarRepository;
+import featureflags.repository.UserRepository;
+import featureflags.service.AvatarService;
+import featureflags.service.UserService;
 
 import java.nio.file.Path;
 import java.time.LocalDate;

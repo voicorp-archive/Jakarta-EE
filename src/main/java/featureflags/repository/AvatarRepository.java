@@ -1,4 +1,4 @@
-package pl.edu.pg.eti.kask.featureflags.repository;
+package featureflags.repository;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;

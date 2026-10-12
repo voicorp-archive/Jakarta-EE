@@ -1,4 +1,4 @@
-package pl.edu.pg.eti.kask.featureflags.model;
+package featureflags.model;
 
 /**
  * Role of a panel user.

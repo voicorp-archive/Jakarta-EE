@@ -1,4 +1,4 @@
-package pl.edu.pg.eti.kask.featureflags.controller;
+package featureflags.controller;
 
 import jakarta.json.bind.Jsonb;
 import jakarta.json.bind.JsonbBuilder;
@@ -6,11 +6,11 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import pl.edu.pg.eti.kask.featureflags.dto.GetUserResponse;
-import pl.edu.pg.eti.kask.featureflags.dto.GetUsersResponse;
-import pl.edu.pg.eti.kask.featureflags.model.User;
-import pl.edu.pg.eti.kask.featureflags.service.AvatarService;
-import pl.edu.pg.eti.kask.featureflags.service.UserService;
+import featureflags.dto.GetUserResponse;
+import featureflags.dto.GetUsersResponse;
+import featureflags.model.User;
+import featureflags.service.AvatarService;
+import featureflags.service.UserService;
 
 import java.io.IOException;
 import java.util.Optional;

@@ -1,4 +1,4 @@
-package pl.edu.pg.eti.kask.featureflags.model;
+package featureflags.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -13,28 +13,28 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * A person using the flag management panel.
+ * Category: an application or product whose flags are grouped together.
  */
 @Getter
 @Setter
-@Builder(toBuilder = true)
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString(exclude = "flags")
-public class User {
+public class Project {
 
     private UUID id;
 
-    private String login;
+    private String name;
 
-    private String displayName;
+    private String description;
 
-    private LocalDate registeredOn;
+    private LocalDate createdOn;
 
-    private UserRole role;
+    private boolean archived;
 
     /**
-     * One user owns many flags (1:N).
+     * One project has many flags (1:N).
      */
     @Builder.Default
     private List<FeatureFlag> flags = new ArrayList<>();

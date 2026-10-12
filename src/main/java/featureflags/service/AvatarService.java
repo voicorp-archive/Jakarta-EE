@@ -1,6 +1,6 @@
-package pl.edu.pg.eti.kask.featureflags.service;
+package featureflags.service;
 
-import pl.edu.pg.eti.kask.featureflags.repository.AvatarRepository;
+import featureflags.repository.AvatarRepository;
 
 import java.util.Optional;
 import java.util.UUID;

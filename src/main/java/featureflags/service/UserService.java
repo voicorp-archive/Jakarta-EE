@@ -1,7 +1,7 @@
-package pl.edu.pg.eti.kask.featureflags.service;
+package featureflags.service;
 
-import pl.edu.pg.eti.kask.featureflags.model.User;
-import pl.edu.pg.eti.kask.featureflags.repository.UserRepository;
+import featureflags.model.User;
+import featureflags.repository.UserRepository;
 
 import java.util.List;
 import java.util.Optional;

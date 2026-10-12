@@ -1,7 +1,7 @@
-package pl.edu.pg.eti.kask.featureflags.dto;
+package featureflags.dto;
 
-import pl.edu.pg.eti.kask.featureflags.model.User;
-import pl.edu.pg.eti.kask.featureflags.model.UserRole;
+import featureflags.model.User;
+import featureflags.model.UserRole;
 
 import java.time.LocalDate;
 import java.util.UUID;
