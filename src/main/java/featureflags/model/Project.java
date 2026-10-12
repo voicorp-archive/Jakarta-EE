@@ -8,9 +8,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Category: groups flags of one application.
- */
 @Getter
 @Setter
 @Builder

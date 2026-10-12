@@ -1,22 +1,16 @@
-// For format details, see https://aka.ms/devcontainer.json.
 {
 	"name": "Feature Flag Manager",
 	"image": "mcr.microsoft.com/devcontainers/java:3-25-trixie",
 
-	// mise installs the exact Java and Maven versions from mise.toml and runs the project tasks,
-	// the same way as outside the container.
 	"features": {
 		"ghcr.io/devcontainers-extra/features/mise:1": {}
 	},
 	"postCreateCommand": "mise trust && mise install && (grep -q 'mise activate' ~/.bashrc || echo 'eval \"$(mise activate bash)\"' >> ~/.bashrc)",
 
-	// Open Liberty HTTP port.
 	"forwardPorts": [9080],
 
 	"customizations": {
 		"vscode": {
-			// Override host-specific Java/Maven paths from the user profile, which do not exist in the container.
-			// The language server uses the image's JDK 25; terminals and tasks get the pinned tools from mise.
 			"settings": {
 				"java.jdt.ls.java.home": "/usr/lib/jvm/msopenjdk-current",
 				"java.configuration.runtimes": [
