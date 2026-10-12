@@ -1,6 +1,7 @@
 package featureflags.controller;
 
 import featureflags.dto.GetUserResponse;
+import featureflags.exception.NotFoundException;
 import featureflags.service.UserService;
 import jakarta.json.bind.Jsonb;
 import jakarta.json.bind.JsonbBuilder;
@@ -11,7 +12,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.util.Optional;
 import java.util.UUID;
 
 @WebServlet("/api/users/*")
@@ -29,40 +29,34 @@ public class UserServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        String path = request.getPathInfo();
-        if (path == null || path.equals("/")) {
+        if (isCollection(request)) {
             writeJson(response, userService.findAll().stream().map(GetUserResponse::from).toList());
-            return;
-        }
-        Optional<GetUserResponse> user = id(path).flatMap(userService::find).map(GetUserResponse::from);
-        if (user.isPresent()) {
-            writeJson(response, user.get());
         } else {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND);
+            writeJson(response, GetUserResponse.from(userService.find(id(request))));
         }
     }
 
     @Override
     protected void doDelete(HttpServletRequest request, HttpServletResponse response)
             throws IOException, ServletException {
-        String path = request.getPathInfo();
-        if (path == null || path.equals("/")) {
+        if (isCollection(request)) {
             super.doDelete(request, response);
-            return;
-        }
-        Optional<UUID> id = id(path);
-        if (id.isEmpty() || !userService.delete(id.get())) {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND);
         } else {
+            userService.delete(id(request));
             response.setStatus(HttpServletResponse.SC_NO_CONTENT);
         }
     }
 
-    private static Optional<UUID> id(String path) {
+    private static boolean isCollection(HttpServletRequest request) {
+        String path = request.getPathInfo();
+        return path == null || path.equals("/");
+    }
+
+    private static UUID id(HttpServletRequest request) {
         try {
-            return Optional.of(UUID.fromString(path.substring(1)));
+            return UUID.fromString(request.getPathInfo().substring(1));
         } catch (IllegalArgumentException e) {
-            return Optional.empty();
+            throw new NotFoundException();
         }
     }
 

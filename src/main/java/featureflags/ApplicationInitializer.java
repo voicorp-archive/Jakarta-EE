@@ -24,10 +24,11 @@ public class ApplicationInitializer implements ServletContextListener {
         ServletContext context = event.getServletContext();
         Path avatarDirectory = Path.of(context.getInitParameter("avatarDirectory"));
 
+        UserRepository userRepository = new UserRepository();
         AvatarRepository avatarRepository = new AvatarRepository(avatarDirectory);
-        UserService userService = new UserService(new UserRepository(), avatarRepository);
+        UserService userService = new UserService(userRepository, avatarRepository);
         context.setAttribute(UserService.class.getName(), userService);
-        context.setAttribute(AvatarService.class.getName(), new AvatarService(avatarRepository));
+        context.setAttribute(AvatarService.class.getName(), new AvatarService(userRepository, avatarRepository));
 
         userService.create(user("mayor", "Mayor of Machinarium", UserRole.ADMIN));
         userService.create(user("josef", "Josef", UserRole.USER));
