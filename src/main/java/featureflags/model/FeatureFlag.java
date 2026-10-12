@@ -1,4 +1,4 @@
-package pl.edu.pg.eti.kask.featureflags.model;
+package featureflags.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

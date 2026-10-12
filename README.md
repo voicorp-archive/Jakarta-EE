@@ -4,7 +4,7 @@ A Jakarta EE course project. See [THEME.md](THEME.md) for the domain and how it 
 
 ## Lab 0: data model
 
-The domain model lives in `src/main/java/pl/edu/pg/eti/kask/featureflags/model`:
+The domain model lives in `src/main/java/featureflags/model`:
 
 | Class | Role in the instructions | Fields (besides `id` and relationships) |
 | --- | --- | --- |
