@@ -7,9 +7,6 @@ import java.io.IOException;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * A user has at most one avatar, identified by the user's id.
- */
 @RequiredArgsConstructor
 public class AvatarService {
 

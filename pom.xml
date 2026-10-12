@@ -13,22 +13,15 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
-        <jakartaee-api.version>11.0.0</jakartaee-api.version>
         <lombok.version>1.18.46</lombok.version>
-        <liberty.runtime.version>26.0.0.8</liberty.runtime.version>
-        <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
-        <maven-war-plugin.version>3.4.0</maven-war-plugin.version>
-        <liberty-maven-plugin.version>3.12.1</liberty-maven-plugin.version>
-        <!-- Substituted into web.xml at build time. Override with: mvn -Davatar.directory=/some/path ... -->
         <avatar.directory>${project.basedir}/.data/lab-1/avatars</avatar.directory>
     </properties>
 
     <dependencies>
-        <!-- Provided by the application server at runtime, so not packaged into the WAR. -->
         <dependency>
             <groupId>jakarta.platform</groupId>
             <artifactId>jakarta.jakartaee-web-api</artifactId>
-            <version>${jakartaee-api.version}</version>
+            <version>11.0.0</version>
             <scope>provided</scope>
         </dependency>
 
@@ -47,7 +40,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>${maven-compiler-plugin.version}</version>
+                <version>3.14.1</version>
                 <configuration>
                     <annotationProcessorPaths>
                         <path>
@@ -62,23 +55,21 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
-                <version>${maven-war-plugin.version}</version>
+                <version>3.4.0</version>
                 <configuration>
-                    <!-- Replace ${...} placeholders in web.xml with Maven properties. -->
                     <filteringDeploymentDescriptors>true</filteringDeploymentDescriptors>
                 </configuration>
             </plugin>
 
-            <!-- Downloads Open Liberty into target/liberty and runs the WAR: mvn liberty:run or mvn liberty:dev -->
             <plugin>
                 <groupId>io.openliberty.tools</groupId>
                 <artifactId>liberty-maven-plugin</artifactId>
-                <version>${liberty-maven-plugin.version}</version>
+                <version>3.12.1</version>
                 <configuration>
                     <runtimeArtifact>
                         <groupId>io.openliberty</groupId>
                         <artifactId>openliberty-runtime</artifactId>
-                        <version>${liberty.runtime.version}</version>
+                        <version>26.0.0.8</version>
                         <type>zip</type>
                     </runtimeArtifact>
                 </configuration>

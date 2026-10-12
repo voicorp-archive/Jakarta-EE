@@ -8,9 +8,6 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Users in application memory. Shared by all requests (threads), hence {@link ConcurrentHashMap}.
- */
 public class UserRepository {
 
     private final Map<UUID, User> users = new ConcurrentHashMap<>();

@@ -10,7 +10,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.SneakyThrows;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -19,17 +18,6 @@ import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * <pre>
- * GET    /api/users               list users (JSON)
- * GET    /api/users/{id}          one user (JSON)
- * GET    /api/users/{id}/avatar   avatar (PNG)
- * POST   /api/users/{id}/avatar   upload avatar if none exists
- * PUT    /api/users/{id}/avatar   overwrite existing avatar
- * DELETE /api/users/{id}/avatar   delete avatar
- * </pre>
- * Servlet mappings have no path parameters, so the part after {@code /api/users} (path info) is matched by hand.
- */
 @WebServlet("/api/users/*")
 public class UserServlet extends HttpServlet {
 
@@ -52,12 +40,6 @@ public class UserServlet extends HttpServlet {
         jsonb = JsonbBuilder.create();
     }
 
-    @SneakyThrows
-    @Override
-    public void destroy() {
-        jsonb.close();
-    }
-
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String path = Objects.requireNonNullElse(request.getPathInfo(), "/");
@@ -74,7 +56,7 @@ public class UserServlet extends HttpServlet {
                 response.sendError(HttpServletResponse.SC_NOT_FOUND);
             }
         } else if (avatar.matches()) {
-            // A user that does not exist has no avatar file, so this also covers unknown users.
+
             Optional<byte[]> found = avatarService.find(id(avatar));
             if (found.isPresent()) {
                 response.setContentType("image/png");
@@ -92,7 +74,7 @@ public class UserServlet extends HttpServlet {
             throws IOException, ServletException {
         Matcher avatar = AVATAR.matcher(Objects.requireNonNullElse(request.getPathInfo(), "/"));
         if (!avatar.matches()) {
-            super.doPost(request, response); // 405 Method Not Allowed
+            super.doPost(request, response);
         } else if (userService.find(id(avatar)).isEmpty()) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
         } else if (!"image/png".equals(request.getContentType())) {
@@ -110,7 +92,7 @@ public class UserServlet extends HttpServlet {
             throws IOException, ServletException {
         Matcher avatar = AVATAR.matcher(Objects.requireNonNullElse(request.getPathInfo(), "/"));
         if (!avatar.matches()) {
-            super.doPut(request, response); // 405 Method Not Allowed
+            super.doPut(request, response);
         } else if (!"image/png".equals(request.getContentType())) {
             response.sendError(HttpServletResponse.SC_UNSUPPORTED_MEDIA_TYPE);
         } else if (!avatarService.update(id(avatar), request.getInputStream().readAllBytes())) {
@@ -125,7 +107,7 @@ public class UserServlet extends HttpServlet {
             throws IOException, ServletException {
         Matcher avatar = AVATAR.matcher(Objects.requireNonNullElse(request.getPathInfo(), "/"));
         if (!avatar.matches()) {
-            super.doDelete(request, response); // 405 Method Not Allowed
+            super.doDelete(request, response);
         } else if (!avatarService.delete(id(avatar))) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
         } else {

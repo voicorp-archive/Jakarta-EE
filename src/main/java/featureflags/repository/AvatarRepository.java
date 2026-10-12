@@ -8,9 +8,6 @@ import java.nio.file.Path;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Avatars stored as {@code <userId>.png} files in the configured directory.
- */
 @RequiredArgsConstructor
 public class AvatarRepository {
 
@@ -21,9 +18,6 @@ public class AvatarRepository {
         return Files.exists(file) ? Optional.of(Files.readAllBytes(file)) : Optional.empty();
     }
 
-    /**
-     * @return {@code false} if the avatar already exists
-     */
     public boolean create(UUID userId, byte[] avatar) throws IOException {
         Path file = file(userId);
         if (Files.exists(file)) {
@@ -34,9 +28,6 @@ public class AvatarRepository {
         return true;
     }
 
-    /**
-     * @return {@code false} if there is no avatar to overwrite
-     */
     public boolean update(UUID userId, byte[] avatar) throws IOException {
         Path file = file(userId);
         if (!Files.exists(file)) {
@@ -46,9 +37,6 @@ public class AvatarRepository {
         return true;
     }
 
-    /**
-     * @return {@code false} if there is no avatar to delete
-     */
     public boolean delete(UUID userId) throws IOException {
         return Files.deleteIfExists(file(userId));
     }

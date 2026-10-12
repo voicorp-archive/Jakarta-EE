@@ -7,9 +7,6 @@ import lombok.Setter;
 import java.time.LocalDate;
 import java.util.UUID;
 
-/**
- * Item: belongs to one project and is owned by one user.
- */
 @Getter
 @Setter
 @Builder
