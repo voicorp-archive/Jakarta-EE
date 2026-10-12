@@ -35,6 +35,7 @@ Open [request.http](request.http) with the [REST Client](https://marketplace.vis
 | --- | --- | --- | --- |
 | `GET` | `/api/users` | 200 JSON | |
 | `GET` | `/api/users/{id}` | 200 JSON | 404 |
+| `DELETE` | `/api/users/{id}` | 204, also deletes the avatar | 404 |
 | `GET` | `/api/avatars/{userId}` | 200 `image/png` | 404 user or avatar missing |
 | `POST` | `/api/avatars/{userId}` | 201 + `Location` | 404 user missing, 409 avatar exists, 415 not `image/png` |
 | `PUT` | `/api/avatars/{userId}` | 204 | 404 user or avatar missing, 415 |

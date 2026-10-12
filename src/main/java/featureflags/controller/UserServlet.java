@@ -4,6 +4,7 @@ import featureflags.dto.GetUserResponse;
 import featureflags.service.UserService;
 import jakarta.json.bind.Jsonb;
 import jakarta.json.bind.JsonbBuilder;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -38,6 +39,22 @@ public class UserServlet extends HttpServlet {
             writeJson(response, user.get());
         } else {
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
+        }
+    }
+
+    @Override
+    protected void doDelete(HttpServletRequest request, HttpServletResponse response)
+            throws IOException, ServletException {
+        String path = request.getPathInfo();
+        if (path == null || path.equals("/")) {
+            super.doDelete(request, response);
+            return;
+        }
+        Optional<UUID> id = id(path);
+        if (id.isEmpty() || !userService.delete(id.get())) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND);
+        } else {
+            response.setStatus(HttpServletResponse.SC_NO_CONTENT);
         }
     }
 

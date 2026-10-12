@@ -24,4 +24,8 @@ public class UserRepository {
         users.put(user.getId(), user);
     }
 
+    public boolean delete(UUID id) {
+        return users.remove(id) != null;
+    }
+
 }

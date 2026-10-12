@@ -80,3 +80,13 @@ DELETE {{baseUrl}}/avatars/{{josef}}
 
 ### Get deleted avatar -> 404
 GET {{baseUrl}}/avatars/{{josef}}
+
+### Delete user (also deletes their avatar) -> 204
+DELETE {{baseUrl}}/users/{{blackcap}}
+
+### Delete the same user again -> 404
+DELETE {{baseUrl}}/users/{{blackcap}}
+
+### Get deleted user -> 404 (restart the server to restore test users)
+GET {{baseUrl}}/users/{{blackcap}}
+Accept: application/json
