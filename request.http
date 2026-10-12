@@ -5,88 +5,108 @@
 @blackcap = 893dd576-315c-39ee-96ab-ab2c5d86adfb
 @missing = 00000000-0000-0000-0000-000000000000
 
-### List users -> 200, JSON with 4 users
+###-----------------------------------------------------------------------------
+# List users -> 200, JSON with 4 users
 GET {{baseUrl}}/users
 Accept: application/json
 
-### Get one user -> 200, JSON
+###-----------------------------------------------------------------------------
+# Get one user -> 200, JSON
 GET {{baseUrl}}/users/{{josef}}
 Accept: application/json
 
-### Get a user that does not exist -> 404
+###-----------------------------------------------------------------------------
+# Get a user that does not exist -> 404
 GET {{baseUrl}}/users/{{missing}}
 Accept: application/json
 
-### Malformed id -> 404 (no such resource)
+###-----------------------------------------------------------------------------
+# Malformed id -> 404 (no such resource)
 GET {{baseUrl}}/users/not-a-uuid
 Accept: application/json
 
-### Users cannot be created in this lab -> 405
+###-----------------------------------------------------------------------------
+# Users cannot be created in this lab -> 405
 POST {{baseUrl}}/users
 Content-Type: application/json
 
 {}
 
-### Get avatar before upload -> 404
+###-----------------------------------------------------------------------------
+# Get avatar before upload -> 404
 GET {{baseUrl}}/avatars/{{josef}}
 
-### Upload avatar -> 201 with Location header
+###-----------------------------------------------------------------------------
+# Upload avatar -> 201 with Location header
 POST {{baseUrl}}/avatars/{{josef}}
 Content-Type: image/png
 
 < ./test-data/avatars/josef.png
 
-### Upload again while one exists -> 409
+###-----------------------------------------------------------------------------
+# Upload again while one exists -> 409
 POST {{baseUrl}}/avatars/{{josef}}
 Content-Type: image/png
 
 < ./test-data/avatars/josef.png
 
-### Get avatar -> 200, image/png
+###-----------------------------------------------------------------------------
+# Get avatar -> 200, image/png
 GET {{baseUrl}}/avatars/{{josef}}
 
-### Overwrite avatar -> 204
+###-----------------------------------------------------------------------------
+# Overwrite avatar -> 204
 PUT {{baseUrl}}/avatars/{{josef}}
 Content-Type: image/png
 
 < ./test-data/avatars/blackcap.png
 
-### Get overwritten avatar -> 200, now Black Cap's image
+###-----------------------------------------------------------------------------
+# Get overwritten avatar -> 200, now Black Cap's image
 GET {{baseUrl}}/avatars/{{josef}}
 
-### Overwrite an avatar that does not exist -> 404
+###-----------------------------------------------------------------------------
+# Overwrite an avatar that does not exist -> 404
 PUT {{baseUrl}}/avatars/{{berta}}
 Content-Type: image/png
 
 < ./test-data/avatars/berta.png
 
-### Wrong Content-Type -> 415
+###-----------------------------------------------------------------------------
+# Wrong Content-Type -> 415
 POST {{baseUrl}}/avatars/{{berta}}
 Content-Type: text/plain
 
 This is not an image.
 
-### Upload avatar for a user that does not exist -> 404
+###-----------------------------------------------------------------------------
+# Upload avatar for a user that does not exist -> 404
 POST {{baseUrl}}/avatars/{{missing}}
 Content-Type: image/png
 
 < ./test-data/avatars/berta.png
 
-### Delete avatar -> 204
+###-----------------------------------------------------------------------------
+# Delete avatar -> 204
 DELETE {{baseUrl}}/avatars/{{josef}}
 
-### Delete again -> 404
+###-----------------------------------------------------------------------------
+# Delete again -> 404
 DELETE {{baseUrl}}/avatars/{{josef}}
 
-### Get deleted avatar -> 404
+###-----------------------------------------------------------------------------
+# Get deleted avatar -> 404
 GET {{baseUrl}}/avatars/{{josef}}
 
-### Delete user (also deletes their avatar) -> 204
+###-----------------------------------------------------------------------------
+# Delete user (also deletes their avatar) -> 204
 DELETE {{baseUrl}}/users/{{blackcap}}
 
-### Delete the same user again -> 404
+###-----------------------------------------------------------------------------
+# Delete the same user again -> 404
 DELETE {{baseUrl}}/users/{{blackcap}}
 
-### Get deleted user -> 404 (restart the server to restore test users)
+###-----------------------------------------------------------------------------
+# Get deleted user -> 404 (restart the server to restore test users)
 GET {{baseUrl}}/users/{{blackcap}}
 Accept: application/json
