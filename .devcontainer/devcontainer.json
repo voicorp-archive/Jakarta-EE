@@ -15,6 +15,20 @@
 
 	"customizations": {
 		"vscode": {
+			// Override host-specific Java/Maven paths from the user profile, which do not exist in the container.
+			// The language server uses the image's JDK 25; terminals and tasks get the pinned tools from mise.
+			"settings": {
+				"java.jdt.ls.java.home": "/usr/lib/jvm/msopenjdk-current",
+				"java.configuration.runtimes": [
+					{ "name": "JavaSE-25", "path": "/usr/lib/jvm/msopenjdk-current", "default": true }
+				],
+				"maven.executable.path": "",
+				"maven.terminal.customEnv": [],
+				"terminal.integrated.env.linux": {
+					"JAVA_HOME": "/usr/lib/jvm/msopenjdk-current",
+					"PATH": "${env:PATH}"
+				}
+			},
 			"extensions": [
 				"vscjava.vscode-java-pack",
 				"redhat.vscode-xml",
