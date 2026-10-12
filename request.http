@@ -27,7 +27,7 @@ Accept: application/json
 GET {{baseUrl}}/users/not-a-uuid
 Accept: application/json
 
-### Users cannot be created in this lab -> 405 with Allow header
+### Users cannot be created in this lab -> 405
 POST {{baseUrl}}/users
 Content-Type: application/json
 
