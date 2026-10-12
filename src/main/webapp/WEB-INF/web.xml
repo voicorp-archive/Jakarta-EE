@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+
+    <!-- Directory where avatar files are stored. Change it here; no Java source changes are needed.
+         The placeholder below is filled in by Maven at build time from the avatar.directory property in pom.xml
+         (default: <project>/.data/lab-1/avatars). A literal absolute path works as well. -->
+    <context-param>
+        <param-name>avatarDirectory</param-name>
+        <param-value>${avatar.directory}</param-value>
+    </context-param>
+
+    <!-- Listeners run in the order declared here (@WebListener gives no ordering guarantee). -->
+    <listener>
+        <listener-class>pl.edu.pg.eti.kask.featureflags.configuration.CreateServices</listener-class>
+    </listener>
+    <listener>
+        <listener-class>pl.edu.pg.eti.kask.featureflags.configuration.InitializeData</listener-class>
+    </listener>
+
+</web-app>

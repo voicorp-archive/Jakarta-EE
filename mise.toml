@@ -17,3 +17,17 @@ run = "mvn -B test"
 [tasks.clean]
 description = "Delete build output (target/)"
 run = "mvn -B clean"
+
+[tasks.dev]
+description = "Start Open Liberty in dev mode: redeploys on code changes (type q + Enter to stop)"
+run = "mvn liberty:dev"
+raw = true
+
+[tasks.run]
+description = "Build and start Open Liberty in the foreground (Ctrl+C to stop)"
+run = "mvn liberty:run"
+raw = true
+
+[tasks."clean:data"]
+description = "Delete runtime data of this lab (uploaded avatars in .data/lab-1)"
+run = "rm -rf .data/lab-1"
