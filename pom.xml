@@ -14,7 +14,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
         <lombok.version>1.18.46</lombok.version>
-        <avatar.directory>${project.basedir}/.data/lab-1/avatars</avatar.directory>
+        <avatar.directory>${project.basedir}/.data/avatars</avatar.directory>
     </properties>
 
     <dependencies>
