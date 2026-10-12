@@ -1,9 +1,7 @@
 package featureflags.controller;
 
-import featureflags.exception.NotFoundException;
 import featureflags.service.AvatarService;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -11,7 +9,7 @@ import java.io.IOException;
 import java.util.UUID;
 
 @WebServlet("/api/avatars/*")
-public class AvatarServlet extends HttpServlet {
+public class AvatarServlet extends ApiServlet {
 
     private AvatarService avatarService;
 
@@ -54,18 +52,6 @@ public class AvatarServlet extends HttpServlet {
     protected void doDelete(HttpServletRequest request, HttpServletResponse response) throws IOException {
         avatarService.delete(id(request));
         response.setStatus(HttpServletResponse.SC_NO_CONTENT);
-    }
-
-    private static UUID id(HttpServletRequest request) {
-        String path = request.getPathInfo();
-        if (path == null) {
-            throw new NotFoundException();
-        }
-        try {
-            return UUID.fromString(path.substring(1));
-        } catch (IllegalArgumentException e) {
-            throw new NotFoundException();
-        }
     }
 
     private static boolean isPng(HttpServletRequest request) {
