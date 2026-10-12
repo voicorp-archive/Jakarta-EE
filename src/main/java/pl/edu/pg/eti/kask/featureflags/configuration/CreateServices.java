@@ -33,7 +33,6 @@ public class CreateServices implements ServletContextListener {
 
         context.setAttribute(UserService.class.getName(), new UserService(userRepository));
         context.setAttribute(AvatarService.class.getName(), new AvatarService(userRepository, avatarRepository));
-        context.log("Avatars are stored in " + Path.of(avatarDirectory).toAbsolutePath());
     }
 
 }

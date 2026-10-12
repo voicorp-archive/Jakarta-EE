@@ -36,15 +36,15 @@ Open [request.http](request.http) with the [REST Client](https://marketplace.vis
 | `GET` | `/api/users` | 200 JSON | |
 | `GET` | `/api/users/{id}` | 200 JSON | 404 |
 | `GET` | `/api/users/{id}/avatar` | 200 `image/png` | 404 user or avatar missing |
-| `POST` | `/api/users/{id}/avatar` | 201 + `Location` | 404 user missing, 409 avatar exists, 415 not `image/png`, 400 body is not a PNG |
-| `PUT` | `/api/users/{id}/avatar` | 204 | 404 user or avatar missing, 415, 400 |
+| `POST` | `/api/users/{id}/avatar` | 201 + `Location` | 404 user missing, 409 avatar exists, 415 not `image/png` |
+| `PUT` | `/api/users/{id}/avatar` | 204 | 404 user or avatar missing, 415 |
 | `DELETE` | `/api/users/{id}/avatar` | 204 | 404 user or avatar missing |
 
 Upload bodies are raw PNG bytes with `Content-Type: image/png`.
 
 ### Configuration and test data
 
-The avatar directory is the `avatarDirectory` context parameter in [web.xml](src/main/webapp/WEB-INF/web.xml). Maven fills it in at build time from the `avatar.directory` property in [pom.xml](pom.xml), by default `.data/lab-1/avatars` inside the project. Override it without editing any file with `mvn -Davatar.directory=/some/path liberty:run`. Avatars survive restarts; `mise run clean:data` deletes them.
+The avatar directory is the `avatarDirectory` context parameter in [web.xml](src/main/webapp/WEB-INF/web.xml). Maven fills it in at build time from the `avatar.directory` property in [pom.xml](pom.xml), by default `.data/lab-1/avatars` inside the project. Override it without editing any file with `mvn -Davatar.directory=/some/path liberty:run`. Avatars survive restarts; delete that directory to start clean.
 
 On startup the application loads four users with fixed ids (`admin`, `alice`, `bob`, `carol`), so `request.http` works across restarts. Sample images are in [test-data/avatars](test-data/avatars).
 
@@ -60,10 +60,8 @@ On startup the application loads four users with fixed ids (`admin`, `alice`, `b
 | `mise tasks` | List all tasks |
 | `mise run dev` / `mise run run` | Start the application (see above) |
 | `mise run check` | Show the Java and Maven versions in use |
-| `mise run build` | Compile, test, and package (`mvn verify`) |
-| `mise run test` | Run unit tests |
+| `mise run build` | Compile and package (`mvn package`) |
 | `mise run clean` | Delete `target/` |
-| `mise run clean:data` | Delete uploaded avatars |
 
 Every task is a plain Maven command, so `mvn verify` etc. work too if you already have JDK 25 and Maven.
 

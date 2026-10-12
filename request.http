@@ -72,13 +72,7 @@ Content-Type: image/png
 POST {{baseUrl}}/users/{{bob}}/avatar
 Content-Type: text/plain
 
-< ./test-data/avatars/not-an-image.txt
-
-### Claims to be PNG but is not -> 400
-POST {{baseUrl}}/users/{{bob}}/avatar
-Content-Type: image/png
-
-< ./test-data/avatars/not-an-image.txt
+This is not an image.
 
 ### Upload avatar for a user that does not exist -> 404
 POST {{baseUrl}}/users/{{missing}}/avatar

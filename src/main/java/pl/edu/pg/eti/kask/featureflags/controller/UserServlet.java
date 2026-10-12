@@ -10,7 +10,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import pl.edu.pg.eti.kask.featureflags.dto.GetUserResponse;
 import pl.edu.pg.eti.kask.featureflags.dto.GetUsersResponse;
 import pl.edu.pg.eti.kask.featureflags.exception.AlreadyExistsException;
-import pl.edu.pg.eti.kask.featureflags.exception.InvalidDataException;
 import pl.edu.pg.eti.kask.featureflags.exception.NotFoundException;
 import pl.edu.pg.eti.kask.featureflags.service.AvatarService;
 import pl.edu.pg.eti.kask.featureflags.service.UserService;
@@ -90,8 +89,6 @@ public class UserServlet extends HttpServlet {
             response.sendError(HttpServletResponse.SC_NOT_FOUND, ex.getMessage());
         } catch (AlreadyExistsException ex) {
             response.sendError(HttpServletResponse.SC_CONFLICT, ex.getMessage());
-        } catch (InvalidDataException ex) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, ex.getMessage());
         }
     }
 

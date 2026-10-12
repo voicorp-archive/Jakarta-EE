@@ -7,12 +7,8 @@ description = "Show the project Java and Maven versions"
 run = ["java -version", "mvn -version"]
 
 [tasks.build]
-description = "Compile, test, and package the application"
-run = "mvn -B verify"
-
-[tasks.test]
-description = "Run unit tests"
-run = "mvn -B test"
+description = "Compile and package the application"
+run = "mvn -B package"
 
 [tasks.clean]
 description = "Delete build output (target/)"
@@ -27,7 +23,3 @@ raw = true
 description = "Build and start Open Liberty in the foreground (Ctrl+C to stop)"
 run = "mvn liberty:run"
 raw = true
-
-[tasks."clean:data"]
-description = "Delete runtime data of this lab (uploaded avatars in .data/lab-1)"
-run = "rm -rf .data/lab-1"

@@ -3,7 +3,6 @@ package pl.edu.pg.eti.kask.featureflags.repository;
 import pl.edu.pg.eti.kask.featureflags.model.User;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -22,7 +21,6 @@ public class UserRepository {
     public List<User> findAll() {
         return users.values().stream()
                 .map(UserRepository::copy)
-                .sorted(Comparator.comparing(User::getLogin))
                 .toList();
     }
 
