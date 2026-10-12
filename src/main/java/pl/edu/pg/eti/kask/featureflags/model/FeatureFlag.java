@@ -15,7 +15,7 @@ import java.util.UUID;
  */
 @Getter
 @Setter
-@Builder(toBuilder = true)
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString(exclude = {"project", "owner"})
