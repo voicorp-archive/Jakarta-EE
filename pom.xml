@@ -9,8 +9,6 @@
     <artifactId>feature-flag-manager</artifactId>
     <version>1.0-SNAPSHOT</version>
 
-    <name>Feature Flag Manager</name>
-
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
