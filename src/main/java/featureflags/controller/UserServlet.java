@@ -2,6 +2,7 @@ package featureflags.controller;
 
 import featureflags.dto.GetUserResponse;
 import featureflags.service.UserService;
+import jakarta.inject.Inject;
 import jakarta.json.bind.Jsonb;
 import jakarta.json.bind.JsonbBuilder;
 import jakarta.servlet.ServletException;
@@ -14,13 +15,13 @@ import java.io.IOException;
 @WebServlet("/api/users/*")
 public class UserServlet extends AbstractResourceServlet {
 
+    @Inject
     private UserService userService;
 
     private Jsonb jsonb;
 
     @Override
     public void init() {
-        userService = (UserService) getServletContext().getAttribute(UserService.class.getName());
         jsonb = JsonbBuilder.create();
     }
 

@@ -1,12 +1,10 @@
 @baseUrl = http://localhost:9080/api
-@mayor = a06850b3-ee66-34c3-8cf2-c877affbf1eb
 @josef = 6d55e02f-385f-3560-9879-fbeb1bb42fb9
-@berta = 43d75035-f949-37ba-9663-83b46374d2e2
 @blackcap = 893dd576-315c-39ee-96ab-ab2c5d86adfb
 @missing = 00000000-0000-0000-0000-000000000000
 
 ###-----------------------------------------------------------------------------
-# List users -> 200, JSON with 4 users
+# List users -> 200, JSON with users
 GET {{baseUrl}}/users
 Accept: application/json
 
@@ -21,38 +19,15 @@ GET {{baseUrl}}/users/{{missing}}
 Accept: application/json
 
 ###-----------------------------------------------------------------------------
-# Malformed id -> 404 (no such resource)
-GET {{baseUrl}}/users/not-a-uuid
-Accept: application/json
-
-###-----------------------------------------------------------------------------
-# Users cannot be created in this lab -> 405
-POST {{baseUrl}}/users
-Content-Type: application/json
-
-{}
-
-###-----------------------------------------------------------------------------
-# Get avatar before upload -> 404
+# Get avatar -> 200, 404 if none
 GET {{baseUrl}}/avatars/{{josef}}
 
 ###-----------------------------------------------------------------------------
-# Upload avatar -> 201 with Location header
+# Upload avatar -> 201, 409 if one exists
 POST {{baseUrl}}/avatars/{{josef}}
 Content-Type: image/png
 
 < ./test-data/avatars/josef.png
-
-###-----------------------------------------------------------------------------
-# Upload again while one exists -> 409
-POST {{baseUrl}}/avatars/{{josef}}
-Content-Type: image/png
-
-< ./test-data/avatars/josef.png
-
-###-----------------------------------------------------------------------------
-# Get avatar -> 200, image/png
-GET {{baseUrl}}/avatars/{{josef}}
 
 ###-----------------------------------------------------------------------------
 # Overwrite avatar -> 204
@@ -62,38 +37,9 @@ Content-Type: image/png
 < ./test-data/avatars/blackcap.png
 
 ###-----------------------------------------------------------------------------
-# Get overwritten avatar -> 200, now Black Cap's image
-GET {{baseUrl}}/avatars/{{josef}}
-
-###-----------------------------------------------------------------------------
-# Overwrite an avatar that does not exist -> 404
-PUT {{baseUrl}}/avatars/{{berta}}
-Content-Type: image/png
-
-< ./test-data/avatars/berta.png
-
-###-----------------------------------------------------------------------------
-# Wrong Content-Type -> 415
-POST {{baseUrl}}/avatars/{{berta}}
-Content-Type: text/plain
-
-This is not an image.
-
-###-----------------------------------------------------------------------------
-# Upload avatar for a user that does not exist -> 404
-POST {{baseUrl}}/avatars/{{missing}}
-Content-Type: image/png
-
-< ./test-data/avatars/berta.png
-
-###-----------------------------------------------------------------------------
 # Delete avatar -> 204
 DELETE {{baseUrl}}/avatars/{{josef}}
 
 ###-----------------------------------------------------------------------------
-# Delete again -> 404
-DELETE {{baseUrl}}/avatars/{{josef}}
-
-###-----------------------------------------------------------------------------
-# Get deleted avatar -> 404
-GET {{baseUrl}}/avatars/{{josef}}
+# Delete user -> 204, still gone after restart
+DELETE {{baseUrl}}/users/{{blackcap}}

@@ -1,6 +1,9 @@
 package featureflags.repository;
 
-import lombok.RequiredArgsConstructor;
+import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.servlet.ServletContext;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -8,10 +11,18 @@ import java.nio.file.Path;
 import java.util.Optional;
 import java.util.UUID;
 
-@RequiredArgsConstructor
+@ApplicationScoped
 public class AvatarRepository {
 
-    private final Path directory;
+    @Inject
+    private ServletContext context;
+
+    private Path directory;
+
+    @PostConstruct
+    void init() {
+        directory = Path.of(context.getInitParameter("avatarDirectory"));
+    }
 
     public Optional<byte[]> find(UUID userId) throws IOException {
         Path file = file(userId);

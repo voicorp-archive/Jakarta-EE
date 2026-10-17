@@ -19,6 +19,11 @@ description = "Start Open Liberty in dev mode: redeploys on code changes (type q
 run = "mvn liberty:dev"
 raw = true
 
+[tasks."dev:reset"]
+description = "Delete local data (.data/: database and avatars), then start dev mode with fresh test data"
+run = ["rm -rf .data", "mvn liberty:dev"]
+raw = true
+
 [tasks.run]
 description = "Build and start Open Liberty in the foreground (Ctrl+C to stop)"
 run = "mvn liberty:run"

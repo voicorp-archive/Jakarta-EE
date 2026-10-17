@@ -3,27 +3,27 @@ package featureflags.service;
 import featureflags.exception.ConflictException;
 import featureflags.exception.NotFoundException;
 import featureflags.repository.AvatarRepository;
-import featureflags.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 import java.io.IOException;
 import java.util.UUID;
 
-@RequiredArgsConstructor
+@ApplicationScoped
 public class AvatarService {
 
-    private final UserRepository userRepository;
+    @Inject
+    private UserService userService;
 
-    private final AvatarRepository avatarRepository;
+    @Inject
+    private AvatarRepository avatarRepository;
 
     public byte[] find(UUID userId) throws IOException {
         return avatarRepository.find(userId).orElseThrow(NotFoundException::new);
     }
 
     public void create(UUID userId, byte[] avatar) throws IOException {
-        if (userRepository.find(userId).isEmpty()) {
-            throw new NotFoundException();
-        }
+        userService.find(userId);
         if (!avatarRepository.create(userId, avatar)) {
             throw new ConflictException();
         }

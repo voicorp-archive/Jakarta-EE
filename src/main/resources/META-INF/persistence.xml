@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <persistence-unit name="featureflags" transaction-type="JTA">
+        <scope>jakarta.transaction.TransactionScoped</scope>
+        <jta-data-source>jdbc/featureflags</jta-data-source>
+        <class>featureflags.model.User</class>
+        <class>featureflags.model.Project</class>
+        <class>featureflags.model.FeatureFlag</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="eclipselink.ddl-generation" value="create-tables"/>
+        </properties>
+    </persistence-unit>
+
+</persistence>

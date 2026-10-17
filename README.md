@@ -16,12 +16,13 @@ Relationships: `Project` 1:N `FeatureFlag` N:1 `User`.
 
 ## Lab 1: servlets
 
-Users (in memory) and their avatars (PNG files on disk), served by `UserServlet` and `AvatarServlet`.
+Users and their avatars (PNG files on disk), served by `UserServlet` and `AvatarServlet`. Since lab 2 users are stored in the database instead of memory; the API below is unchanged.
 
 ### Running
 
 ```bash
-mise run dev    # start Open Liberty in dev mode; redeploys on code changes, type q + Enter to stop
+mise run dev        # start Open Liberty in dev mode; redeploys on code changes, type r + Enter to restart, q + Enter to stop
+mise run dev:reset  # same, but first delete .data/ (database and avatars) to start from the test data
 mise run run    # build and start in the foreground; Ctrl+C to stop
 ```
 
@@ -45,9 +46,29 @@ Upload bodies are raw PNG bytes with `Content-Type: image/png`.
 
 ### Configuration and test data
 
-The avatar directory is the `avatarDirectory` context parameter in [web.xml](src/main/webapp/WEB-INF/web.xml). Maven fills it in at build time from the `avatar.directory` property in [pom.xml](pom.xml), by default `.data/avatars` inside the project. Override it without editing any file with `mvn -Davatar.directory=/some/path liberty:run`. Avatars survive restarts; delete that directory to start clean.
+The avatar directory is the `avatarDirectory` context parameter in [web.xml](src/main/webapp/WEB-INF/web.xml). Maven fills it in at build time from the `avatar.directory` property in [pom.xml](pom.xml), by default `.data/avatars` inside the project. Override it without editing any file with `mvn -Davatar.directory=/some/path liberty:run`. Avatars survive restarts; `mise run dev:reset` deletes them.
 
-On startup the application loads four users named after robots from Machinarium (`mayor`, `josef`, `berta`, `blackcap`). Their ids are derived from the login with `UUID.nameUUIDFromBytes`, so they are the same on every run and `request.http` keeps working. Sample images in [test-data/avatars](test-data/avatars) are unmodified Gravatar robohash images.
+On first startup the application loads four users named after robots from Machinarium (`mayor`, `josef`, `berta`, `blackcap`). Their ids are derived from the login with `UUID.nameUUIDFromBytes`, so they are the same on every run and `request.http` keeps working. Sample images in [test-data/avatars](test-data/avatars) are unmodified Gravatar robohash images.
+
+## Lab 2: CDI and JPA
+
+All managed objects are CDI beans (`@ApplicationScoped`) with injected dependencies: repositories in `repository`, services in `service`, and the test data loader `ApplicationInitializer`, which runs on `@Initialized(ApplicationScoped.class)`.
+
+- **Persistence unit:** `featureflags` in [persistence.xml](src/main/resources/META-INF/persistence.xml), using the server's `jdbc/featureflags` data source. The container exposes its `EntityManager` as a CDI bean in `@TransactionScoped` scope; repositories `@Inject` it and services open transactions with `@Transactional`.
+- **Database:** H2 embedded in Open Liberty, stored in the file `.data/lab-2/featureflags.mv.db` (`liberty.var.databaseFile` in [pom.xml](pom.xml), used by [server.xml](src/main/liberty/config/server.xml)). Tables are created on first start.
+- **Entities:** `User` (table `users`), `Project` (`projects`), and `FeatureFlag` (`feature_flags`). `FeatureFlag` has a unidirectional `@ManyToOne` to its `Project`; the user/flag relationship is omitted at this stage. Deleting a project deletes its flags first.
+- **Projects and flags:** `ProjectService` and `FeatureFlagService` provide find, create, update, and delete. There are no controllers for them yet; on every start `ApplicationInitializer` logs each project with its flags (found through `FeatureFlagService.findAllByProject`), for example:
+
+```
+Project Online store:
+  new-checkout enabled=true purpose=RELEASE
+  product-search enabled=false purpose=OPERATIONAL
+Project Customer portal:
+  new-profile enabled=false purpose=RELEASE
+  new-dashboard enabled=true purpose=RELEASE
+```
+
+Test data (four users, two projects, four flags) is inserted only when the `users` table is empty, so changes made through the API survive restarts. Stop the server and run `mise run dev:reset` to start over. The last request in [request.http](request.http) demonstrates this: it deletes a user, and after a restart the user is still gone.
 
 ## Development environment
 
@@ -60,6 +81,7 @@ On startup the application loads four users named after robots from Machinarium 
 | --- | --- |
 | `mise tasks` | List all tasks |
 | `mise run dev` / `mise run run` | Start the application (see above) |
+| `mise run dev:reset` | Delete `.data/` and start dev mode with fresh test data |
 | `mise run check` | Show the Java and Maven versions in use |
 | `mise run build` | Compile and package (`mvn package`) |
 | `mise run clean` | Delete `target/` |

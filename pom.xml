@@ -14,7 +14,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
         <lombok.version>1.18.46</lombok.version>
+        <h2.version>2.4.240</h2.version>
         <avatar.directory>${project.basedir}/.data/avatars</avatar.directory>
+        <liberty.var.databaseFile>${project.basedir}/.data/lab-2/featureflags</liberty.var.databaseFile>
     </properties>
 
     <dependencies>
@@ -72,6 +74,16 @@
                         <version>26.0.0.8</version>
                         <type>zip</type>
                     </runtimeArtifact>
+                    <copyDependencies>
+                        <dependencyGroup>
+                            <location>${project.build.directory}/liberty/wlp/usr/shared/resources/h2</location>
+                            <dependency>
+                                <groupId>com.h2database</groupId>
+                                <artifactId>h2</artifactId>
+                                <version>${h2.version}</version>
+                            </dependency>
+                        </dependencyGroup>
+                    </copyDependencies>
                 </configuration>
             </plugin>
         </plugins>

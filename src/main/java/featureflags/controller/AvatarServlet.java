@@ -1,6 +1,7 @@
 package featureflags.controller;
 
 import featureflags.service.AvatarService;
+import jakarta.inject.Inject;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -11,12 +12,8 @@ import java.util.UUID;
 @WebServlet("/api/avatars/*")
 public class AvatarServlet extends AbstractResourceServlet {
 
+    @Inject
     private AvatarService avatarService;
-
-    @Override
-    public void init() {
-        avatarService = (AvatarService) getServletContext().getAttribute(AvatarService.class.getName());
-    }
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {

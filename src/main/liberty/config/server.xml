@@ -3,7 +3,18 @@
     <featureManager>
         <feature>servlet-6.1</feature>
         <feature>jsonb-3.0</feature>
+        <feature>cdi-4.1</feature>
+        <feature>persistence-3.2</feature>
     </featureManager>
+
+    <library id="h2Lib">
+        <fileset dir="${shared.resource.dir}/h2" includes="*.jar"/>
+    </library>
+
+    <dataSource jndiName="jdbc/featureflags">
+        <jdbcDriver libraryRef="h2Lib"/>
+        <properties url="jdbc:h2:file:${databaseFile}" user="admin" password="password"/>
+    </dataSource>
 
     <webApplication location="feature-flag-manager.war" contextRoot="/"/>
 
