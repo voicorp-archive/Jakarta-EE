@@ -28,3 +28,10 @@ raw = true
 description = "Build and start Open Liberty in the foreground (Ctrl+C to stop)"
 run = "mvn liberty:run"
 raw = true
+
+[tasks.rip]
+description = "Temporarily delete files only the AI assistant uses, these task descriptions, and this task (bring them back with Git)"
+run = [
+    "rm -rf AGENTS.md CONTEXT.md THEME.md README.md Instructions",
+    '''perl -0pi -e 's/^description = .*\n//mg; s/\n\[tasks\.rip\].*//s' mise.toml''',
+]

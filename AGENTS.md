@@ -16,6 +16,8 @@ Develop ahead on `main`. Before starting the next lab, preserve the completed, v
 
 Before a demonstration or submission, tag the verified version as `lab-<number>-v<revision>`. Keep existing tags unchanged.
 
-Apply professor-requested corrections on the corresponding lab branch, then carry relevant fixes forward to later lab branches and `main`, adapting them as needed. Keep later lab features out of earlier lab branches.
+Keep each lab's commits limited to what that lab grades. Make ungraded improvements on `main` as separate commits after preserving `lab/<number>` and before starting the next lab's work.
+
+Treat `lab/<number>` branches as frozen snapshots of what was demonstrated; do not change them afterwards. Apply professor-requested corrections on a new `lab/<number>-fixed` branch created from `lab/<number>`, tag it with the next `lab-<number>-v<revision>`, then merge it into `main` so the fixes reach later labs, adapting them in the merge as needed. Keep later lab features out of earlier lab branches.
 
 Include startup instructions and reproducible test data in each lab state; use separate database files per lab.
