@@ -19,6 +19,17 @@ GET {{baseUrl}}/users/{{missing}}
 Accept: application/json
 
 ###-----------------------------------------------------------------------------
+# Create user -> 201, Location header with the new user's URL
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "login": "doinker",
+  "displayName": "Doinker",
+  "role": "USER"
+}
+
+###-----------------------------------------------------------------------------
 # Get avatar -> 200, 404 if none
 GET {{baseUrl}}/avatars/{{josef}}
 

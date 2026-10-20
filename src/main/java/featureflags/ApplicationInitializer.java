@@ -15,6 +15,7 @@ import jakarta.inject.Inject;
 
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 import java.util.logging.Logger;
 
@@ -34,16 +35,23 @@ public class ApplicationInitializer {
 
     public void contextInitialized(@Observes @Initialized(ApplicationScoped.class) Object init) {
         if (userService.findAll().isEmpty()) {
+            LOGGER.info("Database is empty, creating test data");
             createTestData();
+        } else {
+            LOGGER.info("Database already has data, skipping test data");
         }
         logProjects();
     }
 
     private void createTestData() {
-        userService.create(user("mayor", "Mayor of Machinarium", UserRole.ADMIN));
-        userService.create(user("josef", "Josef", UserRole.USER));
-        userService.create(user("berta", "Berta", UserRole.USER));
-        userService.create(user("blackcap", "Black Cap Leader", UserRole.USER));
+        for (User user : List.of(
+                user("mayor", "Mayor of Machinarium", UserRole.ADMIN),
+                user("josef", "Josef", UserRole.USER),
+                user("berta", "Berta", UserRole.USER),
+                user("blackcap", "Black Cap Leader", UserRole.USER))) {
+            userService.create(user);
+            LOGGER.info("Created user " + user.getLogin() + " role=" + user.getRole());
+        }
 
         Project store = project("Online store", "Shop front and checkout");
         Project portal = project("Customer portal", "Self-service account pages");

@@ -29,6 +29,10 @@ description = "Build and start Open Liberty in the foreground (Ctrl+C to stop)"
 run = "mvn liberty:run"
 raw = true
 
+[tasks.db]
+description = "Open the H2 database console"
+run = "java -jar ~/.m2/repository/com/h2database/h2/2.4.240/h2-2.4.240.jar"
+
 [tasks.rip]
 description = "Temporarily delete files only the AI assistant uses, these task descriptions, and this task (bring them back with Git)"
 run = [

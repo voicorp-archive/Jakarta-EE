@@ -85,6 +85,7 @@ Test data (four users, two projects, four flags) is inserted only when the `user
 | `mise run check` | Show the Java and Maven versions in use |
 | `mise run build` | Compile and package (`mvn package`) |
 | `mise run clean` | Delete `target/` |
+| `mise run db` | Open the H2 database console |
 | `mise run rip` | Temporarily delete the files only the AI assistant uses (`AGENTS.md`, `CONTEXT.md`, `THEME.md`, `README.md`, `Instructions/`) and strip the task descriptions and the `rip` task itself from `mise.toml`; bring them back with Git |
 
 Every task is a plain Maven command, so `mvn package` etc. work too if you already have JDK 25 and Maven.

@@ -1,6 +1,7 @@
 package featureflags.controller;
 
 import featureflags.dto.GetUserResponse;
+import featureflags.dto.PostUserRequest;
 import featureflags.service.UserService;
 import jakarta.inject.Inject;
 import jakarta.json.bind.Jsonb;
@@ -11,6 +12,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.util.UUID;
 
 @WebServlet("/api/users/*")
 public class UserServlet extends AbstractResourceServlet {
@@ -32,6 +35,20 @@ public class UserServlet extends AbstractResourceServlet {
         } else {
             writeJson(response, GetUserResponse.from(userService.find(id(request))));
         }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws IOException, ServletException {
+        if (!isCollection(request)) {
+            super.doPost(request, response);
+            return;
+        }
+        PostUserRequest body = jsonb.fromJson(request.getReader(), PostUserRequest.class);
+        UUID id = UUID.randomUUID();
+        userService.create(body.toUser(id, LocalDate.now()));
+        response.setStatus(HttpServletResponse.SC_CREATED);
+        response.setHeader("Location", request.getRequestURL() + "/" + id);
     }
 
     @Override
