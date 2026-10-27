@@ -55,7 +55,7 @@ On first startup the application loads four users named after robots from Machin
 All managed objects are CDI beans (`@ApplicationScoped`) with injected dependencies: repositories in `repository`, services in `service`, and the test data loader `ApplicationInitializer`, which runs on `@Initialized(ApplicationScoped.class)`.
 
 - **Persistence unit:** `featureflags` in [persistence.xml](src/main/resources/META-INF/persistence.xml), using the server's `jdbc/featureflags` data source. The container exposes its `EntityManager` as a CDI bean in `@TransactionScoped` scope; repositories `@Inject` it and services open transactions with `@Transactional`.
-- **Database:** H2 embedded in Open Liberty, stored in the file `.data/lab-2/featureflags.mv.db` (`liberty.var.databaseFile` in [pom.xml](pom.xml), used by [server.xml](src/main/liberty/config/server.xml)). Tables are created on first start.
+- **Database:** H2 embedded in Open Liberty, stored in the file `.data/lab-<number>/featureflags.mv.db`, a separate file for each lab (`liberty.var.databaseFile` in [pom.xml](pom.xml), used by [server.xml](src/main/liberty/config/server.xml)). Tables are created on first start.
 - **Entities:** `User` (table `users`), `Project` (`projects`), and `FeatureFlag` (`feature_flags`). `FeatureFlag` has a unidirectional `@ManyToOne` to its `Project`; the user/flag relationship is omitted at this stage. Deleting a project deletes its flags first.
 - **Projects and flags:** `ProjectService` and `FeatureFlagService` provide find, create, update, and delete. There are no controllers for them yet; on every start `ApplicationInitializer` logs each project with its flags (found through `FeatureFlagService.findAllByProject`), for example:
 
@@ -69,6 +69,22 @@ Project Customer portal:
 ```
 
 Test data (four users, two projects, four flags) is inserted only when the `users` table is empty, so changes made through the API survive restarts. Stop the server and run `mise run dev:reset` to start over. The last request in [request.http](request.http) demonstrates this: it deletes a user, and after a restart the user is still gone.
+
+## Lab 3: JSF
+
+A JSF panel for projects (categories) and their flags (items). Start the server as above and open `http://localhost:9080/`, which shows the project list.
+
+| Page | Bean | What it does |
+| --- | --- | --- |
+| `project/project_list.xhtml` | `ProjectList` (`@RequestScoped`) | All projects; deleting a project also deletes its flags |
+| `project/project_view.xhtml?id=…` | `ProjectView` (`@ViewScoped`) | Project details and its flags (loaded with a separate query); links to each flag, its edit form and the new flag form; deleting a flag |
+| `flag/flag_view.xhtml?id=…` | `FlagView` (`@ViewScoped`) | All fields of one flag |
+| `flag/flag_create.xhtml` | `FlagCreate` (`@ViewScoped`) | Form for a new flag |
+| `flag/flag_edit.xhtml?id=…` | `FlagEdit` (`@ViewScoped`) | Form for an existing flag |
+
+- **Template:** every page uses [main.xhtml](src/main/webapp/WEB-INF/template/main.xhtml) with the header (logo), navigation, page information and footer. Static files are JSF resources in `src/main/webapp/resources`.
+- **Form:** the create and edit pages share [flag_form.xhtml](src/main/webapp/WEB-INF/include/flag_form.xhtml). The project is chosen from a drop-down list; `ProjectConverter` (`@FacesConverter(forClass = Project.class, managed = true)`) converts between a `Project` and its id.
+- **Not found:** a missing or unknown `id` returns 404.
 
 ## Development environment
 
