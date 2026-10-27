@@ -69,7 +69,7 @@ form label {
     margin-top: 0.75rem;
 }
 
-form input[type="text"], form select, form textarea {
+form input[type="text"], form input[type="date"], form select, form textarea {
     width: 20rem;
 }
 

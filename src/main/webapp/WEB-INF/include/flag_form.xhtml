@@ -2,7 +2,8 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:h="jakarta.faces.html"
                 xmlns:ui="jakarta.faces.facelets"
-                xmlns:f="jakarta.faces.core">
+                xmlns:f="jakarta.faces.core"
+                xmlns:a="jakarta.faces.passthrough">
 
     <h:form id="flagForm">
         <h:outputLabel for="project" value="Project"/>
@@ -26,7 +27,7 @@
         </h:selectOneMenu>
 
         <h:outputLabel for="reviewOn" value="Review on"/>
-        <h:inputText id="reviewOn" value="#{bean.flag.reviewOn}">
+        <h:inputText id="reviewOn" value="#{bean.flag.reviewOn}" a:type="date">
             <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
         </h:inputText>
 
