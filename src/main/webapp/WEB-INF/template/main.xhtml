@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+    <f:view>
+        <h:head>
+            <meta charset="UTF-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+            <meta name="description" content="Manage feature flags of projects"/>
+            <meta name="author" content="Wojciech Siwiec"/>
+            <title>Feature Flag Manager</title>
+            <link rel="icon" type="image/png" href="#{resource['img/favicon.png']}"/>
+            <h:outputStylesheet name="css/main.css"/>
+        </h:head>
+
+        <h:body>
+            <header>
+                <h:graphicImage name="img/logo.png" alt="" width="56" height="48"/>
+                <p><strong>Feature Flag Manager</strong></p>
+            </header>
+
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><h:link outcome="/project/project_list.xhtml" value="Projects"/></li>
+                </ul>
+            </nav>
+
+            <main>
+                <ui:insert name="content"/>
+            </main>
+
+            <footer>
+                <p>Wojciech Siwiec, 2026</p>
+            </footer>
+        </h:body>
+    </f:view>
+</html>

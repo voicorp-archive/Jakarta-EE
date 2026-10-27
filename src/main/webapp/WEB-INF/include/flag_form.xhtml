@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core">
+
+    <h:form id="flagForm">
+        <h:outputLabel for="project" value="Project"/>
+        <h:selectOneMenu id="project" value="#{bean.flag.project}">
+            <f:selectItems value="#{bean.projects}" var="project" itemValue="#{project}"
+                           itemLabel="#{project.name}"/>
+        </h:selectOneMenu>
+
+        <h:outputLabel for="key" value="Key"/>
+        <h:inputText id="key" value="#{bean.flag.key}"/>
+
+        <h:outputLabel for="description" value="Description"/>
+        <h:inputTextarea id="description" value="#{bean.flag.description}" rows="3"/>
+
+        <h:outputLabel for="enabled" value="Enabled"/>
+        <h:selectBooleanCheckbox id="enabled" value="#{bean.flag.enabled}"/>
+
+        <h:outputLabel for="purpose" value="Purpose"/>
+        <h:selectOneMenu id="purpose" value="#{bean.flag.purpose}">
+            <f:selectItems value="#{bean.purposes}"/>
+        </h:selectOneMenu>
+
+        <h:outputLabel for="reviewOn" value="Review on"/>
+        <h:inputText id="reviewOn" value="#{bean.flag.reviewOn}">
+            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+        </h:inputText>
+
+        <h:messages/>
+
+        <h:commandButton value="Save" action="#{bean.saveAction()}"/>
+    </h:form>
+
+</ui:composition>

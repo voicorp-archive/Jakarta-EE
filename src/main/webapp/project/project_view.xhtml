@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                template="/WEB-INF/template/main.xhtml">
+
+    <f:metadata>
+        <f:viewParam name="id" value="#{projectView.id}"/>
+        <f:viewAction action="#{projectView.init()}"/>
+    </f:metadata>
+
+    <ui:define name="content">
+        <article>
+            <h1>#{projectView.project.name}</h1>
+            <dl>
+                <dt>Description</dt>
+                <dd>#{projectView.project.description}</dd>
+                <dt>Created on</dt>
+                <dd>#{projectView.project.createdOn}</dd>
+                <dt>Archived</dt>
+                <dd>#{projectView.project.archived}</dd>
+            </dl>
+
+            <section>
+                <h2>Flags</h2>
+                <h:form>
+                    <h:dataTable value="#{projectView.flags}" var="flag">
+                        <h:column>
+                            <f:facet name="header">Key</f:facet>
+                            <h:link outcome="/flag/flag_view.xhtml" value="#{flag.key}">
+                                <f:param name="id" value="#{flag.id}"/>
+                            </h:link>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Enabled</f:facet>
+                            #{flag.enabled}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Edit</f:facet>
+                            <h:link outcome="/flag/flag_edit.xhtml" value="Edit">
+                                <f:param name="id" value="#{flag.id}"/>
+                            </h:link>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Delete</f:facet>
+                            <h:commandButton value="Delete" action="#{projectView.deleteFlagAction(flag)}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:form>
+                <p>
+                    <h:link outcome="/flag/flag_create.xhtml" value="Add flag"/>
+                </p>
+            </section>
+        </article>
+    </ui:define>
+
+</ui:composition>

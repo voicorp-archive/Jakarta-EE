@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                template="/WEB-INF/template/main.xhtml">
+
+    <f:metadata>
+        <f:viewParam name="id" value="#{flagView.id}"/>
+        <f:viewAction action="#{flagView.init()}"/>
+    </f:metadata>
+
+    <ui:define name="content">
+        <article>
+            <h1>#{flagView.flag.key}</h1>
+            <dl>
+                <dt>Project</dt>
+                <dd>#{flagView.flag.project.name}</dd>
+                <dt>Description</dt>
+                <dd>#{flagView.flag.description}</dd>
+                <dt>Enabled</dt>
+                <dd>#{flagView.flag.enabled}</dd>
+                <dt>Purpose</dt>
+                <dd>#{flagView.flag.purpose}</dd>
+                <dt>Review on</dt>
+                <dd>#{flagView.flag.reviewOn}</dd>
+            </dl>
+            <p>
+                <h:link outcome="/flag/flag_edit.xhtml" value="Edit">
+                    <f:param name="id" value="#{flagView.id}"/>
+                </h:link>
+            </p>
+        </article>
+    </ui:define>
+
+</ui:composition>

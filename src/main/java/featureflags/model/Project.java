@@ -6,10 +6,12 @@ import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -20,9 +22,11 @@ import java.util.UUID;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class Project {
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class Project implements Serializable {
 
     @Id
+    @EqualsAndHashCode.Include
     private UUID id;
 
     private String name;

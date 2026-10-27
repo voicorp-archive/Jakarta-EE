@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/template/main.xhtml">
+
+    <ui:define name="content">
+        <article>
+            <h1>New flag</h1>
+            <ui:include src="/WEB-INF/include/flag_form.xhtml">
+                <ui:param name="bean" value="#{flagCreate}"/>
+            </ui:include>
+        </article>
+    </ui:define>
+
+</ui:composition>
