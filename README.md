@@ -86,6 +86,29 @@ A JSF panel for projects (categories) and their flags (items). Start the server 
 - **Form:** the create and edit pages share [flag_form.xhtml](src/main/webapp/WEB-INF/include/flag_form.xhtml). The project is chosen from a drop-down list; `ProjectConverter` (`@FacesConverter(forClass = Project.class, managed = true)`) converts between a `Project` and its id.
 - **Not found:** a missing or unknown `id` returns 404.
 
+## Lab 4: JAX-RS
+
+A REST API for projects (categories) and their flags (items), built with JAX-RS. `RestApplication` activates it under `/api`; the user and avatar servlets from lab 1 keep their own, more specific paths. Following the lecture, `PUT` with a client-chosen id creates a resource and `PATCH` changes only the fields sent in the body.
+
+| Method | URL | Success | Errors |
+| --- | --- | --- | --- |
+| `GET` | `/api/projects` | 200 JSON, projects without flags | |
+| `GET` | `/api/projects/{id}` | 200 JSON | 404 |
+| `PUT` | `/api/projects/{id}` | 201 + `Location` | 409 id exists |
+| `PATCH` | `/api/projects/{id}` | 204 | 404 |
+| `DELETE` | `/api/projects/{id}` | 204, also deletes its flags | 404 |
+| `GET` | `/api/projects/{projectId}/flags` | 200 JSON | 404 project missing |
+| `GET` | `/api/projects/{projectId}/flags/{id}` | 200 JSON | 404 project missing or flag not in it |
+| `PUT` | `/api/projects/{projectId}/flags/{id}` | 201 + `Location` | 404 project missing, 409 id exists |
+| `PATCH` | `/api/projects/{projectId}/flags/{id}` | 204 | 404 |
+| `DELETE` | `/api/projects/{projectId}/flags/{id}` | 204 | 404 |
+
+- **Controllers:** `ProjectController` and `FlagController` in `controller`, `@RequestScoped` CDI beans that only translate between HTTP and the services.
+- **DTOs:** requests and responses are records in `dto` (`Get…Response`, `Put…Request`, `Patch…Request`). Flag DTOs have no project field: the project always comes from the URL.
+- **Status codes:** services throw the built-in `NotFoundException` for 404 and `ClientErrorException` for 409, and `JsonbExceptionMapper` turns unreadable JSON into 400. `@NotNull` on the request body rejects a JSON `null` with 400. A malformed id in the URL is a 404, an unsupported method 405, and a body that is not JSON 415.
+
+The new requests are at the end of [request.http](request.http).
+
 ## Development environment
 
 [mise.toml](mise.toml) pins Eclipse Temurin JDK 25 and Apache Maven 3.9.16 and defines the project tasks. The same commands work in the devcontainer and on your own machine.

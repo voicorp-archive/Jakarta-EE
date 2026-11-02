@@ -1,11 +1,13 @@
 package featureflags.service;
 
-import featureflags.exception.NotFoundException;
 import featureflags.model.FeatureFlag;
 import featureflags.repository.FeatureFlagRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import jakarta.ws.rs.ClientErrorException;
+import jakarta.ws.rs.NotFoundException;
+import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 import java.util.UUID;
@@ -35,7 +37,19 @@ public class FeatureFlagService {
     }
 
     @Transactional
+    public FeatureFlag find(UUID projectId, UUID id) {
+        FeatureFlag flag = find(id);
+        if (!flag.getProject().getId().equals(projectId)) {
+            throw new NotFoundException();
+        }
+        return flag;
+    }
+
+    @Transactional
     public void create(FeatureFlag flag) {
+        if (featureFlagRepository.find(flag.getId()).isPresent()) {
+            throw new ClientErrorException(Response.Status.CONFLICT);
+        }
         featureFlagRepository.create(flag);
     }
 

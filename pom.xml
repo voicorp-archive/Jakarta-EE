@@ -16,7 +16,7 @@
         <lombok.version>1.18.46</lombok.version>
         <h2.version>2.4.240</h2.version>
         <avatar.directory>${project.basedir}/.data/avatars</avatar.directory>
-        <liberty.var.databaseFile>${project.basedir}/.data/lab-3/featureflags</liberty.var.databaseFile>
+        <liberty.var.databaseFile>${project.basedir}/.data/lab-4/featureflags</liberty.var.databaseFile>
         <liberty.bootstrap.com.ibm.ws.logging.log.directory>${project.basedir}/logs</liberty.bootstrap.com.ibm.ws.logging.log.directory>
     </properties>
 

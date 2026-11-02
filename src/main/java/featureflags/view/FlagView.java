@@ -1,6 +1,5 @@
 package featureflags.view;
 
-import featureflags.exception.NotFoundException;
 import featureflags.model.FeatureFlag;
 import featureflags.service.FeatureFlagService;
 import jakarta.faces.context.FacesContext;
@@ -8,6 +7,7 @@ import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.ws.rs.NotFoundException;
 import lombok.Getter;
 import lombok.Setter;
 

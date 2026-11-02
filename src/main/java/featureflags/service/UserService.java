@@ -1,12 +1,12 @@
 package featureflags.service;
 
-import featureflags.exception.NotFoundException;
 import featureflags.model.User;
 import featureflags.repository.AvatarRepository;
 import featureflags.repository.UserRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import jakarta.ws.rs.NotFoundException;
 
 import java.io.IOException;
 import java.util.List;

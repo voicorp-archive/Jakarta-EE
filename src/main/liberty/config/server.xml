@@ -6,6 +6,8 @@
         <feature>cdi-4.1</feature>
         <feature>persistence-3.2</feature>
         <feature>faces-4.1</feature>
+        <feature>restfulWS-4.0</feature>
+        <feature>validation-3.1</feature>
     </featureManager>
 
     <library id="h2Lib">

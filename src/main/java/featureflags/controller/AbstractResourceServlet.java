@@ -1,11 +1,11 @@
 package featureflags.controller;
 
-import featureflags.exception.ConflictException;
-import featureflags.exception.NotFoundException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.ws.rs.NotFoundException;
+import jakarta.ws.rs.WebApplicationException;
 
 import java.io.IOException;
 import java.util.UUID;
@@ -17,10 +17,8 @@ public abstract class AbstractResourceServlet extends HttpServlet {
             throws ServletException, IOException {
         try {
             super.service(request, response);
-        } catch (NotFoundException e) {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND);
-        } catch (ConflictException e) {
-            response.sendError(HttpServletResponse.SC_CONFLICT);
+        } catch (WebApplicationException e) {
+            response.sendError(e.getResponse().getStatus());
         }
     }
 

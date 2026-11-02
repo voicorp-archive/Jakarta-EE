@@ -1,10 +1,11 @@
 package featureflags.service;
 
-import featureflags.exception.ConflictException;
-import featureflags.exception.NotFoundException;
 import featureflags.repository.AvatarRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.ws.rs.ClientErrorException;
+import jakarta.ws.rs.NotFoundException;
+import jakarta.ws.rs.core.Response;
 
 import java.io.IOException;
 import java.util.UUID;
@@ -25,7 +26,7 @@ public class AvatarService {
     public void create(UUID userId, byte[] avatar) throws IOException {
         userService.find(userId);
         if (!avatarRepository.create(userId, avatar)) {
-            throw new ConflictException();
+            throw new ClientErrorException(Response.Status.CONFLICT);
         }
     }
 
