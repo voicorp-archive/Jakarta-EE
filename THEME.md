@@ -44,7 +44,7 @@ The JSF form lets users select a flag's project, as required by [lab 3](Instruct
 
 A flag's owner manages its definition and state. People receiving a feature in an external application are outside this model.
 
-The following rules are the proposed direction for the security stage. They fit the existing archived versions of [lab 6](Instructions/6.md) and [lab 7](Instructions/7.md); confirm them when updated instructions arrive.
+The following rules are the proposed direction for the security stage. They fit the updated [lab 6](Instructions/6.md) and the archived [lab 7](Instructions/7.md); confirm the lab 7 rules when updated instructions arrive.
 
 | Operation | Regular user | Administrator |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ The following rules are the proposed direction for the security stage. They fit 
 
 Once authentication is introduced, business logic assigns a new flag's owner from the authenticated user. The client cannot freely set the owner field. Access through a direct resource URL follows the same rules as access through a list.
 
-Registration, if required by the updated instructions, creates an account with the `USER` role. It does not let users grant themselves administrator access.
+Registration, required by [lab 6](Instructions/6.md) as an unsecured REST service, creates an account with the `USER` role. It does not let users grant themselves administrator access.
 
 Multiple regular users jointly managing one flag is outside the core scope. Administrators oversee flags belonging to different owners.
 
@@ -67,15 +67,15 @@ Multiple regular users jointly managing one flag is outside the core scope. Admi
 | [1](Instructions/1.md) | Users and avatars handled by servlets. At least four test users. |
 | [2](Instructions/2.md) | CDI, file-backed H2, and JPA. A unidirectional project/flag relationship; the flag/user relationship is omitted from persistence mapping at this stage. |
 | [3](Instructions/3.md) | JSF panel with projects, flag lists, details, and forms. Fetch a project's flag list through a separate query. |
-| [4](Instructions/4.md) | REST for projects and flags, with flag resource paths nested under a project. |
+| [4](Instructions/4.md) | REST for projects and flags, with flag resource paths nested under a project. Users and avatars also moved from servlets to JAX-RS, with the avatar nested under its user. |
 | [5](Instructions/5.md) | Bidirectional relationships, deletion of flags with their project, and association of flags with owners. Obtain the flag list through the project. |
-| [6](Instructions/6.md), archived | Possible stage for EJB, registration, and ownership-based security. |
+| [6](Instructions/6.md) | A flag/user relationship, unsecured REST registration, a separate OIDC identity provider project using the same database, JWT authentication, and role and ownership authorization. Only REST calls are checked. |
 | [7](Instructions/7.md), archived | Possible stage for JSF login, two languages, AJAX, and logging flag changes. Chat would be a separate view for communication between panel users. |
 | [8](Instructions/8.md), archived | Possible stage for flag versioning, creation and update timestamps, filtering, and validation. |
 
 Labs 1-5 defer security until the appropriate stage. Labs 2-4 explicitly omit the item/user relationship as instructed. The target model provides a reference while implementation follows the sequence required by the course.
 
-Instructions 6-8 are mostly outdated. The possibilities above keep the theme coherent but are not confirmed requirements for future labs. [PG GitLab materials](Instructions/resources.md) provide implementation examples.
+Instructions 7-8 are mostly outdated. The possibilities above keep the theme coherent but are not confirmed requirements for future labs. [PG GitLab materials](Instructions/resources.md) provide implementation examples.
 
 ## Example scenario
 
