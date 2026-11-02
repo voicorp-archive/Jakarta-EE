@@ -1,0 +1,74 @@
+@baseUrl = http://localhost:9080/api
+@store = 54e04d06-1432-3493-9ce4-74bdf5648822
+@newCheckout = 8e0564cb-58b6-37a3-b02f-cbd1a612574a
+@newProject = 11111111-1111-1111-1111-111111111111
+@newFlag = 22222222-2222-2222-2222-222222222222
+
+###-----------------------------------------------------------------------------
+# List projects -> 200, JSON without flags
+GET {{baseUrl}}/projects
+Accept: application/json
+
+###-----------------------------------------------------------------------------
+# Get one project -> 200, 404 if none
+GET {{baseUrl}}/projects/{{store}}
+Accept: application/json
+
+###-----------------------------------------------------------------------------
+# Create project -> 201 with Location, 409 if it exists
+PUT {{baseUrl}}/projects/{{newProject}}
+Content-Type: application/json
+
+{
+  "name": "Mobile app",
+  "description": "iOS and Android clients"
+}
+
+###-----------------------------------------------------------------------------
+# Modify project -> 204, only the sent fields change
+PATCH {{baseUrl}}/projects/{{newProject}}
+Content-Type: application/json
+
+{
+  "archived": true
+}
+
+###-----------------------------------------------------------------------------
+# List flags of a project -> 200, 404 if the project does not exist
+GET {{baseUrl}}/projects/{{store}}/flags
+Accept: application/json
+
+###-----------------------------------------------------------------------------
+# Get one flag -> 200, 404 if it is not in this project
+GET {{baseUrl}}/projects/{{store}}/flags/{{newCheckout}}
+Accept: application/json
+
+###-----------------------------------------------------------------------------
+# Create flag, the project comes from the URL -> 201 with Location, 409 if it exists
+PUT {{baseUrl}}/projects/{{newProject}}/flags/{{newFlag}}
+Content-Type: application/json
+
+{
+  "key": "dark-mode",
+  "description": "Dark colour theme",
+  "enabled": false,
+  "purpose": "RELEASE",
+  "reviewOn": "2027-03-01"
+}
+
+###-----------------------------------------------------------------------------
+# Modify flag -> 204
+PATCH {{baseUrl}}/projects/{{newProject}}/flags/{{newFlag}}
+Content-Type: application/json
+
+{
+  "enabled": true
+}
+
+###-----------------------------------------------------------------------------
+# Delete flag -> 204
+DELETE {{baseUrl}}/projects/{{newProject}}/flags/{{newFlag}}
+
+###-----------------------------------------------------------------------------
+# Delete project with its flags -> 204
+DELETE {{baseUrl}}/projects/{{newProject}}

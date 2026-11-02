@@ -6,7 +6,9 @@ import featureflags.repository.UserRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import jakarta.ws.rs.ClientErrorException;
 import jakarta.ws.rs.NotFoundException;
+import jakarta.ws.rs.core.Response;
 
 import java.io.IOException;
 import java.util.List;
@@ -33,6 +35,9 @@ public class UserService {
 
     @Transactional
     public void create(User user) {
+        if (userRepository.find(user.getId()).isPresent()) {
+            throw new ClientErrorException(Response.Status.CONFLICT);
+        }
         userRepository.create(user);
     }
 
