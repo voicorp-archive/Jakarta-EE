@@ -29,23 +29,12 @@ public class AvatarRepository {
         return Files.exists(file) ? Optional.of(Files.readAllBytes(file)) : Optional.empty();
     }
 
-    public boolean create(UUID userId, byte[] avatar) throws IOException {
+    public boolean replace(UUID userId, byte[] avatar) throws IOException {
         Path file = file(userId);
-        if (Files.exists(file)) {
-            return false;
-        }
+        boolean existed = Files.exists(file);
         Files.createDirectories(directory);
         Files.write(file, avatar);
-        return true;
-    }
-
-    public boolean update(UUID userId, byte[] avatar) throws IOException {
-        Path file = file(userId);
-        if (!Files.exists(file)) {
-            return false;
-        }
-        Files.write(file, avatar);
-        return true;
+        return existed;
     }
 
     public boolean delete(UUID userId) throws IOException {

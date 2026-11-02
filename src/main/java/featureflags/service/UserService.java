@@ -1,17 +1,16 @@
 package featureflags.service;
 
+import featureflags.exception.NotFoundException;
 import featureflags.model.User;
 import featureflags.repository.AvatarRepository;
 import featureflags.repository.UserRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import jakarta.ws.rs.ClientErrorException;
-import jakarta.ws.rs.NotFoundException;
-import jakarta.ws.rs.core.Response;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @ApplicationScoped
@@ -35,10 +34,19 @@ public class UserService {
 
     @Transactional
     public void create(User user) {
-        if (userRepository.find(user.getId()).isPresent()) {
-            throw new ClientErrorException(Response.Status.CONFLICT);
-        }
         userRepository.create(user);
+    }
+
+    @Transactional
+    public boolean replace(User user) {
+        Optional<User> existing = userRepository.find(user.getId());
+        if (existing.isEmpty()) {
+            userRepository.create(user);
+            return false;
+        }
+        user.setRegisteredOn(existing.get().getRegisteredOn());
+        userRepository.update(user);
+        return true;
     }
 
     @Transactional

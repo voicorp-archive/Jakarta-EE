@@ -15,7 +15,7 @@ GET {{baseUrl}}/projects/{{store}}
 Accept: application/json
 
 ###-----------------------------------------------------------------------------
-# Create project -> 201 with Location, 409 if it exists
+# Create or replace project -> 201 with Location if new, 204 if replaced
 PUT {{baseUrl}}/projects/{{newProject}}
 Content-Type: application/json
 
@@ -44,7 +44,7 @@ GET {{baseUrl}}/projects/{{store}}/flags/{{newCheckout}}
 Accept: application/json
 
 ###-----------------------------------------------------------------------------
-# Create flag, the project comes from the URL -> 201 with Location, 409 if it exists
+# Create or replace flag, the project comes from the URL -> 201 with Location if new, 204 if replaced, 404 if the project does not exist, 409 if the id is used in another project
 PUT {{baseUrl}}/projects/{{newProject}}/flags/{{newFlag}}
 Content-Type: application/json
 

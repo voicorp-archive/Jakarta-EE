@@ -24,7 +24,7 @@ GET {{baseUrl}}/users/{{missing}}
 Accept: application/json
 
 ###-----------------------------------------------------------------------------
-# Create user -> 201 with Location, 409 if it exists
+# Create or replace user -> 201 with Location if new, 204 if replaced
 PUT {{baseUrl}}/users/{{newUser}}
 Content-Type: application/json
 
@@ -39,15 +39,15 @@ Content-Type: application/json
 GET {{baseUrl}}/users/{{josef}}/avatar
 
 ###-----------------------------------------------------------------------------
-# Upload avatar -> 201 with Location, 409 if one exists, 404 if the user does not exist
+# Upload avatar -> 201 with Location if new, 204 if replaced, 404 if the user does not exist
 PUT {{baseUrl}}/users/{{josef}}/avatar
 Content-Type: image/png
 
 < ./test-data/avatars/josef.png
 
 ###-----------------------------------------------------------------------------
-# Overwrite avatar -> 204, 404 if none
-PATCH {{baseUrl}}/users/{{josef}}/avatar
+# Overwrite avatar -> 204
+PUT {{baseUrl}}/users/{{josef}}/avatar
 Content-Type: image/png
 
 < ./test-data/avatars/blackcap.png
@@ -71,7 +71,7 @@ GET {{baseUrl}}/projects/{{store}}
 Accept: application/json
 
 ###-----------------------------------------------------------------------------
-# Create project -> 201 with Location, 409 if it exists
+# Create or replace project -> 201 with Location if new, 204 if replaced
 PUT {{baseUrl}}/projects/{{newProject}}
 Content-Type: application/json
 
@@ -100,7 +100,7 @@ GET {{baseUrl}}/projects/{{store}}/flags/{{newCheckout}}
 Accept: application/json
 
 ###-----------------------------------------------------------------------------
-# Create flag, the project comes from the URL -> 201 with Location, 409 if it exists
+# Create or replace flag, the project comes from the URL -> 201 with Location if new, 204 if replaced, 404 if the project does not exist, 409 if the id is used in another project
 PUT {{baseUrl}}/projects/{{newProject}}/flags/{{newFlag}}
 Content-Type: application/json
 

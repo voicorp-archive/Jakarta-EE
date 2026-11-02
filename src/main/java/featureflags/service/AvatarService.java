@@ -1,11 +1,9 @@
 package featureflags.service;
 
+import featureflags.exception.NotFoundException;
 import featureflags.repository.AvatarRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import jakarta.ws.rs.ClientErrorException;
-import jakarta.ws.rs.NotFoundException;
-import jakarta.ws.rs.core.Response;
 
 import java.io.IOException;
 import java.util.UUID;
@@ -23,17 +21,9 @@ public class AvatarService {
         return avatarRepository.find(userId).orElseThrow(NotFoundException::new);
     }
 
-    public void create(UUID userId, byte[] avatar) throws IOException {
+    public boolean replace(UUID userId, byte[] avatar) throws IOException {
         userService.find(userId);
-        if (!avatarRepository.create(userId, avatar)) {
-            throw new ClientErrorException(Response.Status.CONFLICT);
-        }
-    }
-
-    public void update(UUID userId, byte[] avatar) throws IOException {
-        if (!avatarRepository.update(userId, avatar)) {
-            throw new NotFoundException();
-        }
+        return avatarRepository.replace(userId, avatar);
     }
 
     public void delete(UUID userId) throws IOException {

@@ -5,7 +5,7 @@ import featureflags.model.Project;
 import java.time.LocalDate;
 import java.util.UUID;
 
-public record PutProjectRequest(String name, String description) {
+public record PutProjectRequest(String name, String description, boolean archived) {
 
     public Project toProject(UUID id, LocalDate createdOn) {
         return Project.builder()
@@ -13,7 +13,7 @@ public record PutProjectRequest(String name, String description) {
                 .name(name)
                 .description(description)
                 .createdOn(createdOn)
-                .archived(false)
+                .archived(archived)
                 .build();
     }
 

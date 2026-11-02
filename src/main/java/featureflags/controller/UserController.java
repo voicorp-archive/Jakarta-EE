@@ -8,6 +8,7 @@ import jakarta.inject.Inject;
 import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
@@ -40,20 +41,28 @@ public class UserController {
     @GET
     @Path("/{id}")
     public GetUserResponse getUser(@PathParam("id") UUID id) {
-        return GetUserResponse.from(userService.find(id));
+        try {
+            return GetUserResponse.from(userService.find(id));
+        } catch (featureflags.exception.NotFoundException e) {
+            throw new NotFoundException(e);
+        }
     }
 
     @PUT
     @Path("/{id}")
     public Response putUser(@PathParam("id") UUID id, @NotNull PutUserRequest request, @Context UriInfo uriInfo) {
-        userService.create(request.toUser(id, LocalDate.now()));
-        return Response.created(uriInfo.getAbsolutePath()).build();
+        boolean replaced = userService.replace(request.toUser(id, LocalDate.now()));
+        return replaced ? Response.noContent().build() : Response.created(uriInfo.getAbsolutePath()).build();
     }
 
     @DELETE
     @Path("/{id}")
     public void deleteUser(@PathParam("id") UUID id) throws IOException {
-        userService.delete(id);
+        try {
+            userService.delete(id);
+        } catch (featureflags.exception.NotFoundException e) {
+            throw new NotFoundException(e);
+        }
     }
 
 }

@@ -5,8 +5,8 @@ import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.GET;
-import jakarta.ws.rs.PATCH;
 import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
@@ -29,24 +29,31 @@ public class AvatarController {
 
     @GET
     public byte[] getAvatar(@PathParam("userId") UUID userId) throws IOException {
-        return avatarService.find(userId);
+        try {
+            return avatarService.find(userId);
+        } catch (featureflags.exception.NotFoundException e) {
+            throw new NotFoundException(e);
+        }
     }
 
     @PUT
     public Response putAvatar(@PathParam("userId") UUID userId, byte[] avatar, @Context UriInfo uriInfo)
             throws IOException {
-        avatarService.create(userId, avatar);
-        return Response.created(uriInfo.getAbsolutePath()).build();
-    }
-
-    @PATCH
-    public void patchAvatar(@PathParam("userId") UUID userId, byte[] avatar) throws IOException {
-        avatarService.update(userId, avatar);
+        try {
+            boolean replaced = avatarService.replace(userId, avatar);
+            return replaced ? Response.noContent().build() : Response.created(uriInfo.getAbsolutePath()).build();
+        } catch (featureflags.exception.NotFoundException e) {
+            throw new NotFoundException(e);
+        }
     }
 
     @DELETE
     public void deleteAvatar(@PathParam("userId") UUID userId) throws IOException {
-        avatarService.delete(userId);
+        try {
+            avatarService.delete(userId);
+        } catch (featureflags.exception.NotFoundException e) {
+            throw new NotFoundException(e);
+        }
     }
 
 }

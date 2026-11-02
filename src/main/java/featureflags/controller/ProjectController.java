@@ -10,6 +10,7 @@ import jakarta.inject.Inject;
 import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.PATCH;
 import jakarta.ws.rs.PUT;
@@ -42,29 +43,41 @@ public class ProjectController {
     @GET
     @Path("/{id}")
     public GetProjectResponse getProject(@PathParam("id") UUID id) {
-        return GetProjectResponse.from(projectService.find(id));
+        try {
+            return GetProjectResponse.from(projectService.find(id));
+        } catch (featureflags.exception.NotFoundException e) {
+            throw new NotFoundException(e);
+        }
     }
 
     @PUT
     @Path("/{id}")
     public Response putProject(@PathParam("id") UUID id, @NotNull PutProjectRequest request,
                                @Context UriInfo uriInfo) {
-        projectService.create(request.toProject(id, LocalDate.now()));
-        return Response.created(uriInfo.getAbsolutePath()).build();
+        boolean replaced = projectService.replace(request.toProject(id, LocalDate.now()));
+        return replaced ? Response.noContent().build() : Response.created(uriInfo.getAbsolutePath()).build();
     }
 
     @PATCH
     @Path("/{id}")
     public void patchProject(@PathParam("id") UUID id, @NotNull PatchProjectRequest request) {
-        Project project = projectService.find(id);
-        request.applyTo(project);
-        projectService.update(project);
+        try {
+            Project project = projectService.find(id);
+            request.applyTo(project);
+            projectService.update(project);
+        } catch (featureflags.exception.NotFoundException e) {
+            throw new NotFoundException(e);
+        }
     }
 
     @DELETE
     @Path("/{id}")
     public void deleteProject(@PathParam("id") UUID id) {
-        projectService.delete(id);
+        try {
+            projectService.delete(id);
+        } catch (featureflags.exception.NotFoundException e) {
+            throw new NotFoundException(e);
+        }
     }
 
 }

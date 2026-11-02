@@ -1,16 +1,15 @@
 package featureflags.service;
 
+import featureflags.exception.NotFoundException;
 import featureflags.model.Project;
 import featureflags.repository.FeatureFlagRepository;
 import featureflags.repository.ProjectRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import jakarta.ws.rs.ClientErrorException;
-import jakarta.ws.rs.NotFoundException;
-import jakarta.ws.rs.core.Response;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @ApplicationScoped
@@ -34,10 +33,19 @@ public class ProjectService {
 
     @Transactional
     public void create(Project project) {
-        if (projectRepository.find(project.getId()).isPresent()) {
-            throw new ClientErrorException(Response.Status.CONFLICT);
-        }
         projectRepository.create(project);
+    }
+
+    @Transactional
+    public boolean replace(Project project) {
+        Optional<Project> existing = projectRepository.find(project.getId());
+        if (existing.isEmpty()) {
+            projectRepository.create(project);
+            return false;
+        }
+        project.setCreatedOn(existing.get().getCreatedOn());
+        projectRepository.update(project);
+        return true;
     }
 
     @Transactional
