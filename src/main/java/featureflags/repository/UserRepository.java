@@ -27,10 +27,6 @@ public class UserRepository {
         em.persist(user);
     }
 
-    public void update(User user) {
-        em.merge(user);
-    }
-
     public void delete(User user) {
         em.remove(em.merge(user));
     }

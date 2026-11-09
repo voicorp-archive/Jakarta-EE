@@ -25,7 +25,7 @@
             <section>
                 <h2>Flags</h2>
                 <h:form>
-                    <h:dataTable value="#{projectView.flags}" var="flag">
+                    <h:dataTable value="#{projectView.project.flags}" var="flag">
                         <h:column>
                             <f:facet name="header">Key</f:facet>
                             <h:link outcome="/flag/flag_view.xhtml" value="#{flag.key}">
@@ -35,6 +35,10 @@
                         <h:column>
                             <f:facet name="header">Enabled</f:facet>
                             #{flag.enabled}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Owner</f:facet>
+                            #{flag.owner.displayName}
                         </h:column>
                         <h:column>
                             <f:facet name="header">Edit</f:facet>

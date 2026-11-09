@@ -44,14 +44,17 @@ public class UserService {
             userRepository.create(user);
             return false;
         }
-        user.setRegisteredOn(existing.get().getRegisteredOn());
-        userRepository.update(user);
+        existing.get().setLogin(user.getLogin());
+        existing.get().setDisplayName(user.getDisplayName());
+        existing.get().setRole(user.getRole());
         return true;
     }
 
     @Transactional
     public void delete(UUID id) throws IOException {
-        userRepository.delete(find(id));
+        User user = find(id);
+        user.getFlags().forEach(flag -> flag.setOwner(null));
+        userRepository.delete(user);
         avatarRepository.delete(id);
     }
 

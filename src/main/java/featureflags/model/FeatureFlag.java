@@ -47,4 +47,8 @@ public class FeatureFlag implements Serializable {
     @JoinColumn(name = "project_id")
     private Project project;
 
+    @ManyToOne
+    @JoinColumn(name = "owner_id")
+    private User owner;
+
 }

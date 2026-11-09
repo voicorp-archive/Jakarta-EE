@@ -3,6 +3,8 @@ package featureflags.service;
 import featureflags.exception.ConflictException;
 import featureflags.exception.NotFoundException;
 import featureflags.model.FeatureFlag;
+import featureflags.model.Project;
+import featureflags.model.User;
 import featureflags.repository.FeatureFlagRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -21,6 +23,9 @@ public class FeatureFlagService {
     @Inject
     private ProjectService projectService;
 
+    @Inject
+    private UserService userService;
+
     @Transactional
     public List<FeatureFlag> findAll() {
         return featureFlagRepository.findAll();
@@ -28,7 +33,7 @@ public class FeatureFlagService {
 
     @Transactional
     public List<FeatureFlag> findAllByProject(UUID projectId) {
-        return featureFlagRepository.findAllByProject(projectService.find(projectId));
+        return projectService.find(projectId).getFlags();
     }
 
     @Transactional
@@ -47,32 +52,57 @@ public class FeatureFlagService {
 
     @Transactional
     public void create(FeatureFlag flag) {
+        Project project = projectService.find(flag.getProject().getId());
+        flag.setProject(project);
+        project.getFlags().add(flag);
+        if (flag.getOwner() != null) {
+            User owner = userService.find(flag.getOwner().getId());
+            flag.setOwner(owner);
+            owner.getFlags().add(flag);
+        }
         featureFlagRepository.create(flag);
     }
 
     @Transactional
     public boolean replace(FeatureFlag flag) {
-        Optional<FeatureFlag> existing = featureFlagRepository.find(flag.getId());
-        if (existing.isEmpty()) {
-            featureFlagRepository.create(flag);
+        Optional<FeatureFlag> found = featureFlagRepository.find(flag.getId());
+        if (found.isEmpty()) {
+            create(flag);
             return false;
         }
-        if (!existing.get().getProject().equals(flag.getProject())) {
+        FeatureFlag existing = found.get();
+        if (!existing.getProject().equals(flag.getProject())) {
             throw new ConflictException();
         }
-        featureFlagRepository.update(flag);
+        existing.setKey(flag.getKey());
+        existing.setDescription(flag.getDescription());
+        existing.setEnabled(flag.isEnabled());
+        existing.setPurpose(flag.getPurpose());
+        existing.setReviewOn(flag.getReviewOn());
         return true;
     }
 
     @Transactional
     public void update(FeatureFlag flag) {
-        find(flag.getId());
+        FeatureFlag existing = find(flag.getId());
+        Project oldProject = existing.getProject();
+        Project newProject = projectService.find(flag.getProject().getId());
+        flag.setProject(newProject);
         featureFlagRepository.update(flag);
+        if (!oldProject.equals(newProject)) {
+            oldProject.getFlags().remove(existing);
+            newProject.getFlags().add(existing);
+        }
     }
 
     @Transactional
     public void delete(UUID id) {
-        featureFlagRepository.delete(find(id));
+        FeatureFlag flag = find(id);
+        flag.getProject().getFlags().remove(flag);
+        if (flag.getOwner() != null) {
+            flag.getOwner().getFlags().remove(flag);
+        }
+        featureFlagRepository.delete(flag);
     }
 
 }

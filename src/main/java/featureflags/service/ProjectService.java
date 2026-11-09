@@ -1,8 +1,8 @@
 package featureflags.service;
 
 import featureflags.exception.NotFoundException;
+import featureflags.model.FeatureFlag;
 import featureflags.model.Project;
-import featureflags.repository.FeatureFlagRepository;
 import featureflags.repository.ProjectRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -17,9 +17,6 @@ public class ProjectService {
 
     @Inject
     private ProjectRepository projectRepository;
-
-    @Inject
-    private FeatureFlagRepository featureFlagRepository;
 
     @Transactional
     public List<Project> findAll() {
@@ -38,13 +35,15 @@ public class ProjectService {
 
     @Transactional
     public boolean replace(Project project) {
-        Optional<Project> existing = projectRepository.find(project.getId());
-        if (existing.isEmpty()) {
+        Optional<Project> found = projectRepository.find(project.getId());
+        if (found.isEmpty()) {
             projectRepository.create(project);
             return false;
         }
-        project.setCreatedOn(existing.get().getCreatedOn());
-        projectRepository.update(project);
+        Project existing = found.get();
+        existing.setName(project.getName());
+        existing.setDescription(project.getDescription());
+        existing.setArchived(project.isArchived());
         return true;
     }
 
@@ -57,7 +56,11 @@ public class ProjectService {
     @Transactional
     public void delete(UUID id) {
         Project project = find(id);
-        featureFlagRepository.findAllByProject(project).forEach(featureFlagRepository::delete);
+        for (FeatureFlag flag : project.getFlags()) {
+            if (flag.getOwner() != null) {
+                flag.getOwner().getFlags().remove(flag);
+            }
+        }
         projectRepository.delete(project);
     }
 

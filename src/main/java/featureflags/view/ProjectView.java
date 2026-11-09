@@ -15,7 +15,6 @@ import lombok.Setter;
 
 import java.io.IOException;
 import java.io.Serializable;
-import java.util.List;
 import java.util.UUID;
 
 @Named
@@ -35,16 +34,12 @@ public class ProjectView implements Serializable {
     @Getter
     private Project project;
 
-    @Getter
-    private List<FeatureFlag> flags;
-
     public void init() throws IOException {
         try {
             if (id == null) {
                 throw new NotFoundException();
             }
             project = projectService.find(id);
-            flags = featureFlagService.findAllByProject(id);
         } catch (NotFoundException e) {
             FacesContext context = FacesContext.getCurrentInstance();
             context.getExternalContext().responseSendError(HttpServletResponse.SC_NOT_FOUND, "Project not found");

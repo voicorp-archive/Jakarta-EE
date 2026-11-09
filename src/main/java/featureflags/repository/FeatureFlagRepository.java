@@ -1,7 +1,6 @@
 package featureflags.repository;
 
 import featureflags.model.FeatureFlag;
-import featureflags.model.Project;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -18,12 +17,6 @@ public class FeatureFlagRepository {
 
     public List<FeatureFlag> findAll() {
         return em.createQuery("SELECT f FROM FeatureFlag f", FeatureFlag.class).getResultList();
-    }
-
-    public List<FeatureFlag> findAllByProject(Project project) {
-        return em.createQuery("SELECT f FROM FeatureFlag f WHERE f.project = :project", FeatureFlag.class)
-                .setParameter("project", project)
-                .getResultList();
     }
 
     public Optional<FeatureFlag> find(UUID id) {

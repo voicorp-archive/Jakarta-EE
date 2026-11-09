@@ -44,11 +44,11 @@ public class ApplicationInitializer {
     }
 
     private void createTestData() {
-        for (User user : List.of(
-                user("mayor", "Mayor of Machinarium", UserRole.ADMIN),
-                user("josef", "Josef", UserRole.USER),
-                user("berta", "Berta", UserRole.USER),
-                user("blackcap", "Black Cap Leader", UserRole.USER))) {
+        User mayor = user("mayor", "Mayor of Machinarium", UserRole.ADMIN);
+        User josef = user("josef", "Josef", UserRole.USER);
+        User berta = user("berta", "Berta", UserRole.USER);
+        User blackcap = user("blackcap", "Black Cap Leader", UserRole.USER);
+        for (User user : List.of(mayor, josef, berta, blackcap)) {
             userService.create(user);
             LOGGER.info("Created user " + user.getLogin() + " role=" + user.getRole());
         }
@@ -58,13 +58,13 @@ public class ApplicationInitializer {
         projectService.create(store);
         projectService.create(portal);
 
-        featureFlagService.create(flag(store, "new-checkout", "Redesigned checkout flow", true, FlagPurpose.RELEASE,
+        featureFlagService.create(flag(store, josef, "new-checkout", "Redesigned checkout flow", true, FlagPurpose.RELEASE,
                 LocalDate.of(2026, 12, 1)));
-        featureFlagService.create(flag(store, "product-search", "Search backed by the new index", false,
+        featureFlagService.create(flag(store, berta, "product-search", "Search backed by the new index", false,
                 FlagPurpose.OPERATIONAL, null));
-        featureFlagService.create(flag(portal, "new-profile", "Redesigned profile page", false, FlagPurpose.RELEASE,
+        featureFlagService.create(flag(portal, josef, "new-profile", "Redesigned profile page", false, FlagPurpose.RELEASE,
                 LocalDate.of(2027, 1, 15)));
-        featureFlagService.create(flag(portal, "new-dashboard", "Dashboard with usage charts", true,
+        featureFlagService.create(flag(portal, blackcap, "new-dashboard", "Dashboard with usage charts", true,
                 FlagPurpose.RELEASE, null));
     }
 
@@ -72,7 +72,8 @@ public class ApplicationInitializer {
         for (Project project : projectService.findAll()) {
             LOGGER.info("Project " + project.getName() + ":");
             for (FeatureFlag flag : featureFlagService.findAllByProject(project.getId())) {
-                LOGGER.info("  " + flag.getKey() + " enabled=" + flag.isEnabled() + " purpose=" + flag.getPurpose());
+                LOGGER.info("  " + flag.getKey() + " enabled=" + flag.isEnabled() + " purpose=" + flag.getPurpose()
+                        + " owner=" + (flag.getOwner() == null ? "none" : flag.getOwner().getLogin()));
             }
         }
     }
@@ -97,7 +98,7 @@ public class ApplicationInitializer {
                 .build();
     }
 
-    private static FeatureFlag flag(Project project, String key, String description, boolean enabled,
+    private static FeatureFlag flag(Project project, User owner, String key, String description, boolean enabled,
                                     FlagPurpose purpose, LocalDate reviewOn) {
         return FeatureFlag.builder()
                 .id(uuid(project.getName() + "/" + key))
@@ -107,6 +108,7 @@ public class ApplicationInitializer {
                 .purpose(purpose)
                 .reviewOn(reviewOn)
                 .project(project)
+                .owner(owner)
                 .build();
     }
 
