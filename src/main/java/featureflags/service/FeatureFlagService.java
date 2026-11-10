@@ -11,6 +11,7 @@ import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -88,7 +89,18 @@ public class FeatureFlagService {
         Project oldProject = existing.getProject();
         Project newProject = projectService.find(flag.getProject().getId());
         flag.setProject(newProject);
+        User oldOwner = existing.getOwner();
+        User newOwner = flag.getOwner() == null ? null : userService.find(flag.getOwner().getId());
+        flag.setOwner(newOwner);
         featureFlagRepository.update(flag);
+        if (!Objects.equals(oldOwner, newOwner)) {
+            if (oldOwner != null) {
+                oldOwner.getFlags().remove(existing);
+            }
+            if (newOwner != null) {
+                newOwner.getFlags().add(existing);
+            }
+        }
         if (!oldProject.equals(newProject)) {
             oldProject.getFlags().remove(existing);
             newProject.getFlags().add(existing);

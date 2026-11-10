@@ -4,8 +4,10 @@ import featureflags.exception.NotFoundException;
 import featureflags.model.FeatureFlag;
 import featureflags.model.FlagPurpose;
 import featureflags.model.Project;
+import featureflags.model.User;
 import featureflags.service.FeatureFlagService;
 import featureflags.service.ProjectService;
+import featureflags.service.UserService;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
@@ -29,6 +31,9 @@ public class FlagEdit implements Serializable {
     @Inject
     private ProjectService projectService;
 
+    @Inject
+    private UserService userService;
+
     @Getter
     @Setter
     private UUID id;
@@ -39,6 +44,9 @@ public class FlagEdit implements Serializable {
     @Getter
     private List<Project> projects;
 
+    @Getter
+    private List<User> users;
+
     public void init() throws IOException {
         try {
             if (id == null) {
@@ -46,6 +54,7 @@ public class FlagEdit implements Serializable {
             }
             flag = featureFlagService.find(id);
             projects = projectService.findAll();
+            users = userService.findAll();
         } catch (NotFoundException e) {
             FacesContext context = FacesContext.getCurrentInstance();
             context.getExternalContext().responseSendError(HttpServletResponse.SC_NOT_FOUND, "Flag not found");

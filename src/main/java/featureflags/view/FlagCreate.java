@@ -3,8 +3,10 @@ package featureflags.view;
 import featureflags.model.FeatureFlag;
 import featureflags.model.FlagPurpose;
 import featureflags.model.Project;
+import featureflags.model.User;
 import featureflags.service.FeatureFlagService;
 import featureflags.service.ProjectService;
+import featureflags.service.UserService;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
@@ -25,16 +27,23 @@ public class FlagCreate implements Serializable {
     @Inject
     private ProjectService projectService;
 
+    @Inject
+    private UserService userService;
+
     @Getter
     private FeatureFlag flag;
 
     @Getter
     private List<Project> projects;
 
+    @Getter
+    private List<User> users;
+
     @PostConstruct
     public void init() {
         flag = new FeatureFlag();
         projects = projectService.findAll();
+        users = userService.findAll();
     }
 
     public FlagPurpose[] getPurposes() {
