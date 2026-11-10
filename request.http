@@ -7,6 +7,8 @@
 @newCheckout = 8e0564cb-58b6-37a3-b02f-cbd1a612574a
 @newProject = 11111111-1111-1111-1111-111111111111
 @newFlag = 22222222-2222-2222-2222-222222222222
+@portal = 513a0531-c70c-3969-9db5-cb8a0bf17cd1
+@lab5Flag = 55555555-5555-5555-5555-555555555555
 
 ###-----------------------------------------------------------------------------
 # List users -> 200, JSON with users
@@ -128,3 +130,55 @@ DELETE {{baseUrl}}/projects/{{newProject}}/flags/{{newFlag}}
 ###-----------------------------------------------------------------------------
 # Delete project with its flags -> 204
 DELETE {{baseUrl}}/projects/{{newProject}}
+
+###=============================================================================
+# Lab 5
+
+###-----------------------------------------------------------------------------
+# 1. Flags of the project -> 200, new-checkout and product-search
+GET {{baseUrl}}/projects/{{store}}/flags
+Accept: application/json
+
+###-----------------------------------------------------------------------------
+# 2. Add a flag to the project -> 201
+PUT {{baseUrl}}/projects/{{store}}/flags/{{lab5Flag}}
+Content-Type: application/json
+
+{
+  "key": "wishlist",
+  "description": "Save products for later",
+  "enabled": false,
+  "purpose": "RELEASE"
+}
+
+###-----------------------------------------------------------------------------
+# 3. Flags of the project -> the list now also has wishlist
+GET {{baseUrl}}/projects/{{store}}/flags
+Accept: application/json
+
+###-----------------------------------------------------------------------------
+# 4. Delete the flag -> 204
+DELETE {{baseUrl}}/projects/{{store}}/flags/{{lab5Flag}}
+
+###-----------------------------------------------------------------------------
+# 5. Flags of the project -> wishlist is gone
+GET {{baseUrl}}/projects/{{store}}/flags
+Accept: application/json
+
+###-----------------------------------------------------------------------------
+# 6. Delete a user who owns a flag -> 204
+DELETE {{baseUrl}}/users/{{blackcap}}
+
+###-----------------------------------------------------------------------------
+# 7. Flags of the project -> new-dashboard is still listed, only its owner was cleared
+GET {{baseUrl}}/projects/{{portal}}/flags
+Accept: application/json
+
+###-----------------------------------------------------------------------------
+# 8. Delete the project -> 204, its flags are removed with it (cascade)
+DELETE {{baseUrl}}/projects/{{portal}}
+
+###-----------------------------------------------------------------------------
+# 9. Flags of the deleted project -> 404
+GET {{baseUrl}}/projects/{{portal}}/flags
+Accept: application/json
