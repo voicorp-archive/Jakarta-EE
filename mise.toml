@@ -29,6 +29,12 @@ description = "Build and start Open Liberty in the foreground (Ctrl+C to stop)"
 run = "mvn liberty:run"
 raw = true
 
+[tasks.auth]
+description = "Build and start the OIDC identity provider on port 8089 (start the application first; Ctrl+C to stop)"
+dir = "identity-provider"
+run = "mvn spring-boot:run"
+raw = true
+
 [tasks.db]
 description = "Open the H2 database console"
 run = "java -jar ~/.m2/repository/com/h2database/h2/2.4.240/h2-2.4.240.jar"
