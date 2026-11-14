@@ -1,10 +1,14 @@
 package featureflags.controller;
 
+import featureflags.exception.NotAllowedException;
+import featureflags.security.SecurityRoles;
 import featureflags.service.AvatarService;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.ForbiddenException;
 import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.PUT;
@@ -22,6 +26,7 @@ import java.util.UUID;
 @Produces("image/png")
 @Consumes("image/png")
 @RequestScoped
+@RolesAllowed({SecurityRoles.ADMIN, SecurityRoles.USER})
 public class AvatarController {
 
     @Inject
@@ -44,6 +49,8 @@ public class AvatarController {
             return replaced ? Response.noContent().build() : Response.created(uriInfo.getAbsolutePath()).build();
         } catch (featureflags.exception.NotFoundException e) {
             throw new NotFoundException(e);
+        } catch (NotAllowedException e) {
+            throw new ForbiddenException(e);
         }
     }
 
@@ -53,6 +60,8 @@ public class AvatarController {
             avatarService.delete(userId);
         } catch (featureflags.exception.NotFoundException e) {
             throw new NotFoundException(e);
+        } catch (NotAllowedException e) {
+            throw new ForbiddenException(e);
         }
     }
 

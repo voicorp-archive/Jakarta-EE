@@ -1,0 +1,143 @@
+# Start the application (mise run dev), then the identity provider (mise run auth). Admin: mayor / adminadmin.
+@baseUrl = http://localhost:9080/api
+@idp = http://localhost:8089
+@clientId = feature-flag-manager
+@clientSecret = feature-flag-manager-secret
+@redirectUri = http://localhost:9080/callback
+@login = josef
+@password = useruser
+@store = 54e04d06-1432-3493-9ce4-74bdf5648822
+@newCheckout = 8e0564cb-58b6-37a3-b02f-cbd1a612574a
+@newProject = 11111111-1111-1111-1111-111111111111
+@newFlag = 22222222-2222-2222-2222-222222222222
+
+###-----------------------------------------------------------------------------
+# Register user, no token needed -> 201 with Location, 400 without login or password, 409 if the login is taken
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "login": "doinker",
+  "displayName": "Doinker",
+  "password": "doinkdoink"
+}
+
+###-----------------------------------------------------------------------------
+# Sign in as @login, step 1: login form -> CSRF token and session cookie
+# @no-cookie-jar
+GET {{idp}}/login
+
+> {%
+    client.global.set("csrf", /name="_csrf"[^>]*value="([^"]+)"/.exec(response.body)[1]);
+    client.global.set("session", /JSESSIONID=([^;]+)/.exec(response.headers.valueOf("Set-Cookie"))[1]);
+%}
+
+###-----------------------------------------------------------------------------
+# Sign in, step 2: credentials -> 302, to /login?error if wrong
+# @no-cookie-jar
+# @no-redirect
+POST {{idp}}/login
+Cookie: JSESSIONID={{session}}
+Content-Type: application/x-www-form-urlencoded
+
+username = {{login}} &
+password = {{password}} &
+_csrf = {{csrf}}
+
+> {% client.global.set("session", /JSESSIONID=([^;]+)/.exec(response.headers.valueOf("Set-Cookie"))[1]); %}
+
+###-----------------------------------------------------------------------------
+# Sign in, step 3: authorization request -> 302 to the redirect URI with a code
+# @no-cookie-jar
+# @no-redirect
+GET {{idp}}/oauth2/authorize?response_type=code&client_id={{clientId}}&redirect_uri={{redirectUri}}&scope=openid&state=lab6
+Cookie: JSESSIONID={{session}}
+
+> {% client.global.set("code", /[?&]code=([^&]+)/.exec(response.headers.valueOf("Location"))[1]); %}
+
+###-----------------------------------------------------------------------------
+# Sign in, step 4: code -> 200 with the access token (JWT)
+# @no-cookie-jar
+POST {{idp}}/oauth2/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type = authorization_code &
+code = {{code}} &
+redirect_uri = {{redirectUri}} &
+client_id = {{clientId}} &
+client_secret = {{clientSecret}}
+
+> {% client.global.set("token", response.body.access_token); %}
+
+###-----------------------------------------------------------------------------
+# List projects without a token -> 401
+GET {{baseUrl}}/projects
+
+###-----------------------------------------------------------------------------
+# List projects -> 200
+GET {{baseUrl}}/projects
+Authorization: Bearer {{token}}
+
+###-----------------------------------------------------------------------------
+# Create or replace project -> 201 or 204 for an admin, 403 for a user
+PUT {{baseUrl}}/projects/{{newProject}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Mobile app",
+  "description": "iOS and Android clients"
+}
+
+###-----------------------------------------------------------------------------
+# Delete project -> 204 for an admin, 403 for a user
+DELETE {{baseUrl}}/projects/{{newProject}}
+Authorization: Bearer {{token}}
+
+###-----------------------------------------------------------------------------
+# List flags of all projects -> 200, every flag for an admin, only the caller's flags for a user
+GET {{baseUrl}}/flags
+Authorization: Bearer {{token}}
+
+###-----------------------------------------------------------------------------
+# List flags of a project -> 200, every flag for an admin, only the caller's flags for a user
+GET {{baseUrl}}/projects/{{store}}/flags
+Authorization: Bearer {{token}}
+
+###-----------------------------------------------------------------------------
+# Get one flag -> 200 for an admin or the owner, 403 for another user
+GET {{baseUrl}}/projects/{{store}}/flags/{{newCheckout}}
+Authorization: Bearer {{token}}
+
+###-----------------------------------------------------------------------------
+# Create flag, the caller becomes the owner -> 201; replacing -> 204 for an admin or the owner, 403 for another user
+PUT {{baseUrl}}/projects/{{store}}/flags/{{newFlag}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "key": "dark-mode",
+  "description": "Dark colour theme",
+  "enabled": false,
+  "purpose": "RELEASE"
+}
+
+###-----------------------------------------------------------------------------
+# Modify flag -> 204 for an admin or the owner, 403 for another user
+PATCH {{baseUrl}}/projects/{{store}}/flags/{{newFlag}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "enabled": true
+}
+
+###-----------------------------------------------------------------------------
+# Delete flag -> 204 for an admin or the owner, 403 for another user
+DELETE {{baseUrl}}/projects/{{store}}/flags/{{newFlag}}
+Authorization: Bearer {{token}}
+
+###-----------------------------------------------------------------------------
+# List users -> 200 for an admin, 403 for a user
+GET {{baseUrl}}/users
+Authorization: Bearer {{token}}

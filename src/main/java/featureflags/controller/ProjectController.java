@@ -4,7 +4,9 @@ import featureflags.dto.GetProjectResponse;
 import featureflags.dto.PatchProjectRequest;
 import featureflags.dto.PutProjectRequest;
 import featureflags.model.Project;
+import featureflags.security.SecurityRoles;
 import featureflags.service.ProjectService;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.validation.constraints.NotNull;
@@ -30,6 +32,7 @@ import java.util.UUID;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @RequestScoped
+@RolesAllowed({SecurityRoles.ADMIN, SecurityRoles.USER})
 public class ProjectController {
 
     @Inject
@@ -52,6 +55,7 @@ public class ProjectController {
 
     @PUT
     @Path("/{id}")
+    @RolesAllowed(SecurityRoles.ADMIN)
     public Response putProject(@PathParam("id") UUID id, @NotNull PutProjectRequest request,
                                @Context UriInfo uriInfo) {
         boolean replaced = projectService.replace(request.toProject(id, LocalDate.now()));
@@ -60,6 +64,7 @@ public class ProjectController {
 
     @PATCH
     @Path("/{id}")
+    @RolesAllowed(SecurityRoles.ADMIN)
     public void patchProject(@PathParam("id") UUID id, @NotNull PatchProjectRequest request) {
         try {
             Project project = projectService.find(id);
@@ -72,6 +77,7 @@ public class ProjectController {
 
     @DELETE
     @Path("/{id}")
+    @RolesAllowed(SecurityRoles.ADMIN)
     public void deleteProject(@PathParam("id") UUID id) {
         try {
             projectService.delete(id);

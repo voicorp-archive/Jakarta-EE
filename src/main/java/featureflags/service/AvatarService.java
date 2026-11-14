@@ -27,6 +27,7 @@ public class AvatarService {
     }
 
     public void delete(UUID userId) throws IOException {
+        userService.find(userId);
         if (!avatarRepository.delete(userId)) {
             throw new NotFoundException();
         }

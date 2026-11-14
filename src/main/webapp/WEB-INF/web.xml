@@ -19,6 +19,14 @@
         <url-pattern>*.xhtml</url-pattern>
     </servlet-mapping>
 
+    <security-role>
+        <role-name>admin</role-name>
+    </security-role>
+
+    <security-role>
+        <role-name>user</role-name>
+    </security-role>
+
     <welcome-file-list>
         <welcome-file>project/project_list.xhtml</welcome-file>
     </welcome-file-list>

@@ -15,8 +15,9 @@
         <maven.compiler.release>25</maven.compiler.release>
         <lombok.version>1.18.46</lombok.version>
         <h2.version>2.4.240</h2.version>
+        <nimbus-jose-jwt.version>10.9.1</nimbus-jose-jwt.version>
         <avatar.directory>${project.basedir}/.data/avatars</avatar.directory>
-        <liberty.var.databaseFile>${project.basedir}/.data/lab-5/featureflags</liberty.var.databaseFile>
+        <liberty.var.databaseFile>${project.basedir}/.data/lab-6/featureflags</liberty.var.databaseFile>
         <liberty.bootstrap.com.ibm.ws.logging.log.directory>${project.basedir}/logs</liberty.bootstrap.com.ibm.ws.logging.log.directory>
     </properties>
 
@@ -26,6 +27,12 @@
             <artifactId>jakarta.jakartaee-web-api</artifactId>
             <version>11.0.0</version>
             <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.nimbusds</groupId>
+            <artifactId>nimbus-jose-jwt</artifactId>
+            <version>${nimbus-jose-jwt.version}</version>
         </dependency>
 
         <dependency>

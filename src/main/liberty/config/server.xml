@@ -8,7 +8,11 @@
         <feature>faces-4.1</feature>
         <feature>restfulWS-4.0</feature>
         <feature>validation-3.1</feature>
+        <feature>appSecurity-6.0</feature>
     </featureManager>
+
+    <!-- Cookies are not isolated by port, so JSESSIONID would clash with the identity provider's. -->
+    <httpSession cookieName="FFSESSIONID"/>
 
     <library id="h2Lib">
         <fileset dir="${shared.resource.dir}/h2" includes="*.jar"/>
@@ -16,9 +20,19 @@
 
     <dataSource jndiName="jdbc/featureflags">
         <jdbcDriver libraryRef="h2Lib"/>
-        <properties url="jdbc:h2:file:${databaseFile}" user="admin" password="password"/>
+        <properties url="jdbc:h2:file:${databaseFile};AUTO_SERVER=TRUE" user="admin" password="password"/>
     </dataSource>
 
-    <webApplication location="feature-flag-manager.war" contextRoot="/"/>
+    <!-- The JWT mechanism reports the token issuer as the realm. -->
+    <webApplication location="feature-flag-manager.war" contextRoot="/">
+        <application-bnd>
+            <security-role name="admin">
+                <group name="admin" access-id="group:http://localhost:8089/admin"/>
+            </security-role>
+            <security-role name="user">
+                <group name="user" access-id="group:http://localhost:8089/user"/>
+            </security-role>
+        </application-bnd>
+    </webApplication>
 
 </server>

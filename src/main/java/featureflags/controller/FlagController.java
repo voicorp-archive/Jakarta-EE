@@ -4,15 +4,19 @@ import featureflags.dto.GetFlagResponse;
 import featureflags.dto.PatchFlagRequest;
 import featureflags.dto.PutFlagRequest;
 import featureflags.exception.ConflictException;
+import featureflags.exception.NotAllowedException;
 import featureflags.model.FeatureFlag;
+import featureflags.security.SecurityRoles;
 import featureflags.service.FeatureFlagService;
 import featureflags.service.ProjectService;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.ClientErrorException;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.ForbiddenException;
 import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.PATCH;
@@ -32,6 +36,7 @@ import java.util.UUID;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @RequestScoped
+@RolesAllowed({SecurityRoles.ADMIN, SecurityRoles.USER})
 public class FlagController {
 
     @Inject
@@ -56,6 +61,8 @@ public class FlagController {
             return GetFlagResponse.from(featureFlagService.find(projectId, id));
         } catch (featureflags.exception.NotFoundException e) {
             throw new NotFoundException(e);
+        } catch (NotAllowedException e) {
+            throw new ForbiddenException(e);
         }
     }
 
@@ -70,6 +77,8 @@ public class FlagController {
             throw new NotFoundException(e);
         } catch (ConflictException e) {
             throw new ClientErrorException(Response.Status.CONFLICT, e);
+        } catch (NotAllowedException e) {
+            throw new ForbiddenException(e);
         }
     }
 
@@ -83,6 +92,8 @@ public class FlagController {
             featureFlagService.update(flag);
         } catch (featureflags.exception.NotFoundException e) {
             throw new NotFoundException(e);
+        } catch (NotAllowedException e) {
+            throw new ForbiddenException(e);
         }
     }
 
@@ -93,6 +104,8 @@ public class FlagController {
             featureFlagService.delete(featureFlagService.find(projectId, id).getId());
         } catch (featureflags.exception.NotFoundException e) {
             throw new NotFoundException(e);
+        } catch (NotAllowedException e) {
+            throw new ForbiddenException(e);
         }
     }
 

@@ -1,19 +1,23 @@
 package featureflags.service;
 
 import featureflags.exception.ConflictException;
+import featureflags.exception.NotAllowedException;
 import featureflags.exception.NotFoundException;
 import featureflags.model.FeatureFlag;
 import featureflags.model.Project;
 import featureflags.model.User;
 import featureflags.repository.FeatureFlagRepository;
+import featureflags.security.SecurityRoles;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.security.enterprise.SecurityContext;
 import jakarta.transaction.Transactional;
 
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 @ApplicationScoped
 public class FeatureFlagService {
@@ -27,19 +31,34 @@ public class FeatureFlagService {
     @Inject
     private UserService userService;
 
+    @Inject
+    private SecurityContext securityContext;
+
     @Transactional
     public List<FeatureFlag> findAll() {
-        return featureFlagRepository.findAll();
+        checkRoleOrThrow(SecurityRoles.ADMIN, SecurityRoles.USER);
+        if (securityContext.isCallerInRole(SecurityRoles.ADMIN)) {
+            return featureFlagRepository.findAll();
+        }
+        return featureFlagRepository.findAllByOwnerLogin(securityContext.getCallerPrincipal().getName());
     }
 
     @Transactional
     public List<FeatureFlag> findAllByProject(UUID projectId) {
-        return projectService.find(projectId).getFlags();
+        Project project = projectService.find(projectId);
+        if (securityContext.isCallerInRole(SecurityRoles.ADMIN)) {
+            return project.getFlags();
+        }
+        return featureFlagRepository.findAllByProjectAndOwnerLogin(project,
+                securityContext.getCallerPrincipal().getName());
     }
 
     @Transactional
     public FeatureFlag find(UUID id) {
-        return featureFlagRepository.find(id).orElseThrow(NotFoundException::new);
+        checkRoleOrThrow(SecurityRoles.ADMIN, SecurityRoles.USER);
+        FeatureFlag flag = featureFlagRepository.find(id).orElseThrow(NotFoundException::new);
+        checkAdminOrOwnerOrThrow(flag.getOwner());
+        return flag;
     }
 
     @Transactional
@@ -53,25 +72,30 @@ public class FeatureFlagService {
 
     @Transactional
     public void create(FeatureFlag flag) {
+        checkRoleOrThrow(SecurityRoles.ADMIN, SecurityRoles.USER);
         Project project = projectService.find(flag.getProject().getId());
+        // Look the owner up before the new flag is added to any collection: the query flushes the persistence
+        // context, which would fail on a not yet persisted flag.
+        User owner = securityContext.isCallerInRole(SecurityRoles.ADMIN) && flag.getOwner() != null
+                ? userService.find(flag.getOwner().getId())
+                : userService.findCurrent();
         flag.setProject(project);
         project.getFlags().add(flag);
-        if (flag.getOwner() != null) {
-            User owner = userService.find(flag.getOwner().getId());
-            flag.setOwner(owner);
-            owner.getFlags().add(flag);
-        }
+        flag.setOwner(owner);
+        owner.getFlags().add(flag);
         featureFlagRepository.create(flag);
     }
 
     @Transactional
     public boolean replace(FeatureFlag flag) {
+        checkRoleOrThrow(SecurityRoles.ADMIN, SecurityRoles.USER);
         Optional<FeatureFlag> found = featureFlagRepository.find(flag.getId());
         if (found.isEmpty()) {
             create(flag);
             return false;
         }
         FeatureFlag existing = found.get();
+        checkAdminOrOwnerOrThrow(existing.getOwner());
         if (!existing.getProject().equals(flag.getProject())) {
             throw new ConflictException();
         }
@@ -91,6 +115,9 @@ public class FeatureFlagService {
         flag.setProject(newProject);
         User oldOwner = existing.getOwner();
         User newOwner = flag.getOwner() == null ? null : userService.find(flag.getOwner().getId());
+        if (!Objects.equals(oldOwner, newOwner) && !securityContext.isCallerInRole(SecurityRoles.ADMIN)) {
+            throw new NotAllowedException();
+        }
         flag.setOwner(newOwner);
         featureFlagRepository.update(flag);
         if (!Objects.equals(oldOwner, newOwner)) {
@@ -115,6 +142,24 @@ public class FeatureFlagService {
             flag.getOwner().getFlags().remove(flag);
         }
         featureFlagRepository.delete(flag);
+    }
+
+    private void checkRoleOrThrow(String... roles) {
+        if (Stream.of(roles).noneMatch(securityContext::isCallerInRole)) {
+            throw new NotAllowedException();
+        }
+    }
+
+    private void checkAdminOrOwnerOrThrow(User owner) {
+        if (securityContext.isCallerInRole(SecurityRoles.ADMIN)) {
+            return;
+        }
+        if (securityContext.isCallerInRole(SecurityRoles.USER)
+                && owner != null
+                && Objects.equals(owner.getLogin(), securityContext.getCallerPrincipal().getName())) {
+            return;
+        }
+        throw new NotAllowedException();
     }
 
 }

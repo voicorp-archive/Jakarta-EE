@@ -23,6 +23,13 @@ public class UserRepository {
         return Optional.ofNullable(em.find(User.class, id));
     }
 
+    public Optional<User> findByLogin(String login) {
+        return em.createQuery("SELECT u FROM User u WHERE u.login = :login", User.class)
+                .setParameter("login", login)
+                .getResultStream()
+                .findFirst();
+    }
+
     public void create(User user) {
         em.persist(user);
     }
