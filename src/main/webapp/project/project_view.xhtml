@@ -14,46 +14,49 @@
         <article>
             <h1>#{projectView.project.name}</h1>
             <dl>
-                <dt>Description</dt>
+                <dt>#{messages['project.description']}</dt>
                 <dd>#{projectView.project.description}</dd>
-                <dt>Created on</dt>
+                <dt>#{messages['project.createdOn']}</dt>
                 <dd>#{projectView.project.createdOn}</dd>
-                <dt>Archived</dt>
+                <dt>#{messages['project.archived']}</dt>
                 <dd>#{projectView.project.archived}</dd>
             </dl>
 
             <section>
-                <h2>Flags</h2>
-                <h:form>
-                    <h:dataTable value="#{projectView.project.flags}" var="flag">
-                        <h:column>
-                            <f:facet name="header">Key</f:facet>
-                            <h:link outcome="/flag/flag_view.xhtml" value="#{flag.key}">
-                                <f:param name="id" value="#{flag.id}"/>
-                            </h:link>
-                        </h:column>
-                        <h:column>
-                            <f:facet name="header">Enabled</f:facet>
-                            #{flag.enabled}
-                        </h:column>
-                        <h:column>
-                            <f:facet name="header">Owner</f:facet>
-                            #{flag.owner.displayName}
-                        </h:column>
-                        <h:column>
-                            <f:facet name="header">Edit</f:facet>
-                            <h:link outcome="/flag/flag_edit.xhtml" value="Edit">
-                                <f:param name="id" value="#{flag.id}"/>
-                            </h:link>
-                        </h:column>
-                        <h:column>
-                            <f:facet name="header">Delete</f:facet>
-                            <h:commandButton value="Delete" action="#{projectView.deleteFlagAction(flag)}"/>
-                        </h:column>
-                    </h:dataTable>
-                </h:form>
+                <h2>#{messages['flags.title']}</h2>
+                <h:dataTable id="flags" value="#{projectView.flags}" var="flag">
+                    <h:column>
+                        <f:facet name="header">#{messages['flag.key']}</f:facet>
+                        <h:link outcome="/flag/flag_view.xhtml" value="#{flag.key}">
+                            <f:param name="id" value="#{flag.id}"/>
+                        </h:link>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{messages['flag.enabled']}</f:facet>
+                        #{flag.enabled}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{messages['flag.owner']}</f:facet>
+                        #{flag.owner.displayName}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{messages['action.edit']}</f:facet>
+                        <h:link outcome="/flag/flag_edit.xhtml" value="#{messages['action.edit']}">
+                            <f:param name="id" value="#{flag.id}"/>
+                        </h:link>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{messages['action.delete']}</f:facet>
+                        <h:form>
+                            <h:commandButton value="#{messages['action.delete']}"
+                                             actionListener="#{projectView.deleteFlagAction(flag)}">
+                                <f:ajax execute="@this" render=":flags"/>
+                            </h:commandButton>
+                        </h:form>
+                    </h:column>
+                </h:dataTable>
                 <p>
-                    <h:link outcome="/flag/flag_create.xhtml" value="Add flag"/>
+                    <h:link outcome="/flag/flag_create.xhtml" value="#{messages['flags.add']}"/>
                 </p>
             </section>
         </article>

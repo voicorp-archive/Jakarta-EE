@@ -1,10 +1,12 @@
 package featureflags.view;
 
+import featureflags.exception.NotAllowedException;
 import featureflags.exception.NotFoundException;
 import featureflags.model.FeatureFlag;
 import featureflags.model.FlagPurpose;
 import featureflags.model.Project;
 import featureflags.model.User;
+import featureflags.security.SecurityRoles;
 import featureflags.service.FeatureFlagService;
 import featureflags.service.ProjectService;
 import featureflags.service.UserService;
@@ -12,6 +14,7 @@ import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.security.enterprise.SecurityContext;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.Getter;
 import lombok.Setter;
@@ -34,6 +37,9 @@ public class FlagEdit implements Serializable {
     @Inject
     private UserService userService;
 
+    @Inject
+    private SecurityContext securityContext;
+
     @Getter
     @Setter
     private UUID id;
@@ -54,10 +60,16 @@ public class FlagEdit implements Serializable {
             }
             flag = featureFlagService.find(id);
             projects = projectService.findAll();
-            users = userService.findAll();
+            if (securityContext.isCallerInRole(SecurityRoles.ADMIN)) {
+                users = userService.findAll();
+            }
         } catch (NotFoundException e) {
             FacesContext context = FacesContext.getCurrentInstance();
             context.getExternalContext().responseSendError(HttpServletResponse.SC_NOT_FOUND, "Flag not found");
+            context.responseComplete();
+        } catch (NotAllowedException e) {
+            FacesContext context = FacesContext.getCurrentInstance();
+            context.getExternalContext().responseSendError(HttpServletResponse.SC_FORBIDDEN, "Not your flag");
             context.responseComplete();
         }
     }

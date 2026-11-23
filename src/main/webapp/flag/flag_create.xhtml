@@ -5,7 +5,7 @@
 
     <ui:define name="content">
         <article>
-            <h1>New flag</h1>
+            <h1>#{messages['flag.createTitle']}</h1>
             <ui:include src="/WEB-INF/include/flag_form.xhtml">
                 <ui:param name="bean" value="#{flagCreate}"/>
             </ui:include>

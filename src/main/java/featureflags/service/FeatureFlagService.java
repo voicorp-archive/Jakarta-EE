@@ -3,6 +3,7 @@ package featureflags.service;
 import featureflags.exception.ConflictException;
 import featureflags.exception.NotAllowedException;
 import featureflags.exception.NotFoundException;
+import featureflags.interceptor.LogOperation;
 import featureflags.model.FeatureFlag;
 import featureflags.model.Project;
 import featureflags.model.User;
@@ -71,6 +72,7 @@ public class FeatureFlagService {
     }
 
     @Transactional
+    @LogOperation("create")
     public void create(FeatureFlag flag) {
         checkRoleOrThrow(SecurityRoles.ADMIN, SecurityRoles.USER);
         Project project = projectService.find(flag.getProject().getId());
@@ -108,6 +110,7 @@ public class FeatureFlagService {
     }
 
     @Transactional
+    @LogOperation("update")
     public void update(FeatureFlag flag) {
         FeatureFlag existing = find(flag.getId());
         Project oldProject = existing.getProject();
@@ -135,6 +138,7 @@ public class FeatureFlagService {
     }
 
     @Transactional
+    @LogOperation("delete")
     public void delete(UUID id) {
         FeatureFlag flag = find(id);
         flag.getProject().getFlags().remove(flag);

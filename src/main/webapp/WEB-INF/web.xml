@@ -9,6 +9,11 @@
         <param-value>${avatar.directory}</param-value>
     </context-param>
 
+    <context-param>
+        <param-name>jakarta.faces.ENABLE_WEBSOCKET_ENDPOINT</param-name>
+        <param-value>true</param-value>
+    </context-param>
+
     <servlet>
         <servlet-name>facesServlet</servlet-name>
         <servlet-class>jakarta.faces.webapp.FacesServlet</servlet-class>
@@ -19,6 +24,19 @@
         <url-pattern>*.xhtml</url-pattern>
     </servlet-mapping>
 
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>views</web-resource-name>
+            <url-pattern>/project/*</url-pattern>
+            <url-pattern>/flag/*</url-pattern>
+            <url-pattern>/chat/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>admin</role-name>
+            <role-name>user</role-name>
+        </auth-constraint>
+    </security-constraint>
+
     <security-role>
         <role-name>admin</role-name>
     </security-role>
@@ -28,7 +46,7 @@
     </security-role>
 
     <welcome-file-list>
-        <welcome-file>project/project_list.xhtml</welcome-file>
+        <welcome-file>index.xhtml</welcome-file>
     </welcome-file-list>
 
 </web-app>

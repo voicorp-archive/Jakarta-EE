@@ -9,7 +9,10 @@
         <feature>restfulWS-4.0</feature>
         <feature>validation-3.1</feature>
         <feature>appSecurity-6.0</feature>
+        <feature>websocket-2.2</feature>
     </featureManager>
+
+    <logging consoleLogLevel="INFO"/>
 
     <!-- Cookies are not isolated by port, so JSESSIONID would clash with the identity provider's. -->
     <httpSession cookieName="FFSESSIONID"/>

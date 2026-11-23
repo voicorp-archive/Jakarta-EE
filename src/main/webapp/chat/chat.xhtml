@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                template="/WEB-INF/template/main.xhtml">
+
+    <ui:define name="content">
+        <h:outputScript name="js/chat.js" target="head"/>
+
+        <f:websocket channel="broadcastChannel" scope="application" onmessage="receiveChatMessage"/>
+        <f:websocket channel="userChannel" user="#{request.userPrincipal.name}" onmessage="receiveChatMessage"/>
+
+        <article>
+            <h1>#{messages['chat.title']}</h1>
+
+            <section>
+                <h2>#{messages['chat.messages']}</h2>
+                <ol id="chatMessages"></ol>
+            </section>
+
+            <h:form id="chatForm">
+                <h:outputLabel for="recipient" value="#{messages['chat.recipient']}"/>
+                <h:selectOneMenu id="recipient" value="#{chatView.recipient}">
+                    <f:selectItem itemLabel="#{messages['chat.everyone']}" itemValue=""/>
+                    <f:selectItems value="#{chatView.recipients}"/>
+                </h:selectOneMenu>
+
+                <h:outputLabel for="content" value="#{messages['chat.message']}"/>
+                <h:inputText id="content" value="#{chatView.content}"/>
+
+                <h:commandButton value="#{messages['chat.send']}" actionListener="#{chatView.sendAction()}">
+                    <f:ajax execute="@form" render="content"/>
+                </h:commandButton>
+            </h:form>
+        </article>
+    </ui:define>
+
+</ui:composition>

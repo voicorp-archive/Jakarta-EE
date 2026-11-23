@@ -15,6 +15,7 @@ import lombok.Setter;
 
 import java.io.IOException;
 import java.io.Serializable;
+import java.util.List;
 import java.util.UUID;
 
 @Named
@@ -34,6 +35,8 @@ public class ProjectView implements Serializable {
     @Getter
     private Project project;
 
+    private List<FeatureFlag> flags;
+
     public void init() throws IOException {
         try {
             if (id == null) {
@@ -47,9 +50,16 @@ public class ProjectView implements Serializable {
         }
     }
 
-    public String deleteFlagAction(FeatureFlag flag) {
+    public List<FeatureFlag> getFlags() {
+        if (flags == null) {
+            flags = featureFlagService.findAllByProject(id);
+        }
+        return flags;
+    }
+
+    public void deleteFlagAction(FeatureFlag flag) {
         featureFlagService.delete(flag.getId());
-        return "/project/project_view.xhtml?faces-redirect=true&id=" + id;
+        flags = null;
     }
 
 }

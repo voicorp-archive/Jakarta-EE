@@ -11,7 +11,7 @@
 
     <ui:define name="content">
         <article>
-            <h1>Edit #{flagEdit.flag.key}</h1>
+            <h1>#{messages['flag.editTitle']} #{flagEdit.flag.key}</h1>
             <ui:include src="/WEB-INF/include/flag_form.xhtml">
                 <ui:param name="bean" value="#{flagEdit}"/>
             </ui:include>

@@ -1,5 +1,6 @@
 package featureflags.view;
 
+import featureflags.exception.NotAllowedException;
 import featureflags.exception.NotFoundException;
 import featureflags.model.FeatureFlag;
 import featureflags.service.FeatureFlagService;
@@ -38,6 +39,10 @@ public class FlagView implements Serializable {
         } catch (NotFoundException e) {
             FacesContext context = FacesContext.getCurrentInstance();
             context.getExternalContext().responseSendError(HttpServletResponse.SC_NOT_FOUND, "Flag not found");
+            context.responseComplete();
+        } catch (NotAllowedException e) {
+            FacesContext context = FacesContext.getCurrentInstance();
+            context.getExternalContext().responseSendError(HttpServletResponse.SC_FORBIDDEN, "Not your flag");
             context.responseComplete();
         }
     }

@@ -14,21 +14,21 @@
         <article>
             <h1>#{flagView.flag.key}</h1>
             <dl>
-                <dt>Project</dt>
+                <dt>#{messages['flag.project']}</dt>
                 <dd>#{flagView.flag.project.name}</dd>
-                <dt>Owner</dt>
+                <dt>#{messages['flag.owner']}</dt>
                 <dd>#{flagView.flag.owner.displayName}</dd>
-                <dt>Description</dt>
+                <dt>#{messages['flag.description']}</dt>
                 <dd>#{flagView.flag.description}</dd>
-                <dt>Enabled</dt>
+                <dt>#{messages['flag.enabled']}</dt>
                 <dd>#{flagView.flag.enabled}</dd>
-                <dt>Purpose</dt>
+                <dt>#{messages['flag.purpose']}</dt>
                 <dd>#{flagView.flag.purpose}</dd>
-                <dt>Review on</dt>
+                <dt>#{messages['flag.reviewOn']}</dt>
                 <dd>#{flagView.flag.reviewOn}</dd>
             </dl>
             <p>
-                <h:link outcome="/flag/flag_edit.xhtml" value="Edit">
+                <h:link outcome="/flag/flag_edit.xhtml" value="#{messages['action.edit']}">
                     <f:param name="id" value="#{flagView.id}"/>
                 </h:link>
             </p>

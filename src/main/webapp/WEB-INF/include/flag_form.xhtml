@@ -6,41 +6,43 @@
                 xmlns:a="jakarta.faces.passthrough">
 
     <h:form id="flagForm">
-        <h:outputLabel for="project" value="Project"/>
+        <h:outputLabel for="project" value="#{messages['flag.project']}"/>
         <h:selectOneMenu id="project" value="#{bean.flag.project}">
             <f:selectItems value="#{bean.projects}" var="project" itemValue="#{project}"
                            itemLabel="#{project.name}"/>
         </h:selectOneMenu>
 
-        <h:outputLabel for="owner" value="Owner"/>
-        <h:selectOneMenu id="owner" value="#{bean.flag.owner}">
-            <f:selectItem itemLabel="None" itemValue="#{null}" noSelectionOption="true"/>
-            <f:selectItems value="#{bean.users}" var="user" itemValue="#{user}"
-                           itemLabel="#{user.displayName}"/>
-        </h:selectOneMenu>
+        <h:panelGroup rendered="#{request.isUserInRole('admin')}">
+            <h:outputLabel for="owner" value="#{messages['flag.owner']}"/>
+            <h:selectOneMenu id="owner" value="#{bean.flag.owner}">
+                <f:selectItem itemLabel="#{messages['flag.noOwner']}" itemValue="#{null}" noSelectionOption="true"/>
+                <f:selectItems value="#{bean.users}" var="user" itemValue="#{user}"
+                               itemLabel="#{user.displayName}"/>
+            </h:selectOneMenu>
+        </h:panelGroup>
 
-        <h:outputLabel for="key" value="Key"/>
+        <h:outputLabel for="key" value="#{messages['flag.key']}"/>
         <h:inputText id="key" value="#{bean.flag.key}"/>
 
-        <h:outputLabel for="description" value="Description"/>
+        <h:outputLabel for="description" value="#{messages['flag.description']}"/>
         <h:inputTextarea id="description" value="#{bean.flag.description}" rows="3"/>
 
-        <h:outputLabel for="enabled" value="Enabled"/>
+        <h:outputLabel for="enabled" value="#{messages['flag.enabled']}"/>
         <h:selectBooleanCheckbox id="enabled" value="#{bean.flag.enabled}"/>
 
-        <h:outputLabel for="purpose" value="Purpose"/>
+        <h:outputLabel for="purpose" value="#{messages['flag.purpose']}"/>
         <h:selectOneMenu id="purpose" value="#{bean.flag.purpose}">
             <f:selectItems value="#{bean.purposes}"/>
         </h:selectOneMenu>
 
-        <h:outputLabel for="reviewOn" value="Review on"/>
+        <h:outputLabel for="reviewOn" value="#{messages['flag.reviewOn']}"/>
         <h:inputText id="reviewOn" value="#{bean.flag.reviewOn}" a:type="date">
             <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
         </h:inputText>
 
         <h:messages/>
 
-        <h:commandButton value="Save" action="#{bean.saveAction()}"/>
+        <h:commandButton value="#{messages['action.save']}" action="#{bean.saveAction()}"/>
     </h:form>
 
 </ui:composition>

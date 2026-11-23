@@ -7,25 +7,28 @@
 
     <ui:define name="content">
         <article>
-            <h1>Projects</h1>
-            <h:form>
-                <h:dataTable value="#{projectList.projects}" var="project">
-                    <h:column>
-                        <f:facet name="header">Name</f:facet>
-                        <h:link outcome="/project/project_view.xhtml" value="#{project.name}">
-                            <f:param name="id" value="#{project.id}"/>
-                        </h:link>
-                    </h:column>
-                    <h:column>
-                        <f:facet name="header">Description</f:facet>
-                        #{project.description}
-                    </h:column>
-                    <h:column>
-                        <f:facet name="header">Delete</f:facet>
-                        <h:commandButton value="Delete" action="#{projectList.deleteAction(project)}"/>
-                    </h:column>
-                </h:dataTable>
-            </h:form>
+            <h1>#{messages['projects.title']}</h1>
+            <h:dataTable id="projects" value="#{projectList.projects}" var="project">
+                <h:column>
+                    <f:facet name="header">#{messages['project.name']}</f:facet>
+                    <h:link outcome="/project/project_view.xhtml" value="#{project.name}">
+                        <f:param name="id" value="#{project.id}"/>
+                    </h:link>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">#{messages['project.description']}</f:facet>
+                    #{project.description}
+                </h:column>
+                <h:column rendered="#{request.isUserInRole('admin')}">
+                    <f:facet name="header">#{messages['action.delete']}</f:facet>
+                    <h:form>
+                        <h:commandButton value="#{messages['action.delete']}"
+                                         actionListener="#{projectList.deleteAction(project)}">
+                            <f:ajax execute="@this" render=":projects"/>
+                        </h:commandButton>
+                    </h:form>
+                </h:column>
+            </h:dataTable>
         </article>
     </ui:define>
 

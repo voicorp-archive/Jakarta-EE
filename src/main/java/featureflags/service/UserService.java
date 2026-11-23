@@ -52,6 +52,16 @@ public class UserService {
     }
 
     @Transactional
+    public List<String> findOtherLogins() {
+        checkRoleOrThrow(SecurityRoles.ADMIN, SecurityRoles.USER);
+        String current = securityContext.getCallerPrincipal().getName();
+        return userRepository.findAll().stream()
+                .map(User::getLogin)
+                .filter(login -> !login.equals(current))
+                .toList();
+    }
+
+    @Transactional
     public User findCurrent() {
         checkRoleOrThrow(SecurityRoles.ADMIN, SecurityRoles.USER);
         return userRepository.findByLogin(securityContext.getCallerPrincipal().getName()).orElseThrow(NotFoundException::new);

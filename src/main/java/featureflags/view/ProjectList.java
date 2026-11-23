@@ -2,15 +2,16 @@ package featureflags.view;
 
 import featureflags.model.Project;
 import featureflags.service.ProjectService;
-import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
+import java.io.Serializable;
 import java.util.List;
 
 @Named
-@RequestScoped
-public class ProjectList {
+@ViewScoped
+public class ProjectList implements Serializable {
 
     @Inject
     private ProjectService projectService;
@@ -24,9 +25,9 @@ public class ProjectList {
         return projects;
     }
 
-    public String deleteAction(Project project) {
+    public void deleteAction(Project project) {
         projectService.delete(project.getId());
-        return "/project/project_list.xhtml?faces-redirect=true";
+        projects = null;
     }
 
 }

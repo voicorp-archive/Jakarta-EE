@@ -5,6 +5,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import java.net.URI;
 
 @ApplicationScoped
+@JwtMechanism
 public class JwtAuthenticationMechanismConfig extends JwtAuthenticationMechanism {
 
     public JwtAuthenticationMechanismConfig() {
