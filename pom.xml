@@ -18,7 +18,6 @@
         <nimbus-jose-jwt.version>10.9.1</nimbus-jose-jwt.version>
         <avatar.directory>${project.basedir}/.data/avatars</avatar.directory>
         <liberty.var.databaseFile>${project.basedir}/.data/lab-6/featureflags</liberty.var.databaseFile>
-        <liberty.bootstrap.com.ibm.ws.logging.log.directory>${project.basedir}/logs</liberty.bootstrap.com.ibm.ws.logging.log.directory>
     </properties>
 
     <dependencies>

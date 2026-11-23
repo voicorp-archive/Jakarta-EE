@@ -15,13 +15,22 @@ description = "Delete build output (target/)"
 run = "mvn -B clean"
 
 [tasks.dev]
-description = "Start Open Liberty in dev mode: redeploys on code changes (type q + Enter to stop)"
-run = "mvn liberty:dev"
+description = "Start Open Liberty in dev mode (redeploys on code changes) and the identity provider, which logs to logs/identity-provider.log (type q + Enter to stop both)"
+run = '''
+mkdir -p logs
+(
+  until [ -f .data/lab-6/featureflags.mv.db ]; do sleep 1; done
+  cd identity-provider && exec mvn -q spring-boot:run
+) </dev/null >logs/identity-provider.log 2>&1 &
+auth=$!
+trap 'kill $auth 2>/dev/null' EXIT
+mvn liberty:dev
+'''
 raw = true
 
 [tasks."dev:reset"]
 description = "Delete local data (.data/: database and avatars), then start dev mode with fresh test data"
-run = ["rm -rf .data", "mvn liberty:dev"]
+run = ["rm -rf .data", "mise run dev"]
 raw = true
 
 [tasks.run]
@@ -30,7 +39,7 @@ run = "mvn liberty:run"
 raw = true
 
 [tasks.auth]
-description = "Build and start the OIDC identity provider on port 8089 (start the application first; Ctrl+C to stop)"
+description = "Start only the OIDC identity provider on port 8089 (start the application first; Ctrl+C to stop)"
 dir = "identity-provider"
 run = "mvn spring-boot:run"
 raw = true
