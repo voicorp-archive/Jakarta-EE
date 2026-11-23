@@ -33,4 +33,4 @@ Check each example's requirements before running it. For instance, the [Simple R
 
 The local instructions, `0.md` through `8.md`, describe assignment scope and grading. GitLab materials help explain implementation, but do not establish the current assessment requirements. Repository modification dates do not establish those requirements either.
 
-According to the information supplied with this instruction set, [7.md](7.md) and [8.md](8.md) have not yet been updated and are mostly outdated. Some topics may overlap with the new instructions. Legacy examples and lecture materials do not replace updated assignments from the instructor.
+Legacy examples and lecture materials do not replace the assignments from the instructor.

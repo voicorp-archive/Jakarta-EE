@@ -44,7 +44,7 @@ The JSF form lets users select a flag's project, as required by [lab 3](Instruct
 
 A flag's owner manages its definition and state. People receiving a feature in an external application are outside this model.
 
-The following rules are the proposed direction for the security stage. They fit the updated [lab 6](Instructions/6.md) and the archived [lab 7](Instructions/7.md); confirm the lab 7 rules when updated instructions arrive.
+The following rules are the proposed direction for the security stage. They follow [lab 6](Instructions/6.md) for REST and [lab 7](Instructions/7.md) for JSF views.
 
 | Operation | Regular user | Administrator |
 | --- | --- | --- |
@@ -70,12 +70,12 @@ Multiple regular users jointly managing one flag is outside the core scope. Admi
 | [4](Instructions/4.md) | REST for projects and flags, with flag resource paths nested under a project. Users and avatars also moved from servlets to JAX-RS, with the avatar nested under its user. |
 | [5](Instructions/5.md) | Bidirectional relationships, deletion of flags with their project, and association of flags with owners. Obtain the flag list through the project. |
 | [6](Instructions/6.md) | A flag/user relationship, unsecured REST registration, a separate OIDC identity provider project using the same database, JWT authentication, and role and ownership authorization. Only REST calls are checked. |
-| [7](Instructions/7.md), archived | Possible stage for JSF login, two languages, AJAX, and logging flag changes. Chat would be a separate view for communication between panel users. |
-| [8](Instructions/8.md), archived | Possible stage for flag versioning, creation and update timestamps, filtering, and validation. |
+| [7](Instructions/7.md) | JSF login through OpenID with the lab 6 provider, view-layer role and ownership checks, the signed-in user in the header, two languages chosen from browser headers (including the header image), AJAX deletion of projects and flags, a logging interceptor for flag changes, and a chat view between panel users (AJAX sending, WebSocket delivery, CDI events). Only JSF views are checked. |
+| [8](Instructions/8.md) | Optimistic locking for flags with the version shown in the list and conflicts handled in the edit view, automatic creation and update timestamps, Criteria API in place of JPQL, dynamic AND filtering of the flag list over all fields, and Bean Validation with a custom validator. Only JSF views are checked. |
 
 Labs 1-5 defer security until the appropriate stage. Labs 2-4 explicitly omit the item/user relationship as instructed. The target model provides a reference while implementation follows the sequence required by the course.
 
-Instructions 7-8 are mostly outdated. The possibilities above keep the theme coherent but are not confirmed requirements for future labs. [PG GitLab materials](Instructions/resources.md) provide implementation examples.
+[PG GitLab materials](Instructions/resources.md) provide implementation examples.
 
 ## Example scenario
 
