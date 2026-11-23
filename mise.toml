@@ -19,7 +19,7 @@ description = "Start Open Liberty in dev mode (redeploys on code changes) and th
 run = '''
 mkdir -p logs
 (
-  until [ -f .data/lab-6/featureflags.mv.db ]; do sleep 1; done
+  until [ -f .data/lab-7/featureflags.mv.db ]; do sleep 1; done
   cd identity-provider && exec mvn -q spring-boot:run
 ) </dev/null >logs/identity-provider.log 2>&1 &
 auth=$!
