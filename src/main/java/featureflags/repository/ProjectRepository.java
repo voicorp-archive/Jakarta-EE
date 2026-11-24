@@ -4,6 +4,7 @@ import featureflags.model.Project;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaQuery;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,7 +17,9 @@ public class ProjectRepository {
     private EntityManager em;
 
     public List<Project> findAll() {
-        return em.createQuery("SELECT p FROM Project p", Project.class).getResultList();
+        CriteriaQuery<Project> query = em.getCriteriaBuilder().createQuery(Project.class);
+        query.select(query.from(Project.class));
+        return em.createQuery(query).getResultList();
     }
 
     public Optional<Project> find(UUID id) {

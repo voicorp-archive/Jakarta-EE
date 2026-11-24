@@ -22,10 +22,12 @@
         </h:panelGroup>
 
         <h:outputLabel for="key" value="#{messages['flag.key']}"/>
-        <h:inputText id="key" value="#{bean.flag.key}"/>
+        <h:inputText id="key" value="#{bean.flag.key}" label="#{messages['flag.key']}"/>
+        <h:message for="key"/>
 
         <h:outputLabel for="description" value="#{messages['flag.description']}"/>
-        <h:inputTextarea id="description" value="#{bean.flag.description}" rows="3"/>
+        <h:inputTextarea id="description" value="#{bean.flag.description}" rows="3" label="#{messages['flag.description']}"/>
+        <h:message for="description"/>
 
         <h:outputLabel for="enabled" value="#{messages['flag.enabled']}"/>
         <h:selectBooleanCheckbox id="enabled" value="#{bean.flag.enabled}"/>
@@ -36,11 +38,12 @@
         </h:selectOneMenu>
 
         <h:outputLabel for="reviewOn" value="#{messages['flag.reviewOn']}"/>
-        <h:inputText id="reviewOn" value="#{bean.flag.reviewOn}" a:type="date">
+        <h:inputText id="reviewOn" value="#{bean.flag.reviewOn}" a:type="date" label="#{messages['flag.reviewOn']}">
             <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
         </h:inputText>
+        <h:message for="reviewOn"/>
 
-        <h:messages/>
+        <h:messages globalOnly="true"/>
 
         <h:commandButton value="#{messages['action.save']}" action="#{bean.saveAction()}"/>
     </h:form>

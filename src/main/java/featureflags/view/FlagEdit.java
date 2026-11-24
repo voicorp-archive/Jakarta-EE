@@ -1,5 +1,6 @@
 package featureflags.view;
 
+import featureflags.exception.ConflictException;
 import featureflags.exception.NotAllowedException;
 import featureflags.exception.NotFoundException;
 import featureflags.model.FeatureFlag;
@@ -10,6 +11,7 @@ import featureflags.security.SecurityRoles;
 import featureflags.service.FeatureFlagService;
 import featureflags.service.ProjectService;
 import featureflags.service.UserService;
+import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
@@ -48,6 +50,9 @@ public class FlagEdit implements Serializable {
     private FeatureFlag flag;
 
     @Getter
+    private FeatureFlag current;
+
+    @Getter
     private List<Project> projects;
 
     @Getter
@@ -79,8 +84,17 @@ public class FlagEdit implements Serializable {
     }
 
     public String saveAction() {
-        featureFlagService.update(flag);
-        return "/flag/flag_view.xhtml?faces-redirect=true&id=" + id;
+        try {
+            featureFlagService.update(flag);
+            return "/flag/flag_view.xhtml?faces-redirect=true&id=" + id;
+        } catch (ConflictException e) {
+            current = featureFlagService.find(id);
+            flag.setVersion(current.getVersion());
+            FacesContext context = FacesContext.getCurrentInstance();
+            String message = context.getApplication().getResourceBundle(context, "messages").getString("flag.conflict");
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, message, null));
+            return null;
+        }
     }
 
 }

@@ -5,12 +5,14 @@ import featureflags.exception.NotAllowedException;
 import featureflags.exception.NotFoundException;
 import featureflags.interceptor.LogOperation;
 import featureflags.model.FeatureFlag;
+import featureflags.model.FlagFilter;
 import featureflags.model.Project;
 import featureflags.model.User;
 import featureflags.repository.FeatureFlagRepository;
 import featureflags.security.SecurityRoles;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.persistence.OptimisticLockException;
 import jakarta.security.enterprise.SecurityContext;
 import jakarta.transaction.Transactional;
 
@@ -45,13 +47,12 @@ public class FeatureFlagService {
     }
 
     @Transactional
-    public List<FeatureFlag> findAllByProject(UUID projectId) {
+    public List<FeatureFlag> findAllByProject(UUID projectId, FlagFilter filter) {
         Project project = projectService.find(projectId);
-        if (securityContext.isCallerInRole(SecurityRoles.ADMIN)) {
-            return project.getFlags();
-        }
-        return featureFlagRepository.findAllByProjectAndOwnerLogin(project,
-                securityContext.getCallerPrincipal().getName());
+        String ownerLogin = securityContext.isCallerInRole(SecurityRoles.ADMIN)
+                ? null
+                : securityContext.getCallerPrincipal().getName();
+        return featureFlagRepository.findAllByProject(project, ownerLogin, filter);
     }
 
     @Transactional
@@ -122,7 +123,11 @@ public class FeatureFlagService {
             throw new NotAllowedException();
         }
         flag.setOwner(newOwner);
-        featureFlagRepository.update(flag);
+        try {
+            featureFlagRepository.update(flag);
+        } catch (OptimisticLockException e) {
+            throw new ConflictException();
+        }
         if (!Objects.equals(oldOwner, newOwner)) {
             if (oldOwner != null) {
                 oldOwner.getFlags().remove(existing);

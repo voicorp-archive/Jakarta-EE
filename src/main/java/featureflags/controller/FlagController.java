@@ -6,6 +6,7 @@ import featureflags.dto.PutFlagRequest;
 import featureflags.exception.ConflictException;
 import featureflags.exception.NotAllowedException;
 import featureflags.model.FeatureFlag;
+import featureflags.model.FlagFilter;
 import featureflags.security.SecurityRoles;
 import featureflags.service.FeatureFlagService;
 import featureflags.service.ProjectService;
@@ -48,7 +49,7 @@ public class FlagController {
     @GET
     public List<GetFlagResponse> getFlags(@PathParam("projectId") UUID projectId) {
         try {
-            return featureFlagService.findAllByProject(projectId).stream().map(GetFlagResponse::from).toList();
+            return featureFlagService.findAllByProject(projectId, new FlagFilter()).stream().map(GetFlagResponse::from).toList();
         } catch (featureflags.exception.NotFoundException e) {
             throw new NotFoundException(e);
         }

@@ -1,9 +1,13 @@
 package featureflags.repository;
 
 import featureflags.model.User;
+import featureflags.model.User_;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,7 +20,9 @@ public class UserRepository {
     private EntityManager em;
 
     public List<User> findAll() {
-        return em.createQuery("SELECT u FROM User u", User.class).getResultList();
+        CriteriaQuery<User> query = em.getCriteriaBuilder().createQuery(User.class);
+        query.select(query.from(User.class));
+        return em.createQuery(query).getResultList();
     }
 
     public Optional<User> find(UUID id) {
@@ -24,10 +30,11 @@ public class UserRepository {
     }
 
     public Optional<User> findByLogin(String login) {
-        return em.createQuery("SELECT u FROM User u WHERE u.login = :login", User.class)
-                .setParameter("login", login)
-                .getResultStream()
-                .findFirst();
+        CriteriaBuilder cb = em.getCriteriaBuilder();
+        CriteriaQuery<User> query = cb.createQuery(User.class);
+        Root<User> root = query.from(User.class);
+        query.select(root).where(cb.equal(root.get(User_.login), login));
+        return em.createQuery(query).getResultStream().findFirst();
     }
 
     public void create(User user) {

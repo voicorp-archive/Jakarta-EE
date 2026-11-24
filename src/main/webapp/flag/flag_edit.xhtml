@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:f="jakarta.faces.core"
                 template="/WEB-INF/template/main.xhtml">
@@ -15,6 +16,29 @@
             <ui:include src="/WEB-INF/include/flag_form.xhtml">
                 <ui:param name="bean" value="#{flagEdit}"/>
             </ui:include>
+            <h:panelGroup rendered="#{flagEdit.current != null}">
+                <section>
+                    <h2>#{messages['flag.currentTitle']}</h2>
+                    <dl>
+                        <dt>#{messages['flag.version']}</dt>
+                        <dd>#{flagEdit.current.version}</dd>
+                        <dt>#{messages['flag.project']}</dt>
+                        <dd>#{flagEdit.current.project.name}</dd>
+                        <dt>#{messages['flag.owner']}</dt>
+                        <dd>#{flagEdit.current.owner.displayName}</dd>
+                        <dt>#{messages['flag.key']}</dt>
+                        <dd>#{flagEdit.current.key}</dd>
+                        <dt>#{messages['flag.description']}</dt>
+                        <dd>#{flagEdit.current.description}</dd>
+                        <dt>#{messages['flag.enabled']}</dt>
+                        <dd>#{flagEdit.current.enabled}</dd>
+                        <dt>#{messages['flag.purpose']}</dt>
+                        <dd>#{flagEdit.current.purpose}</dd>
+                        <dt>#{messages['flag.reviewOn']}</dt>
+                        <dd>#{flagEdit.current.reviewOn}</dd>
+                    </dl>
+                </section>
+            </h:panelGroup>
         </article>
     </ui:define>
 

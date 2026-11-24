@@ -3,6 +3,7 @@
                 xmlns:h="jakarta.faces.html"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:f="jakarta.faces.core"
+                xmlns:a="jakarta.faces.passthrough"
                 template="/WEB-INF/template/main.xhtml">
 
     <f:metadata>
@@ -24,6 +25,59 @@
 
             <section>
                 <h2>#{messages['flags.title']}</h2>
+                <search>
+                    <h:form id="filterForm">
+                        <h:outputLabel for="key" value="#{messages['flag.key']}"/>
+                        <h:inputText id="key" value="#{projectView.filter.key}"/>
+
+                        <h:outputLabel for="description" value="#{messages['flag.description']}"/>
+                        <h:inputText id="description" value="#{projectView.filter.description}"/>
+
+                        <h:outputLabel for="enabled" value="#{messages['flag.enabled']}"/>
+                        <h:selectOneMenu id="enabled" value="#{projectView.filter.enabled}">
+                            <f:selectItem itemLabel="#{messages['filter.any']}" itemValue="#{null}" noSelectionOption="true"/>
+                            <f:selectItem itemLabel="#{messages['filter.yes']}" itemValue="#{true}"/>
+                            <f:selectItem itemLabel="#{messages['filter.no']}" itemValue="#{false}"/>
+                        </h:selectOneMenu>
+
+                        <h:outputLabel for="purpose" value="#{messages['flag.purpose']}"/>
+                        <h:selectOneMenu id="purpose" value="#{projectView.filter.purpose}">
+                            <f:selectItem itemLabel="#{messages['filter.any']}" itemValue="#{null}" noSelectionOption="true"/>
+                            <f:selectItems value="#{projectView.purposes}"/>
+                        </h:selectOneMenu>
+
+                        <h:outputLabel for="reviewOn" value="#{messages['flag.reviewOn']}"/>
+                        <h:inputText id="reviewOn" label="#{messages['flag.reviewOn']}" value="#{projectView.filter.reviewOn}" a:type="date">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+
+                        <h:panelGroup rendered="#{request.isUserInRole('admin')}">
+                            <h:outputLabel for="owner" value="#{messages['flag.owner']}"/>
+                            <h:selectOneMenu id="owner" value="#{projectView.filter.owner}">
+                                <f:selectItem itemLabel="#{messages['filter.any']}" itemValue="#{null}" noSelectionOption="true"/>
+                                <f:selectItems value="#{projectView.users}" var="user" itemValue="#{user}"
+                                               itemLabel="#{user.displayName}"/>
+                            </h:selectOneMenu>
+                        </h:panelGroup>
+
+                        <h:outputLabel for="version" value="#{messages['flag.version']}"/>
+                        <h:inputText id="version" label="#{messages['flag.version']}" value="#{projectView.filter.version}" a:type="number"/>
+
+                        <h:outputLabel for="creationDate" value="#{messages['flag.creationDateTime']}"/>
+                        <h:inputText id="creationDate" label="#{messages['flag.creationDateTime']}" value="#{projectView.filter.creationDate}" a:type="date">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+
+                        <h:outputLabel for="updateDate" value="#{messages['flag.updateDateTime']}"/>
+                        <h:inputText id="updateDate" label="#{messages['flag.updateDateTime']}" value="#{projectView.filter.updateDate}" a:type="date">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+
+                        <h:messages/>
+
+                        <h:commandButton value="#{messages['filter.apply']}" action="#{projectView.filterAction()}"/>
+                    </h:form>
+                </search>
                 <h:dataTable id="flags" value="#{projectView.flags}" var="flag">
                     <h:column>
                         <f:facet name="header">#{messages['flag.key']}</f:facet>
@@ -38,6 +92,22 @@
                     <h:column>
                         <f:facet name="header">#{messages['flag.owner']}</f:facet>
                         #{flag.owner.displayName}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{messages['flag.version']}</f:facet>
+                        #{flag.version}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{messages['flag.creationDateTime']}</f:facet>
+                        <h:outputText value="#{flag.creationDateTime}">
+                            <f:convertDateTime type="localDateTime" pattern="yyyy-MM-dd HH:mm:ss"/>
+                        </h:outputText>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{messages['flag.updateDateTime']}</f:facet>
+                        <h:outputText value="#{flag.updateDateTime}">
+                            <f:convertDateTime type="localDateTime" pattern="yyyy-MM-dd HH:mm:ss"/>
+                        </h:outputText>
                     </h:column>
                     <h:column>
                         <f:facet name="header">#{messages['action.edit']}</f:facet>
