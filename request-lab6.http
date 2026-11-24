@@ -1,15 +1,22 @@
-# Start the application (mise run dev), then the identity provider (mise run auth). Admin: mayor / adminadmin.
+# Start the application (mise run dev), then the identity provider (mise run auth).
+# Users: josef / useruser, mayor / adminadmin (admin).
 @baseUrl = http://localhost:9080/api
 @idp = http://localhost:8089
 @clientId = feature-flag-manager
 @clientSecret = feature-flag-manager-secret
 @redirectUri = http://localhost:9080/callback
-@login = josef
-@password = useruser
 @store = 54e04d06-1432-3493-9ce4-74bdf5648822
 @newCheckout = 8e0564cb-58b6-37a3-b02f-cbd1a612574a
 @newProject = 11111111-1111-1111-1111-111111111111
 @newFlag = 22222222-2222-2222-2222-222222222222
+
+# Sign in, step 1: open this URL in the browser and log in. The browser then goes to
+# http://localhost:9080/callback?code=...&state=lab6 (an error page there is fine).
+# Copy the code value from the address bar into @code below. A code works once, for 5 minutes.
+# To sign in as someone else, first open http://localhost:8089/logout and click Log Out.
+# http://localhost:8089/oauth2/authorize?response_type=code&client_id=feature-flag-manager&redirect_uri=http://localhost:9080/callback&scope=openid&state=lab6
+@code = paste-the-code-here
+@token = {{signIn.response.body.$.access_token}}
 
 ###-----------------------------------------------------------------------------
 # Register user, no token needed -> 201 with Location, 400 without login or password, 409 if the login is taken
@@ -23,51 +30,12 @@ Content-Type: application/json
 }
 
 ###-----------------------------------------------------------------------------
-# Sign in as @login, step 1: login form -> CSRF token and session cookie
-# @no-cookie-jar
-GET {{idp}}/login
-
-> {%
-    client.global.set("csrf", /name="_csrf"[^>]*value="([^"]+)"/.exec(response.body)[1]);
-    client.global.set("session", /JSESSIONID=([^;]+)/.exec(response.headers.valueOf("Set-Cookie"))[1]);
-%}
-
-###-----------------------------------------------------------------------------
-# Sign in, step 2: credentials -> 302, to /login?error if wrong
-# @no-cookie-jar
-# @no-redirect
-POST {{idp}}/login
-Cookie: JSESSIONID={{session}}
-Content-Type: application/x-www-form-urlencoded
-
-username = {{login}} &
-password = {{password}} &
-_csrf = {{csrf}}
-
-> {% client.global.set("session", /JSESSIONID=([^;]+)/.exec(response.headers.valueOf("Set-Cookie"))[1]); %}
-
-###-----------------------------------------------------------------------------
-# Sign in, step 3: authorization request -> 302 to the redirect URI with a code
-# @no-cookie-jar
-# @no-redirect
-GET {{idp}}/oauth2/authorize?response_type=code&client_id={{clientId}}&redirect_uri={{redirectUri}}&scope=openid&state=lab6
-Cookie: JSESSIONID={{session}}
-
-> {% client.global.set("code", /[?&]code=([^&]+)/.exec(response.headers.valueOf("Location"))[1]); %}
-
-###-----------------------------------------------------------------------------
-# Sign in, step 4: code -> 200 with the access token (JWT)
-# @no-cookie-jar
+# Sign in, step 2: code -> 200 with the access token (JWT), used by the requests below
+# @name signIn
 POST {{idp}}/oauth2/token
 Content-Type: application/x-www-form-urlencoded
 
-grant_type = authorization_code &
-code = {{code}} &
-redirect_uri = {{redirectUri}} &
-client_id = {{clientId}} &
-client_secret = {{clientSecret}}
-
-> {% client.global.set("token", response.body.access_token); %}
+grant_type=authorization_code&code={{code}}&redirect_uri={{redirectUri}}&client_id={{clientId}}&client_secret={{clientSecret}}
 
 ###-----------------------------------------------------------------------------
 # List projects without a token -> 401
