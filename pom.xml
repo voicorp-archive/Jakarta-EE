@@ -17,7 +17,7 @@
         <h2.version>2.4.240</h2.version>
         <nimbus-jose-jwt.version>10.9.1</nimbus-jose-jwt.version>
         <avatar.directory>${project.basedir}/.data/avatars</avatar.directory>
-        <liberty.var.databaseFile>${project.basedir}/.data/lab-7/featureflags</liberty.var.databaseFile>
+        <liberty.var.databaseFile>${project.basedir}/.data/lab-8/featureflags</liberty.var.databaseFile>
     </properties>
 
     <dependencies>
