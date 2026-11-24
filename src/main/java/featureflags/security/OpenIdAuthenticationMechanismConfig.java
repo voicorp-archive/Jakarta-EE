@@ -3,6 +3,7 @@ package featureflags.security;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.security.enterprise.authentication.mechanism.http.OpenIdAuthenticationMechanismDefinition;
 import jakarta.security.enterprise.authentication.mechanism.http.openid.ClaimsDefinition;
+import jakarta.security.enterprise.authentication.mechanism.http.openid.LogoutDefinition;
 
 @ApplicationScoped
 @OpenIdAuthenticationMechanismDefinition(
@@ -15,6 +16,10 @@ import jakarta.security.enterprise.authentication.mechanism.http.openid.ClaimsDe
         claimsDefinition = @ClaimsDefinition(
                 callerNameClaim = "sub",
                 callerGroupsClaim = "groups"
+        ),
+        logout = @LogoutDefinition(
+                notifyProvider = false,
+                redirectURI = "#{securityLogout.providerLogoutUrl}"
         )
 )
 public class OpenIdAuthenticationMechanismConfig {

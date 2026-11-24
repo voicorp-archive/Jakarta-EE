@@ -21,6 +21,9 @@
                 <h:graphicImage library="img" name="logo.png" alt="" width="56" height="48"/>
                 <p><strong>#{messages['app.name']}</strong></p>
                 <p>#{messages['header.signedInAs']} <strong>#{request.userPrincipal.name}</strong></p>
+                <h:form>
+                    <h:commandButton value="#{messages['header.logout']}" action="#{securityLogout.logoutAction()}"/>
+                </h:form>
             </header>
 
             <nav aria-label="#{messages['nav.label']}">
